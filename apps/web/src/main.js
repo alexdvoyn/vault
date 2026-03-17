@@ -1,0 +1,294 @@
+/**
+ * Vault Node – Demo App
+ * Handles: indexing, chat/RAG queries, workflows, audit log UI.
+ */
+
+const API = '/api';
+
+// ── DOM refs ──────────────────────────────────────────────────────────────────
+const folderInput      = document.getElementById('folderInput');
+const btnIndex         = document.getElementById('btnIndex');
+const indexProgress    = document.getElementById('indexProgress');
+const progressFill     = document.getElementById('progressFill');
+const progressLabel    = document.getElementById('progressLabel');
+const fileList         = document.getElementById('fileList');
+const chatMessages     = document.getElementById('chatMessages');
+const chatForm         = document.getElementById('chatForm');
+const chatInput        = document.getElementById('chatInput');
+const statusBadge      = document.getElementById('statusBadge');
+const btnExportLog     = document.getElementById('btnExportLog');
+const summariseInput   = document.getElementById('summariseInput');
+const btnSummarise     = document.getElementById('btnSummarise');
+const btnWeeklyReport  = document.getElementById('btnWeeklyReport');
+const workflowResult   = document.getElementById('workflowResult');
+const auditList        = document.getElementById('auditList');
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+function setStatus(label, cls) {
+  statusBadge.textContent = `● ${label}`;
+  statusBadge.className = `badge badge-${cls}`;
+}
+
+async function apiFetch(path, opts = {}) {
+  const res = await fetch(API + path, {
+    headers: { 'Content-Type': 'application/json' },
+    ...opts,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(err.detail || res.statusText);
+  }
+  return res.json();
+}
+
+// ── Indexing ──────────────────────────────────────────────────────────────────
+
+let pollTimer = null;
+
+btnIndex.addEventListener('click', async () => {
+  const folder = folderInput.value.trim();
+  if (!folder) return;
+
+  btnIndex.disabled = true;
+  setStatus('Indexing…', 'running');
+  indexProgress.classList.remove('hidden');
+
+  try {
+    await apiFetch('/index/start', {
+      method: 'POST',
+      body: JSON.stringify({ folder_path: folder }),
+    });
+    pollIndexStatus(folder);
+  } catch (e) {
+    alert(`Index error: ${e.message}`);
+    btnIndex.disabled = false;
+    setStatus('Error', 'error');
+  }
+});
+
+function pollIndexStatus(folder) {
+  clearInterval(pollTimer);
+  pollTimer = setInterval(async () => {
+    try {
+      const s = await apiFetch(`/index/status?folder_path=${encodeURIComponent(folder)}`);
+      const pct = s.total > 0 ? Math.round((s.indexed / s.total) * 100) : 0;
+      progressFill.style.width = `${pct}%`;
+      progressLabel.textContent = `${s.indexed} / ${s.total}`;
+
+      if (s.status === 'done' || s.status === 'error') {
+        clearInterval(pollTimer);
+        btnIndex.disabled = false;
+        if (s.status === 'done') {
+          setStatus('Ready', 'done');
+          await refreshFileList();
+        } else {
+          setStatus('Error', 'error');
+          alert(`Indexing error: ${s.error}`);
+        }
+      }
+    } catch {
+      clearInterval(pollTimer);
+      btnIndex.disabled = false;
+    }
+  }, 1200);
+}
+
+async function refreshFileList() {
+  try {
+    const files = await apiFetch('/index/files');
+    fileList.innerHTML = '';
+    if (!files.length) {
+      fileList.innerHTML = '<li class="file-list-empty">No files indexed yet.</li>';
+      return;
+    }
+    files.forEach(f => {
+      const li = document.createElement('li');
+      li.textContent = f.split('/').pop();
+      li.title = f;
+      li.classList.add('active');
+      li.addEventListener('click', () => {
+        summariseInput.value = f;
+      });
+      fileList.appendChild(li);
+    });
+  } catch { /* ignore */ }
+}
+
+// Load file list on startup
+refreshFileList();
+
+// ── Chat ──────────────────────────────────────────────────────────────────────
+
+chatForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const q = chatInput.value.trim();
+  if (!q) return;
+
+  addUserMessage(q);
+  chatInput.value = '';
+
+  const thinkingEl = addThinking();
+
+  try {
+    const res = await apiFetch('/query/', {
+      method: 'POST',
+      body: JSON.stringify({ question: q }),
+    });
+    thinkingEl.remove();
+    addAssistantMessage(res.answer, res.citations);
+    await refreshAuditLog();
+  } catch (e) {
+    thinkingEl.remove();
+    addAssistantMessage(`⚠ Error: ${e.message}`, []);
+  }
+});
+
+function addUserMessage(text) {
+  const el = document.createElement('div');
+  el.className = 'message message-user';
+  el.innerHTML = `<div class="bubble">${escapeHtml(text)}</div>`;
+  chatMessages.appendChild(el);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function addThinking() {
+  const el = document.createElement('div');
+  el.className = 'message message-assistant';
+  el.innerHTML = `<div class="thinking"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+  chatMessages.appendChild(el);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  return el;
+}
+
+function addAssistantMessage(text, citations = []) {
+  const el = document.createElement('div');
+  el.className = 'message message-assistant';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.textContent = text;
+  el.appendChild(bubble);
+
+  if (citations.length) {
+    const chips = document.createElement('div');
+    chips.className = 'citations';
+    citations.forEach((c, i) => {
+      const chip = document.createElement('span');
+      chip.className = 'citation-chip';
+      const name = c.file_path.split('/').pop();
+      const page = c.page ? ` p.${c.page}` : '';
+      chip.textContent = `[${i + 1}] ${name}${page}`;
+      chip.title = c.excerpt;
+      chips.appendChild(chip);
+    });
+    el.appendChild(chips);
+  }
+
+  chatMessages.appendChild(el);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// ── Workflows ─────────────────────────────────────────────────────────────────
+
+btnSummarise.addEventListener('click', async () => {
+  const fp = summariseInput.value.trim();
+  if (!fp) { alert('Enter a file path first.'); return; }
+
+  showWorkflowLoading('Summarising…');
+  try {
+    const res = await apiFetch('/workflows/summarise', {
+      method: 'POST',
+      body: JSON.stringify({ file_path: fp }),
+    });
+    showWorkflowResult(formatSummary(res));
+    await refreshAuditLog();
+  } catch (e) {
+    showWorkflowResult(`⚠ Error: ${e.message}`);
+  }
+});
+
+btnWeeklyReport.addEventListener('click', async () => {
+  showWorkflowLoading('Generating report…');
+  try {
+    const res = await apiFetch('/workflows/weekly-report', {
+      method: 'POST',
+      body: JSON.stringify({}),
+    });
+    showWorkflowResult(formatReport(res));
+    await refreshAuditLog();
+  } catch (e) {
+    showWorkflowResult(`⚠ Error: ${e.message}`);
+  }
+});
+
+function showWorkflowLoading(msg) {
+  workflowResult.classList.remove('hidden');
+  workflowResult.innerHTML = `<span style="color:var(--text-muted)">${escapeHtml(msg)}</span>`;
+}
+
+function showWorkflowResult(html) {
+  workflowResult.classList.remove('hidden');
+  workflowResult.innerHTML = html;
+}
+
+function formatSummary(res) {
+  const risks = res.key_risks.map(r => `• ${escapeHtml(r)}`).join('\n');
+  const actions = res.action_items.map(a => `• ${escapeHtml(a)}`).join('\n');
+  return `<h4>Summary</h4>${escapeHtml(res.summary)}`
+    + (risks ? `\n\n<h4>Key Risks</h4>${risks}` : '')
+    + (actions ? `\n\n<h4>Action Items</h4>${actions}` : '');
+}
+
+function formatReport(res) {
+  const bullets = res.bullet_summary.map(b => `• ${escapeHtml(b)}`).join('\n');
+  const changes = res.top_changes.map(c => `• ${escapeHtml(c)}`).join('\n');
+  const items = res.outstanding_items.map(i => `• ${escapeHtml(i)}`).join('\n');
+  return `<h4>Bullet Summary</h4>${bullets}`
+    + (changes ? `\n\n<h4>Top Changes</h4>${changes}` : '')
+    + (items ? `\n\n<h4>Outstanding Items</h4>${items}` : '');
+}
+
+// ── Audit log ─────────────────────────────────────────────────────────────────
+
+async function refreshAuditLog() {
+  try {
+    const entries = await apiFetch('/audit/');
+    const recent = entries.slice(-10).reverse();
+    auditList.innerHTML = '';
+    if (!recent.length) {
+      auditList.innerHTML = '<li class="audit-empty">No entries yet.</li>';
+      return;
+    }
+    recent.forEach(e => {
+      const li = document.createElement('li');
+      const ts = new Date(e.timestamp).toLocaleTimeString();
+      li.innerHTML = `<span class="audit-action">${escapeHtml(e.action)}</span> · ${escapeHtml(ts)}`;
+      auditList.appendChild(li);
+    });
+  } catch { /* ignore */ }
+}
+
+btnExportLog.addEventListener('click', async () => {
+  const res = await fetch(API + '/audit/export');
+  const text = await res.text();
+  const blob = new Blob([text], { type: 'application/jsonlines' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `vault-audit-${Date.now()}.jsonl`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+// Refresh audit on startup
+refreshAuditLog();
+
+// ── Utils ─────────────────────────────────────────────────────────────────────
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}

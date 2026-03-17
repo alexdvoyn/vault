@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Run the Demo – Vault Node</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .demo-page { max-width: 800px; margin: 0 auto; padding: 64px 24px; }
+    .demo-page h1 { font-size: 2rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+    .demo-page .lead { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 40px; }
+    .step-box { background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px 28px; margin-bottom: 16px; }
+    .step-box h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+    .step-box .num { background: var(--brand); color: white; font-size: 0.75rem; font-weight: 800; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-box p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; font-size: 0.85rem; overflow-x: auto; margin-top: 8px; }
+    code { font-family: 'Menlo', 'Monaco', monospace; }
+    .note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 12px 16px; font-size: 0.85rem; color: #92400e; margin-bottom: 16px; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; color: var(--brand); margin-bottom: 32px; }
+    .back-link:hover { text-decoration: underline; }
+    .screenshot-placeholder { background: #0f172a; border-radius: var(--radius-lg); height: 240px; display: flex; align-items: center; justify-content: center; color: #475569; font-size: 0.85rem; margin: 24px 0; border: 1px solid #1e293b; }
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner container">
+    <a href="index.html" class="nav-logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect width="28" height="28" rx="6" fill="#1e40af"/>
+        <path d="M7 14L14 7L21 14L14 21L7 14Z" fill="white" opacity="0.9"/>
+        <circle cx="14" cy="14" r="3" fill="#93c5fd"/>
+      </svg>
+      <span>Vault Node</span>
+    </a>
+    <div class="nav-actions">
+      <a href="index.html#contact" class="btn btn-primary btn-sm">Request demo</a>
+    </div>
+  </div>
+</nav>
+
+<div class="demo-page">
+  <a href="index.html" class="back-link">← Back to Vault Node</a>
+
+  <h1>Run the Local Demo</h1>
+  <p class="lead">Get Vault Node running on your Mac in under 15 minutes. All processing stays on your machine.</p>
+
+  <div class="note">
+    ⚠ This is an MVP for demonstration. Do not use in production without adding authentication.
+  </div>
+
+  <div class="step-box">
+    <h3><span class="num">1</span> Install prerequisites</h3>
+    <p>Install Python 3.11+, Node.js 18+, and Ollama:</p>
+    <pre><code>brew install ollama python@3.11 node</code></pre>
+  </div>
+
+  <div class="step-box">
+    <h3><span class="num">2</span> Pull a local model</h3>
+    <p>Vault Node needs a local LLM and an embedding model via Ollama:</p>
+    <pre><code>ollama pull llama3              # ~4 GB – LLM for answers
+ollama pull nomic-embed-text    # ~250 MB – for embeddings</code></pre>
+  </div>
+
+  <div class="step-box">
+    <h3><span class="num">3</span> Clone and set up</h3>
+    <pre><code>git clone https://github.com/alexdvoyn/vault.git
+cd vault
+make setup</code></pre>
+    <p>This creates a Python virtualenv and installs all dependencies.</p>
+  </div>
+
+  <div class="step-box">
+    <h3><span class="num">4</span> Start everything</h3>
+    <pre><code>make dev</code></pre>
+    <p>This starts the FastAPI backend on <strong>http://localhost:8000</strong> and the Vite frontend on <strong>http://localhost:5173</strong>.</p>
+  </div>
+
+  <div class="step-box">
+    <h3><span class="num">5</span> Index a folder</h3>
+    <p>Open <a href="http://localhost:5173" target="_blank">http://localhost:5173</a> in your browser. Enter a local folder path (e.g. <code>~/Documents/test-docs</code>) and click <strong>Index Folder</strong>.</p>
+    <p>Supported formats: .pdf, .docx, .txt, .md</p>
+  </div>
+
+  <div class="screenshot-placeholder">
+    [Demo UI screenshot — left: indexed sources, center: chat with citations, right: workflows + audit]
+  </div>
+
+  <div class="step-box">
+    <h3><span class="num">6</span> Ask questions</h3>
+    <p>Type any question about your documents in the chat panel. Answers include source citations (file name, page number, excerpt).</p>
+  </div>
+
+  <div class="step-box">
+    <h3><span class="num">7</span> Try workflow actions</h3>
+    <p>In the right panel:</p>
+    <ul style="margin-left:16px;font-size:.9rem;color:var(--text-muted);display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+      <li>Enter a file path and click <strong>Summarise</strong> to get a structured summary, key risks, and action items.</li>
+      <li>Click <strong>Generate Weekly Report</strong> to get a cross-document summary of the indexed knowledge base.</li>
+      <li>Click <strong>↓ Export Audit Log</strong> to download a JSON Lines file of all actions.</li>
+    </ul>
+  </div>
+
+  <div class="step-box">
+    <h3><span class="num">8</span> Configuration</h3>
+    <p>Edit <code>.env</code> to change the model, bind address, or storage paths. See the full list in the <a href="https://github.com/alexdvoyn/vault#configuration">README</a>.</p>
+    <pre><code>OLLAMA_MODEL=mistral          # use a different model
+BIND_HOST=0.0.0.0             # expose on LAN (use with care)
+CHUNK_SIZE=256                # smaller chunks for precise retrieval</code></pre>
+  </div>
+
+  <div style="margin-top:40px;text-align:center;">
+    <a href="index.html#contact" class="btn btn-primary btn-lg">Request a guided demo</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-legal">
+      Not affiliated with Apple Inc. &nbsp;·&nbsp; © 2024 Vault Node
+    </div>
+  </div>
+</footer>
+</body>
+</html>

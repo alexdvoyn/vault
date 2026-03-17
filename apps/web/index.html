@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vault Node – Local Demo</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="#1e40af"/>
+          <path d="M7 14L14 7L21 14L14 21L7 14Z" fill="white" opacity="0.9"/>
+          <circle cx="14" cy="14" r="3" fill="#93c5fd"/>
+        </svg>
+        <span>Vault Node</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnExportLog" class="btn-ghost btn-sm">↓ Export Audit Log</button>
+        <span id="statusBadge" class="badge badge-idle">●&nbsp;Idle</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Left panel: sources + indexing -->
+      <aside class="panel-left">
+        <h2 class="panel-title">Sources</h2>
+
+        <div class="index-section">
+          <label class="field-label" for="folderInput">Local folder path</label>
+          <input
+            id="folderInput"
+            type="text"
+            class="text-input"
+            placeholder="/Users/you/Documents/matters"
+          />
+          <button id="btnIndex" class="btn-primary btn-block">Index Folder</button>
+          <div id="indexProgress" class="progress-wrap hidden">
+            <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+            <span id="progressLabel" class="progress-label">0 / 0</span>
+          </div>
+        </div>
+
+        <h3 class="section-title">Indexed files</h3>
+        <ul id="fileList" class="file-list">
+          <li class="file-list-empty">No files indexed yet.</li>
+        </ul>
+      </aside>
+
+      <!-- Center panel: chat -->
+      <main class="panel-center">
+        <h2 class="panel-title">Ask</h2>
+        <div id="chatMessages" class="chat-messages"></div>
+        <form id="chatForm" class="chat-form">
+          <input
+            id="chatInput"
+            type="text"
+            class="text-input"
+            placeholder="Ask a question about your documents…"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-primary">Send</button>
+        </form>
+      </main>
+
+      <!-- Right panel: workflows + audit snippet -->
+      <aside class="panel-right">
+        <h2 class="panel-title">Workflows</h2>
+
+        <div class="workflow-section">
+          <label class="field-label" for="summariseInput">Summarise file</label>
+          <input
+            id="summariseInput"
+            type="text"
+            class="text-input"
+            placeholder="/path/to/file.pdf"
+          />
+          <button id="btnSummarise" class="btn-secondary btn-block">Summarise</button>
+        </div>
+
+        <div class="workflow-section">
+          <button id="btnWeeklyReport" class="btn-secondary btn-block">Generate Weekly Report</button>
+        </div>
+
+        <div id="workflowResult" class="workflow-result hidden"></div>
+
+        <h3 class="section-title">Recent Audit</h3>
+        <ul id="auditList" class="audit-list">
+          <li class="audit-empty">No entries yet.</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
