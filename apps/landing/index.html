@@ -1,595 +1,378 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vault Node – Private AI Workflow + Smart Storage</title>
-  <meta name="description" content="On-premises AI knowledge platform for law, finance, and agencies. Index your files locally, ask questions with citations, and automate workflows — zero cloud exposure." />
-  <meta property="og:title" content="Vault Node – Private AI Workflow + Smart Storage" />
-  <meta property="og:description" content="On-premises AI for regulated industries. No cloud. Full control." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vault Node | On‑Prem AI Workflows on a Mac Studio Node</title>
+  <meta name="description" content="Vault Node delivers a preconfigured Mac Studio node with on‑prem AI workflows and knowledge search for Law, Finance/FinTech, and Agencies handling sensitive client data." />
   <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta property="og:title" content="Vault Node | On‑Prem AI Workflows on a Mac Studio Node" />
+  <meta property="og:description" content="Hardware included: a preconfigured Mac Studio node that runs AI workflows locally for speed, privacy, and defensible outputs." />
+  <meta property="og:image" content="assets/og-image.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vault Node | On‑Prem AI Workflows on a Mac Studio Node" />
+  <meta name="twitter:description" content="Preconfigured Mac Studio hardware included. Local AI workflow and knowledge node for sensitive client work." />
+  <meta name="twitter:image" content="assets/og-image.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-
-<!-- ── Navigation ─────────────────────────────────────────────────────────── -->
-<nav class="nav" id="nav">
-  <div class="nav-inner container">
-    <a href="#" class="nav-logo" aria-label="Vault Node home">
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="#1e40af"/>
-        <path d="M8 16L16 8L24 16L16 24L8 16Z" fill="white" opacity="0.9"/>
-        <circle cx="16" cy="16" r="4" fill="#93c5fd"/>
+<header class="topbar" id="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#home" aria-label="Vault Node home">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect width="28" height="28" rx="7" fill="currentColor"></rect>
+        <path d="M8 14L14 8L20 14L14 20L8 14Z" fill="white" opacity="0.92"></path>
+        <circle cx="14" cy="14" r="3" fill="#bfdbfe"></circle>
       </svg>
       <span>Vault Node</span>
     </a>
-    <ul class="nav-links" role="list">
-      <li><a href="#product">Product</a></li>
-      <li><a href="#use-cases">Use Cases</a></li>
-      <li><a href="#security">Security</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ul>
-    <div class="nav-actions">
-      <a href="#contact" class="btn btn-primary btn-sm">Request demo</a>
-      <button class="nav-mobile-toggle" aria-label="Open menu" aria-expanded="false" id="mobileToggle">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-controls="mobileNav" aria-expanded="false" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="#product">Product</a>
+      <a href="#use-cases">Use Cases</a>
+      <a href="#security">Security</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <button class="btn btn-primary btn-sm" type="button" data-open-demo>Request demo</button>
+    </nav>
   </div>
-  <div class="nav-mobile-menu" id="mobileMenu" hidden>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>
     <a href="#product">Product</a>
     <a href="#use-cases">Use Cases</a>
     <a href="#security">Security</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
-    <a href="#contact" class="btn btn-primary btn-sm">Request demo</a>
-  </div>
-</nav>
+    <button class="btn btn-primary btn-sm" type="button" data-open-demo>Request demo</button>
+  </nav>
+</header>
 
-<!-- ── Hero ───────────────────────────────────────────────────────────────── -->
-<section class="hero" id="hero">
-  <div class="container hero-inner">
-    <div class="hero-text">
-      <div class="hero-badge">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="#22c55e"/><path d="M4 7l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        On-premises · No cloud AI
+<main id="home">
+  <section class="hero section" id="product">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">On‑prem AI workflows for sensitive teams</p>
+        <h1>Get a preconfigured <span>Mac Studio node included</span> with Vault Node for private AI workflows.</h1>
+        <p class="lead">Vault Node is an on‑prem AI workflow + knowledge node for Law, Finance/FinTech, and Agencies. It runs locally on the included Mac Studio for fast responses and data privacy by default.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" type="button" data-open-demo>Request demo</button>
+          <a class="btn btn-secondary" href="#pricing">View pricing</a>
+        </div>
+        <ul class="cred-list" role="list">
+          <li><strong>Hardware delivered and configured</strong> — Mac Studio included in every tier.</li>
+          <li><strong>Defensible outputs</strong> — citations and exportable audit trails for regulated workflows.</li>
+          <li><strong>Practical rollout</strong> — onboarding, admin controls, and support from week one.</li>
+        </ul>
       </div>
-      <h1 class="hero-headline">Your documents.<br/>Your AI.<br/>Your network.</h1>
-      <p class="hero-sub">
-        Vault Node is a private AI knowledge platform that runs on a single node inside your infrastructure.
-        Index your existing files, ask questions with full citations, and automate regulated workflows —
-        without ever sending data to the cloud.
-      </p>
-      <ul class="hero-bullets" role="list">
-        <li>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1e40af"/><path d="M5 8l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          On-prem deployment, air-gap ready
-        </li>
-        <li>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1e40af"/><path d="M5 8l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          No cloud AI — models run locally via Ollama
-        </li>
-        <li>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1e40af"/><path d="M5 8l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Exportable, audit-ready logs
-        </li>
+      <div class="product-mock-wrap" aria-label="Vault Node product interface preview" role="img">
+        <div class="product-mock">
+          <div class="mock-panel mock-sources">
+            <h2>Sources</h2>
+            <ul role="list">
+              <li>Dataroom / M&amp;A / signed_agreements/</li>
+              <li>Finance / Policies / q4_controls.pdf</li>
+              <li>Legal / Matter 438 / witness_notes.docx</li>
+              <li>Agency / Client Meridian / brief_v7.pptx</li>
+            </ul>
+            <div class="chip">+ Index local folder</div>
+          </div>
+          <div class="mock-panel mock-chat">
+            <h2>Chat with citations</h2>
+            <p class="msg user">Summarise indemnity limits for Meridian and show source pages.</p>
+            <p class="msg ai">Cap is 2× contract value in the MSA with carve‑outs for confidentiality breaches.<span class="citation">[MSA_v5.pdf p.14] [Amendment_2.pdf p.2]</span></p>
+            <div class="input">Ask a question or run a workflow…</div>
+          </div>
+          <div class="mock-panel mock-actions">
+            <h2>Workflow actions</h2>
+            <ul role="list" class="action-list">
+              <li>Extract key clauses</li>
+              <li>Generate client update memo</li>
+              <li>Compare policy revisions</li>
+            </ul>
+            <h3>Audit log</h3>
+            <pre>09:14  j.singh  query  matter_438/
+09:16  m.ross   workflow  clause_extract
+09:19  j.singh  export  memo_q4.docx</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted" id="what-you-get">
+    <div class="container narrow">
+      <h2>What you get</h2>
+      <ul class="checklist" role="list">
+        <li>Mac Studio node (hardware included, preconfigured)</li>
+        <li>Vault Node software with local indexing, chat, and workflows</li>
+        <li>Implementation onboarding for your sources, users, and permissions</li>
+        <li>Admin-controlled software updates</li>
+        <li>Ongoing support and operational guidance</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <h2>How it works</h2>
+      <div class="steps-grid">
+        <article class="card step-card"><p class="step">1</p><h3>Connect</h3><p>Connect approved local folders, network shares, and document repositories.</p></article>
+        <article class="card step-card"><p class="step">2</p><h3>Index locally</h3><p>Vault Node processes content on the Mac Studio node inside your environment.</p></article>
+        <article class="card step-card"><p class="step">3</p><h3>Ask &amp; automate</h3><p>Teams query with citations and execute repeatable workflows per role.</p></article>
+        <article class="card step-card"><p class="step">4</p><h3>Export defensible outputs</h3><p>Export summaries, reports, and logs that retain source traceability.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted" id="use-cases">
+    <div class="container">
+      <h2>Use cases by team</h2>
+      <div class="use-case-grid">
+        <article class="card use-case-card">
+          <h3>Law</h3>
+          <h4>Outcomes</h4>
+          <ul role="list">
+            <li>Faster matter prep with cited answers from local case files</li>
+            <li>Consistent drafting support with reusable firm playbooks</li>
+            <li>Reduced review risk with source-linked outputs</li>
+          </ul>
+          <h4>Example actions/prompts</h4>
+          <ul role="list">
+            <li>"Compare indemnity clauses across active vendor contracts."</li>
+            <li>"Draft a witness briefing memo with cited evidence excerpts."</li>
+            <li>"Build a filing checklist for Matter 438 from prior templates."</li>
+          </ul>
+        </article>
+        <article class="card use-case-card">
+          <h3>Finance &amp; FinTech</h3>
+          <h4>Outcomes</h4>
+          <ul role="list">
+            <li>Quicker policy and control analysis for audit readiness</li>
+            <li>Better due-diligence throughput on private deal rooms</li>
+            <li>Documented decision trails for compliance reviews</li>
+          </ul>
+          <h4>Example actions/prompts</h4>
+          <ul role="list">
+            <li>"List policy changes between Q3 and Q4 with impact notes."</li>
+            <li>"Summarise AML obligations in this partner agreement set."</li>
+            <li>"Export an audit-ready evidence pack for control 7.2."</li>
+          </ul>
+        </article>
+        <article class="card use-case-card">
+          <h3>Agencies</h3>
+          <h4>Outcomes</h4>
+          <ul role="list">
+            <li>Faster reuse of approved client materials and case studies</li>
+            <li>Stronger governance of usage rights and contract terms</li>
+            <li>Cleaner monthly reporting from distributed project files</li>
+          </ul>
+          <h4>Example actions/prompts</h4>
+          <ul role="list">
+            <li>"Find approved copy blocks for the Meridian launch plan."</li>
+            <li>"Show image usage constraints for Henderson campaign assets."</li>
+            <li>"Generate a client update from this month’s delivery docs."</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security">
+    <div class="container">
+      <h2>Security &amp; privacy boundaries</h2>
+      <p class="section-intro">Vault Node is designed for organizations that handle sensitive client data and need clear controls over where processing happens.</p>
+      <div class="security-facts-grid">
+        <article class="card"><h3>No cloud by default</h3><p>Core indexing, retrieval, and workflow execution run locally on your node.</p></article>
+        <article class="card"><h3>Local processing</h3><p>Documents stay in your environment; Vault Node reads approved sources only.</p></article>
+        <article class="card"><h3>Admin-controlled updates</h3><p>Administrators decide when software updates are applied.</p></article>
+        <article class="card"><h3>RBAC</h3><p>Role-based access limits who can query, automate, export, and administer data.</p></article>
+        <article class="card"><h3>Exportable audit logs</h3><p>Actions are logged and can be exported for reviews and incident response.</p></article>
+        <article class="card"><h3>Configurable connectors</h3><p>Data source connectors are enabled only by explicit admin choice.</p></article>
+      </div>
+
+      <div class="architecture" role="img" aria-label="Architecture diagram showing users, local network, and optional outbound update channel">
+        <div class="arch-col">
+          <h3>Users</h3>
+          <p>Law / Finance / Agency teams</p>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">→</div>
+        <div class="arch-col highlight">
+          <h3>Vault Node (Mac Studio)</h3>
+          <p>Local indexing, retrieval, workflows, audit logs</p>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">→</div>
+        <div class="arch-col">
+          <h3>Approved local sources</h3>
+          <p>File shares, client folders, document repositories</p>
+        </div>
+        <div class="arch-note">Optional outbound channel: admin-approved software updates only.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted" id="roi">
+    <div class="container">
+      <h2>ROI calculator</h2>
+      <div class="roi-grid card">
+        <label for="roiUsers">Number of users
+          <input id="roiUsers" type="number" min="1" value="15" />
+        </label>
+        <label for="roiRate">Average hourly cost (€)
+          <input id="roiRate" type="number" min="1" value="65" />
+        </label>
+        <label for="roiHours">Hours saved per user / week
+          <input id="roiHours" type="number" min="0" step="0.5" value="2" />
+        </label>
+        <div class="roi-result" aria-live="polite">
+          <p>Estimated monthly savings</p>
+          <strong id="roiResult">€0</strong>
+        </div>
+      </div>
+      <p class="disclaimer">Estimate only. Actual outcomes depend on process quality, adoption, and workload patterns.</p>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <h2>Pricing</h2>
+      <div class="pricing-grid">
+        <article class="card pricing-card">
+          <h3>Pilot (6–8 weeks)</h3>
+          <p class="price">€3,500 setup + €1,500/month</p>
+          <p class="pill">Mac Studio included</p>
+          <ul role="list">
+            <li>Guided onboarding and first source integrations</li>
+            <li>Up to 10 users for pilot validation</li>
+            <li>Core workflows and audit export setup</li>
+          </ul>
+          <button class="btn btn-secondary btn-block" type="button" data-open-demo>Request demo</button>
+        </article>
+        <article class="card pricing-card featured">
+          <h3>Team</h3>
+          <p class="price">€24,000/year per node incl 25 users</p>
+          <p class="pill">Mac Studio included</p>
+          <ul role="list">
+            <li>Production node for ongoing operations</li>
+            <li>Role-based access and admin controls</li>
+            <li>Standard support and update guidance</li>
+          </ul>
+          <button class="btn btn-primary btn-block" type="button" data-open-demo>Request demo</button>
+        </article>
+        <article class="card pricing-card">
+          <h3>Enterprise</h3>
+          <p class="price">Talk to sales</p>
+          <p class="pill">Mac Studio included</p>
+          <ul role="list">
+            <li>Multi-node architecture planning</li>
+            <li>Premium SLA options</li>
+            <li>Custom governance and rollout support</li>
+          </ul>
+          <button class="btn btn-secondary btn-block" type="button" data-open-demo>Request demo</button>
+        </article>
+      </div>
+      <div class="addons card">
+        <h3>Common add-ons</h3>
+        <ul role="list">
+          <li>Workflow packs by domain (legal review, compliance, reporting)</li>
+          <li>Premium SLA (response and recovery targets)</li>
+          <li>Extra seats for Team plans</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted" id="faq">
+    <div class="container narrow">
+      <h2>FAQ</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Is this just a NAS?</summary>
+          <p>No. Vault Node includes compute, AI workflow software, retrieval with citations, RBAC, and auditability. It operates on data you already store in your environment.</p>
+        </details>
+        <details>
+          <summary>Do you send data to the cloud?</summary>
+          <p>No cloud by default. Core processing is local on the Mac Studio node. Any optional outbound service is administrator-controlled.</p>
+        </details>
+        <details>
+          <summary>How long does setup take?</summary>
+          <p>Most pilots are live in 6–8 weeks, including source connection, onboarding, and workflow configuration.</p>
+        </details>
+        <details>
+          <summary>What data sources are supported?</summary>
+          <p>Typical deployments start with local folders, network shares, and selected repositories. Source scope is configured with your administrators.</p>
+        </details>
+        <details>
+          <summary>What happens if we cancel?</summary>
+          <p>You retain your local data and exported outputs. We provide an offboarding checklist for access removal and operational handover.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section final-cta" id="contact">
+    <div class="container final-cta-inner">
+      <h2>Need private AI workflows without moving sensitive client data off-site?</h2>
+      <p>Request a demo to see the Mac Studio node, governance controls, and domain workflows in practice.</p>
       <div class="hero-ctas">
-        <a href="#contact" class="btn btn-primary btn-lg">Request a demo</a>
-        <a href="#product" class="btn btn-ghost btn-lg">See how it works</a>
+        <button class="btn btn-primary" type="button" data-open-demo>Request demo</button>
+        <a class="btn btn-secondary" href="mailto:hello@vaultnode.io?subject=Book%20a%20call" aria-label="Book a call">Book a call</a>
       </div>
     </div>
+  </section>
+</main>
 
-    <!-- Product UI mockup -->
-    <div class="hero-mockup" aria-label="Vault Node interface preview" role="img">
-      <div class="mockup-bar">
-        <span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
-        <span class="mockup-title">Vault Node · Local Demo</span>
-      </div>
-      <div class="mockup-layout">
-        <!-- Left: sources -->
-        <div class="mockup-col mockup-sources">
-          <div class="mockup-col-title">Sources</div>
-          <div class="mockup-file active">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2" stroke="#3b82f6" stroke-width="1.2"/><path d="M3 4h6M3 6h6M3 8h4" stroke="#3b82f6" stroke-width="1" stroke-linecap="round"/></svg>
-            merger_agreement_v4.pdf
-          </div>
-          <div class="mockup-file">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2" stroke="#64748b" stroke-width="1.2"/><path d="M3 4h6M3 6h6M3 8h4" stroke="#64748b" stroke-width="1" stroke-linecap="round"/></svg>
-            kyc_policy_2024.docx
-          </div>
-          <div class="mockup-file">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2" stroke="#64748b" stroke-width="1.2"/><path d="M3 4h6M3 6h6M3 8h4" stroke="#64748b" stroke-width="1" stroke-linecap="round"/></svg>
-            Q4_compliance_report.pdf
-          </div>
-          <div class="mockup-index-btn">↑ Index folder</div>
-        </div>
-        <!-- Center: chat -->
-        <div class="mockup-col mockup-chat">
-          <div class="mockup-col-title">Ask</div>
-          <div class="mockup-msg mockup-msg-user">What are the indemnification limits?</div>
-          <div class="mockup-msg mockup-msg-ai">
-            The indemnification cap is set at 2× the transaction value per §12.4…
-            <div class="mockup-citations">
-              <span class="mockup-chip">[1] merger_agreement_v4.pdf p.14</span>
-            </div>
-          </div>
-          <div class="mockup-input">Ask a question about your documents…</div>
-        </div>
-        <!-- Right: workflows + audit -->
-        <div class="mockup-col mockup-actions">
-          <div class="mockup-col-title">Workflows</div>
-          <div class="mockup-action-btn">Summarise file</div>
-          <div class="mockup-action-btn">Weekly report</div>
-          <div class="mockup-col-title" style="margin-top:12px;">Audit</div>
-          <div class="mockup-audit-row"><span class="mockup-audit-action">query</span> · 14:22</div>
-          <div class="mockup-audit-row"><span class="mockup-audit-action">index</span> · 14:18</div>
-          <div class="mockup-audit-row"><span class="mockup-audit-action">summarise</span> · 14:15</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Social proof ────────────────────────────────────────────────────────── -->
-<section class="social-proof">
-  <div class="container">
-    <p class="social-proof-label">Built for teams handling sensitive data</p>
-    <div class="logo-row" aria-label="Target industries">
-      <span class="logo-item">Law Firms</span>
-      <span class="logo-sep"></span>
-      <span class="logo-item">FinTech</span>
-      <span class="logo-sep"></span>
-      <span class="logo-item">Private Equity</span>
-      <span class="logo-sep"></span>
-      <span class="logo-item">Compliance Teams</span>
-      <span class="logo-sep"></span>
-      <span class="logo-item">Creative Agencies</span>
-      <span class="logo-sep"></span>
-      <span class="logo-item">Insurance</span>
-    </div>
-  </div>
-</section>
-
-<!-- ── Problem ────────────────────────────────────────────────────────────── -->
-<section class="section section-alt" id="problem">
-  <div class="container">
-    <div class="section-label">The problem</div>
-    <h2 class="section-title">Cloud AI doesn't work for regulated data</h2>
-    <div class="problem-grid">
-      <div class="problem-card">
-        <div class="problem-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#ef4444" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Sensitive data can't leave the network</h3>
-        <p>Client files, deal documents, and compliance records cannot be uploaded to external AI services. Regulatory, contractual, and ethical barriers are real.</p>
-      </div>
-      <div class="problem-card">
-        <div class="problem-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#f59e0b" stroke-width="1.8"/><path d="M12 6v6l4 2" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </div>
-        <h3>Staff spend hours on manual assembly</h3>
-        <p>Finding the right clause, assembling a deal pack, or producing a compliance summary can take a full day — work that structured AI could do in minutes.</p>
-      </div>
-      <div class="problem-card">
-        <div class="problem-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 11l3 3L22 4" stroke="#ef4444" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="#ef4444" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </div>
-        <h3>Audits and investigations are slow and risky</h3>
-        <p>Without a searchable, citable knowledge base, responding to a regulator or internal audit means slow manual review with high error risk.</p>
-      </div>
-      <div class="problem-card">
-        <div class="problem-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" stroke="#94a3b8" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="#94a3b8" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="#94a3b8" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="#94a3b8" stroke-width="1.8"/></svg>
-        </div>
-        <h3>Data is scattered across siloed systems</h3>
-        <p>Files live across shared drives, email attachments, DMS platforms, and local folders — no unified search, no provenance, no workflow automation.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Solution ───────────────────────────────────────────────────────────── -->
-<section class="section" id="product">
-  <div class="container">
-    <div class="section-label">The solution</div>
-    <h2 class="section-title">A private AI node that works inside your network</h2>
-    <p class="section-sub">Vault Node indexes your existing files locally, answers questions with source citations, and automates structured workflows — using open-source models that never phone home.</p>
-
-    <div class="steps-row">
-      <div class="step">
-        <div class="step-num">01</div>
-        <div class="step-icon">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4v20M4 14h20" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/><rect x="6" y="6" width="16" height="16" rx="3" stroke="#3b82f6" stroke-width="1.5"/></svg>
-        </div>
-        <h3>Connect sources</h3>
-        <p>Point Vault Node at a local folder. Supports PDF, DOCX, TXT, and Markdown. No migration required.</p>
-      </div>
-      <div class="step-arrow" aria-hidden="true">→</div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <div class="step-icon">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="4" stroke="#3b82f6" stroke-width="1.5"/><path d="M8 14h12M8 10h12M8 18h8" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </div>
-        <h3>Index locally</h3>
-        <p>Documents are chunked, embedded, and stored in a local vector store. All processing stays on the node.</p>
-      </div>
-      <div class="step-arrow" aria-hidden="true">→</div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <div class="step-icon">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="10" stroke="#3b82f6" stroke-width="1.5"/><path d="M10 14l3 3 5-6" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Ask &amp; automate</h3>
-        <p>Ask questions in plain language. Answers include citations (file name, excerpt, page). Trigger workflow actions.</p>
-      </div>
-      <div class="step-arrow" aria-hidden="true">→</div>
-      <div class="step">
-        <div class="step-num">04</div>
-        <div class="step-icon">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4v14M8 14l6 6 6-6" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 22h20" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </div>
-        <h3>Export defensible outputs</h3>
-        <p>Download summaries, reports, and audit logs. Every action is timestamped and attributed.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Use Cases ──────────────────────────────────────────────────────────── -->
-<section class="section section-alt" id="use-cases">
-  <div class="container">
-    <div class="section-label">Use cases</div>
-    <h2 class="section-title">Built for verticals where data stays in-house</h2>
-
-    <div class="tabs" role="tablist" aria-label="Industry use cases">
-      <button class="tab active" role="tab" aria-selected="true" aria-controls="tab-law" id="btn-law">Law</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="tab-finance" id="btn-finance">Finance / FinTech</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="tab-agencies" id="btn-agencies">Agencies</button>
-    </div>
-
-    <div class="tab-panels">
-      <!-- Law -->
-      <div class="tab-panel active" role="tabpanel" id="tab-law" aria-labelledby="btn-law">
-        <div class="use-case-grid">
-          <div class="use-case-outcomes">
-            <h3>Outcomes</h3>
-            <ul>
-              <li><strong>70% faster</strong> matter research — find relevant precedents across your matter base in seconds</li>
-              <li><strong>Reduced risk</strong> — citations ensure every answer traces back to a source document</li>
-              <li><strong>Faster delivery</strong> — brief drafting support, clause extraction, and matter-pack assembly</li>
-            </ul>
-          </div>
-          <div class="use-case-prompts">
-            <h3>Example prompts</h3>
-            <div class="prompt-card">"Summarise the indemnification clauses across all active matters."</div>
-            <div class="prompt-card">"What are the governing law provisions in the Meridian deal documents?"</div>
-            <div class="prompt-card">"Generate a weekly status report for the Eastwood matter."</div>
-          </div>
-        </div>
-      </div>
-      <!-- Finance -->
-      <div class="tab-panel" role="tabpanel" id="tab-finance" aria-labelledby="btn-finance" hidden>
-        <div class="use-case-grid">
-          <div class="use-case-outcomes">
-            <h3>Outcomes</h3>
-            <ul>
-              <li><strong>Faster audit prep</strong> — structured Q&amp;A over compliance documents with source trail</li>
-              <li><strong>Reduced KYC/AML risk</strong> — surface policy gaps and flag outstanding items automatically</li>
-              <li><strong>Deal room intelligence</strong> — ask questions across VDR documents without exporting them</li>
-            </ul>
-          </div>
-          <div class="use-case-prompts">
-            <h3>Example prompts</h3>
-            <div class="prompt-card">"What AML controls are documented in the current policy set?"</div>
-            <div class="prompt-card">"Identify outstanding conditions in the term sheet vs. final SPA."</div>
-            <div class="prompt-card">"Produce a compliance summary for Q4 regulatory review."</div>
-          </div>
-        </div>
-      </div>
-      <!-- Agencies -->
-      <div class="tab-panel" role="tabpanel" id="tab-agencies" aria-labelledby="btn-agencies" hidden>
-        <div class="use-case-grid">
-          <div class="use-case-outcomes">
-            <h3>Outcomes</h3>
-            <ul>
-              <li><strong>Pitch reuse</strong> — surface relevant past work, case studies, and credentials instantly</li>
-              <li><strong>Asset search</strong> — find approved copy, brand assets, and contract terms across client folders</li>
-              <li><strong>Faster reporting</strong> — auto-generate client update reports from brief and asset files</li>
-            </ul>
-          </div>
-          <div class="use-case-prompts">
-            <h3>Example prompts</h3>
-            <div class="prompt-card">"Find all approved taglines used for the Meridian brand campaign."</div>
-            <div class="prompt-card">"What usage rights do we hold for assets in the Henderson project folder?"</div>
-            <div class="prompt-card">"Generate a monthly summary for the Henderson client from project notes."</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Security ───────────────────────────────────────────────────────────── -->
-<section class="section" id="security">
-  <div class="container">
-    <div class="section-label">Security</div>
-    <h2 class="section-title">No cloud by default</h2>
-    <p class="section-sub">Your data never leaves your network. Every component runs locally — models, embeddings, vector store, and inference.</p>
-
-    <div class="security-layout">
-      <div class="security-facts">
-        <div class="security-fact">
-          <div class="security-icon">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2l7 3v5c0 4-3 7-7 8C3 17 0 14 0 10V5l7-3z" stroke="#22c55e" stroke-width="1.5" fill="none"/><path d="M7 10l2 2 4-4" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div>
-            <strong>Data never leaves your network</strong>
-            <p>No telemetry, no model training on your data, no third-party API calls.</p>
-          </div>
-        </div>
-        <div class="security-fact">
-          <div class="security-icon">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="8" width="14" height="11" rx="2" stroke="#22c55e" stroke-width="1.5"/><path d="M7 8V6a3 3 0 116 0v2" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <div>
-            <strong>Models run locally</strong>
-            <p>LLM inference via Ollama on your hardware. No OpenAI, no Anthropic, no internet required.</p>
-          </div>
-        </div>
-        <div class="security-fact">
-          <div class="security-icon">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="#22c55e" stroke-width="1.5"/><path d="M10 6v5l3 2" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <div>
-            <strong>Admin-controlled updates</strong>
-            <p>No automatic cloud updates. You control when and what gets updated.</p>
-          </div>
-        </div>
-        <div class="security-fact">
-          <div class="security-icon">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M9 2H4a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V9" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/><path d="M14 2l4 4-8 8H6v-4L14 2z" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div>
-            <strong>Role-based access</strong>
-            <p>Restrict access by user role. Department or matter-level isolation on roadmap.</p>
-          </div>
-        </div>
-        <div class="security-fact">
-          <div class="security-icon">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h14M10 3v14" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/><rect x="1" y="1" width="18" height="18" rx="3" stroke="#22c55e" stroke-width="1.5"/></svg>
-          </div>
-          <div>
-            <strong>Exportable audit logs</strong>
-            <p>Every query, index, and workflow action is logged with timestamp, user, and files accessed. Download as JSON Lines.</p>
-          </div>
-        </div>
-        <div class="security-fact">
-          <div class="security-icon">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="#22c55e" stroke-width="1.5"/><path d="M7 10h6M10 7v6" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <div>
-            <strong>Localhost binding by default</strong>
-            <p>API binds to 127.0.0.1 out of the box. LAN exposure requires explicit configuration.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Architecture diagram -->
-      <div class="security-arch" aria-label="Security architecture diagram" role="img">
-        <div class="arch-title">Architecture (single node)</div>
-        <div class="arch-diagram">
-          <div class="arch-zone arch-zone-network">
-            <div class="arch-zone-label">Your network perimeter</div>
-            <div class="arch-node-row">
-              <div class="arch-node">Files<br/><span class="arch-sub">NAS / local</span></div>
-              <div class="arch-arrow">→</div>
-              <div class="arch-node arch-node-primary">Vault Node<br/><span class="arch-sub">index + RAG</span></div>
-              <div class="arch-arrow">→</div>
-              <div class="arch-node">Browser UI<br/><span class="arch-sub">localhost</span></div>
-            </div>
-            <div class="arch-sub-row">
-              <div class="arch-node arch-node-sub">Ollama<br/><span class="arch-sub">LLM + embed</span></div>
-              <div class="arch-node arch-node-sub">FAISS<br/><span class="arch-sub">vector store</span></div>
-              <div class="arch-node arch-node-sub">Audit log<br/><span class="arch-sub">local file</span></div>
-            </div>
-          </div>
-          <div class="arch-barrier">
-            <div class="arch-barrier-label">No outbound connections</div>
-          </div>
-          <div class="arch-cloud">
-            <span>☁ Cloud</span>
-            <span class="arch-blocked">blocked</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── ROI Calculator ─────────────────────────────────────────────────────── -->
-<section class="section section-alt" id="roi">
-  <div class="container">
-    <div class="section-label">ROI</div>
-    <h2 class="section-title">Estimate your monthly savings</h2>
-    <p class="section-sub">Based on time saved on document research, assembly, and reporting.</p>
-
-    <div class="roi-calculator">
-      <div class="roi-inputs">
-        <div class="roi-field">
-          <label for="roiUsers">Team members using Vault Node</label>
-          <input type="number" id="roiUsers" value="10" min="1" max="500" />
-        </div>
-        <div class="roi-field">
-          <label for="roiRate">Average hourly cost (€)</label>
-          <input type="number" id="roiRate" value="85" min="1" max="1000" />
-        </div>
-        <div class="roi-field">
-          <label for="roiHours">Hours saved per person per week</label>
-          <input type="number" id="roiHours" value="3" min="0.5" max="40" step="0.5" />
-        </div>
-      </div>
-      <div class="roi-output">
-        <div class="roi-result-label">Estimated monthly savings</div>
-        <div class="roi-result-value" id="roiResult">€10,200</div>
-        <div class="roi-disclaimer">
-          Illustrative estimate only. Actual savings depend on team usage patterns, task types, and model performance.
-          Not financial advice.
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Pricing ────────────────────────────────────────────────────────────── -->
-<section class="section" id="pricing">
-  <div class="container">
-    <div class="section-label">Pricing</div>
-    <h2 class="section-title">Straightforward pricing, no surprises</h2>
-
-    <div class="pricing-grid">
-      <div class="pricing-card">
-        <div class="pricing-tier">Pilot</div>
-        <div class="pricing-price">€3,500 <span class="pricing-setup">setup</span></div>
-        <div class="pricing-period">+ €1,500 / month</div>
-        <p class="pricing-desc">For teams wanting to validate Vault Node on real data before committing. 6–8 week engagement.</p>
-        <ul class="pricing-features">
-          <li>Single node deployment</li>
-          <li>Up to 10 users</li>
-          <li>Onboarding &amp; setup support</li>
-          <li>2 workflow packs included</li>
-          <li>Email support</li>
-          <li>Transition path to Team tier</li>
-        </ul>
-        <a href="#contact" class="btn btn-secondary btn-block">Get started</a>
-      </div>
-
-      <div class="pricing-card pricing-card-featured">
-        <div class="pricing-tier-badge">Most popular</div>
-        <div class="pricing-tier">Team</div>
-        <div class="pricing-price">€24,000 <span class="pricing-setup">/ year</span></div>
-        <div class="pricing-period">per node · 25 users included</div>
-        <p class="pricing-desc">For teams with ongoing document-intensive work where AI assistance delivers consistent ROI.</p>
-        <ul class="pricing-features">
-          <li>Single node, 25 users</li>
-          <li>All workflow packs</li>
-          <li>Priority onboarding</li>
-          <li>Quarterly updates</li>
-          <li>Dedicated Slack channel</li>
-          <li>SLA: next business day response</li>
-        </ul>
-        <a href="#contact" class="btn btn-primary btn-block">Request demo</a>
-      </div>
-
-      <div class="pricing-card">
-        <div class="pricing-tier">Enterprise</div>
-        <div class="pricing-price">Custom</div>
-        <div class="pricing-period">multi-node · unlimited users</div>
-        <p class="pricing-desc">For organisations requiring multi-node deployment, SSO, custom connectors, or premium SLA.</p>
-        <ul class="pricing-features">
-          <li>Multi-node &amp; HA options</li>
-          <li>SSO / RBAC</li>
-          <li>Custom workflow development</li>
-          <li>Premium SLA (4-hour response)</li>
-          <li>Dedicated CS engineer</li>
-          <li>Air-gap deployment option</li>
-        </ul>
-        <a href="#contact" class="btn btn-secondary btn-block">Talk to sales</a>
-      </div>
-    </div>
-
-    <div class="addons">
-      <h3>Frequently requested add-ons</h3>
-      <div class="addon-grid">
-        <div class="addon">Additional workflow pack – from €2,500</div>
-        <div class="addon">Premium SLA upgrade (4h response) – €6,000/year</div>
-        <div class="addon">Extra seat packs (10 seats) – €2,400/year</div>
-        <div class="addon">Source connector (SharePoint, iManage) – from €3,500</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── FAQ ────────────────────────────────────────────────────────────────── -->
-<section class="section section-alt" id="faq">
-  <div class="container">
-    <div class="section-label">FAQ</div>
-    <h2 class="section-title">Common questions</h2>
-
-    <div class="faq-list" role="list">
-      <details class="faq-item" role="listitem">
-        <summary>Is this just a NAS (network-attached storage)?</summary>
-        <p>No. A NAS stores and serves files. Vault Node indexes them, understands their content, answers questions about them in plain language, and automates structured workflows — all locally. Think of it as an AI knowledge layer on top of your existing storage.</p>
-      </details>
-      <details class="faq-item" role="listitem">
-        <summary>Do you send any data to the cloud?</summary>
-        <p>No. By default, all processing — document parsing, embedding, vector search, LLM inference — happens on the node. There are no telemetry or analytics calls. The only external network requests in the MVP are package updates, which you control.</p>
-      </details>
-      <details class="faq-item" role="listitem">
-        <summary>What AI models do you run?</summary>
-        <p>Vault Node uses open-source models served locally via <a href="https://ollama.ai" target="_blank" rel="noopener">Ollama</a>. The default is Llama 3 (Meta), with support for Mistral, Phi-3, and any Ollama-compatible model. You choose the model based on your hardware and accuracy requirements.</p>
-      </details>
-      <details class="faq-item" role="listitem">
-        <summary>How long does setup take?</summary>
-        <p>For a standard pilot deployment on an existing Mac or Linux server: 1–2 hours from zero to first indexed folder. Onboarding support is included in all tiers. Larger enterprise deployments with SSO and custom connectors typically take 1–2 weeks.</p>
-      </details>
-      <details class="faq-item" role="listitem">
-        <summary>Can we restrict access by department, matter, or client?</summary>
-        <p>Basic user/admin separation is in the current release. Folder-level access control and matter/client isolation are on the near-term roadmap. Please discuss your specific requirements during the pilot.</p>
-      </details>
-      <details class="faq-item" role="listitem">
-        <summary>What happens if we cancel?</summary>
-        <p>Your data remains on your hardware. No lock-in. The core software is open-source; you can continue running it without a commercial subscription. Support and updates end at the subscription end date.</p>
-      </details>
-      <details class="faq-item" role="listitem">
-        <summary>Do you support SharePoint, Outlook, iManage, or other systems?</summary>
-        <p>Pilot connectors for SharePoint and iManage are in development. Outlook connector is on the roadmap. For the current release, Vault Node indexes local or network-mounted folders. We recommend mounting source systems as network drives where possible during the pilot.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ── Final CTA ──────────────────────────────────────────────────────────── -->
-<section class="section cta-section" id="contact">
-  <div class="container cta-inner">
-    <h2 class="cta-headline">Get a private demo on your data</h2>
-    <p class="cta-sub">We will run Vault Node on a sample of your own documents — on your network — so you can see the results before committing to anything.</p>
-    <div class="cta-actions">
-      <a href="mailto:hello@vaultnode.io?subject=Demo%20request" class="btn btn-primary btn-lg">Request a demo</a>
-      <a href="mailto:hello@vaultnode.io" class="btn btn-ghost btn-lg">Email us directly</a>
-    </div>
-    <p class="cta-note">No sales pressure. No cloud access required. Typically ready in 48 hours.</p>
-  </div>
-</section>
-
-<!-- ── Footer ─────────────────────────────────────────────────────────────── -->
 <footer class="footer">
   <div class="container footer-inner">
-    <div class="footer-brand">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect width="24" height="24" rx="6" fill="#1e40af"/>
-        <path d="M6 12L12 6L18 12L12 18L6 12Z" fill="white" opacity="0.9"/>
-        <circle cx="12" cy="12" r="3" fill="#93c5fd"/>
-      </svg>
-      <span>Vault Node</span>
+    <div>
+      <strong>Vault Node</strong>
+      <p>On‑prem AI workflow + knowledge node for sensitive teams.</p>
     </div>
     <div class="footer-links">
       <a href="mailto:hello@vaultnode.io">hello@vaultnode.io</a>
-      <a href="#privacy">Privacy</a>
-      <a href="demo.html">Local Demo</a>
-    </div>
-    <div class="footer-legal">
-      Your data never leaves your network. &nbsp;·&nbsp;
-      Not affiliated with Apple Inc. &nbsp;·&nbsp;
-      © 2024 Vault Node
+      <a href="#security">Security</a>
+      <a href="#pricing">Pricing</a>
     </div>
   </div>
+  <p class="footer-legal">Not affiliated with Apple.</p>
 </footer>
 
-<script src="app.js"></script>
+<div class="modal-backdrop" id="demoModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <button class="modal-close" id="closeDemoModal" type="button" aria-label="Close demo form">×</button>
+    <h2 id="demoModalTitle">Request a demo</h2>
+    <p>Share your details and we’ll follow up with next steps.</p>
+    <form id="demoForm">
+      <label for="demoName">Name
+        <input id="demoName" name="name" type="text" required />
+      </label>
+      <label for="demoEmail">Work email
+        <input id="demoEmail" name="email" type="email" required />
+      </label>
+      <label for="demoCompany">Company
+        <input id="demoCompany" name="company" type="text" required />
+      </label>
+      <label for="demoUseCase">Primary use case
+        <select id="demoUseCase" name="useCase">
+          <option>Law</option>
+          <option>Finance &amp; FinTech</option>
+          <option>Agency</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Send via email</button>
+    </form>
+    <p class="modal-links">
+      <a id="mailtoFallback" href="mailto:hello@vaultnode.io?subject=Vault%20Node%20Demo%20Request">Email us directly</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:hello@vaultnode.io?subject=Book%20a%20call" aria-label="Book a call">Book a call</a>
+    </p>
+  </div>
+</div>
+
+<script src="main.js"></script>
 </body>
 </html>
