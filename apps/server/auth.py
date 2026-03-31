@@ -16,7 +16,12 @@ _bearer = HTTPBearer(auto_error=True)
 
 
 def _jwt_secret() -> str:
-    return os.getenv("JWT_SECRET", "dev-insecure-secret")
+    secret = os.getenv("JWT_SECRET")
+    if secret:
+        return secret
+    if _is_dev_mode():
+        return "dev-insecure-secret"
+    raise RuntimeError("JWT_SECRET must be set when DEV_MODE is false.")
 
 
 def _token_expire_hours() -> int:
@@ -49,16 +54,23 @@ async def verify_token(
 ) -> dict[str, str]:
     token = credentials.credentials
     try:
+        secret = _jwt_secret()
+    except RuntimeError:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Server auth configuration error.",
+        )
+    try:
         payload = jwt.decode(
             token,
-            _jwt_secret(),
+            secret,
             algorithms=[_JWT_ALGORITHM],
             options={"require": ["sub", "role", "exp"]},
         )
-    except jwt.PyJWTError as exc:
+    except jwt.PyJWTError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail=f"Invalid token: {exc}",
+            detail="Invalid or expired token.",
         )
 
     role = payload.get("role")

@@ -68,5 +68,5 @@ app.include_router(
 
 
 @app.get("/api/health")
-async def health(_: dict[str, str] = Depends(verify_token)) -> dict:
+async def health(token_payload: dict[str, str] = Depends(verify_token)) -> dict:
     return {"status": "ok", "version": "0.1.0"}
