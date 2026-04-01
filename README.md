@@ -13,6 +13,14 @@
 | Node.js | ≥ 18 | [nodejs.org](https://nodejs.org/) |
 | Ollama | latest | `brew install ollama` or [ollama.ai](https://ollama.ai) |
 
+### Optional OCR dependencies (for scanned PDFs)
+
+If you want OCR fallback for scanned PDFs, install system tools first:
+
+```bash
+brew install tesseract poppler
+```
+
 ### Pull a local model (required before first run)
 
 ```bash
@@ -87,6 +95,9 @@ cp .env.example .env
 | `JWT_SECRET` | `change-me-in-prod` | HMAC secret used to sign/verify JWT bearer tokens |
 | `TOKEN_EXPIRE_HOURS` | `24` | Token lifetime in hours |
 | `DEV_MODE` | `true` | Enables `/api/auth/dev-token` for local development only |
+| `ENABLE_OCR` | `false` | Enable OCR fallback for PDFs when extracted text is empty/near-empty |
+| `OCR_DPI` | `300` | DPI for PDF page rendering used by OCR fallback |
+| `OCR_LANG` | `eng` | Tesseract OCR language(s), e.g. `eng` or `eng+deu` |
 
 > **LAN Warning**: Setting `BIND_HOST=0.0.0.0` exposes the API on your  
 > local network. Ensure your firewall rules are appropriate and consider  
@@ -143,7 +154,7 @@ Role policy:
 
 - Embeddings require `nomic-embed-text` via Ollama (`ollama pull nomic-embed-text`).  
   Alternatively set `EMBED_MODEL` to another locally-pulled model.
-- PDF page-number extraction works for text-based PDFs; scanned PDFs need OCR (not included).
+- PDF page-number extraction works for text-based PDFs; optional OCR fallback is available for scanned PDFs (requires extra system dependencies).
 - DOCX table parsing extracts cell text but does not preserve formatting.
 - No authentication layer in MVP; add an API key / SSO layer before LAN deployment.
 - Vector store is FAISS (in-process, single-node); replace with ChromaDB or pgvector for multi-node.
