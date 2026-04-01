@@ -84,10 +84,40 @@ cp .env.example .env
 | `CHUNK_OVERLAP` | `64` | Token overlap between chunks |
 | `BIND_HOST` | `127.0.0.1` | Bind address (use `0.0.0.0` for LAN – see warning below) |
 | `BIND_PORT` | `8000` | Backend port |
+| `JWT_SECRET` | `change-me-in-prod` | HMAC secret used to sign/verify JWT bearer tokens |
+| `TOKEN_EXPIRE_HOURS` | `24` | Token lifetime in hours |
+| `DEV_MODE` | `true` | Enables `/api/auth/dev-token` for local development only |
 
 > **LAN Warning**: Setting `BIND_HOST=0.0.0.0` exposes the API on your  
 > local network. Ensure your firewall rules are appropriate and consider  
 > enabling authentication before doing so in sensitive environments.
+
+---
+
+## API auth (JWT + RBAC)
+
+All `/api/*` endpoints require a bearer token.
+
+For local development (`DEV_MODE=true`), generate a token:
+
+```bash
+curl -X POST http://localhost:8000/api/auth/dev-token \
+  -H "Content-Type: application/json" \
+  -d '{"username":"alice","role":"admin"}'
+```
+
+Use the returned `access_token`:
+
+```bash
+TOKEN="<paste token>"
+curl http://localhost:8000/api/health \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+Role policy:
+- `admin`: indexing + audit + workflows + query
+- `user`: workflows + query
+- `readonly`: query only
 
 ---
 

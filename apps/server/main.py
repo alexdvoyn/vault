@@ -1,7 +1,6 @@
 """Vault Node – FastAPI application entry point."""
 from __future__ import annotations
 
-import os
 import sys
 from pathlib import Path
 
@@ -13,10 +12,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 
+from .auth import require_role, router as auth_router, verify_token
 from .routers import index as index_router
 from .routers import query as query_router
 from .routers import workflows as wf_router
@@ -41,12 +40,33 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(index_router.router, prefix="/api/index", tags=["Indexing"])
-app.include_router(query_router.router, prefix="/api/query", tags=["Query"])
-app.include_router(wf_router.router, prefix="/api/workflows", tags=["Workflows"])
-app.include_router(audit_router.router, prefix="/api/audit", tags=["Audit"])
+app.include_router(auth_router, prefix="/api/auth", tags=["Auth"])
+app.include_router(
+    index_router.router,
+    prefix="/api/index",
+    tags=["Indexing"],
+    dependencies=[Depends(require_role("admin"))],
+)
+app.include_router(
+    query_router.router,
+    prefix="/api/query",
+    tags=["Query"],
+    dependencies=[Depends(require_role("readonly"))],
+)
+app.include_router(
+    wf_router.router,
+    prefix="/api/workflows",
+    tags=["Workflows"],
+    dependencies=[Depends(require_role("user", "admin"))],
+)
+app.include_router(
+    audit_router.router,
+    prefix="/api/audit",
+    tags=["Audit"],
+    dependencies=[Depends(require_role("admin"))],
+)
 
 
 @app.get("/api/health")
-async def health() -> dict:
+async def health(token_payload: dict[str, str] = Depends(verify_token)) -> dict:
     return {"status": "ok", "version": "0.1.0"}
