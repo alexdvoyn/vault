@@ -13,6 +13,7 @@ from typing import List, Tuple
 # Type alias
 # ---------------------------------------------------------------------------
 PagedText = List[Tuple[int | None, str]]  # (page_number | None, text)
+# Minimum total extracted chars to treat PDF text extraction as successful.
 _MIN_PDF_TEXT_CHARS = 40
 
 
