@@ -68,7 +68,7 @@ class VectorStore:
             return []
 
         vec = np.array([query_vector], dtype=np.float32)
-        candidate_k = min(max(top_k * 10, top_k), self._index.ntotal)
+        candidate_k = min(top_k * 10, self._index.ntotal)
         distances, indices = self._index.search(vec, candidate_k)
         results: List[Tuple[Chunk, float]] = []
         for dist, idx in zip(distances[0], indices[0]):
@@ -120,6 +120,11 @@ class VectorStore:
                 seen.add(c.file_path)
                 result.append(c.file_path)
         return result
+
+    def get_chunks_by_matter(self, matter_id: str, limit: int | None = None) -> List[Chunk]:
+        """Return chunks for the given matter, optionally limited to N records."""
+        chunks = [c for c in self._chunks if c.metadata.get("matter_id") == matter_id]
+        return chunks if limit is None else chunks[:limit]
 
     @property
     def chunk_count(self) -> int:

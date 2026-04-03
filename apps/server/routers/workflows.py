@@ -181,7 +181,7 @@ async def weekly_report(req: WeeklyReportRequest):
         raise HTTPException(status_code=400, detail="No documents indexed for this matter.")
 
     # Sample up to 20 chunks as a cross-section of the knowledge base
-    samples = [c for c in retriever.store._chunks if c.metadata.get("matter_id") == req.matter_id][:20]
+    samples = retriever.store.get_chunks_by_matter(req.matter_id, limit=20)
     context = "\n\n---\n\n".join(
         f"[{i+1}] {c.file_path}:\n{c.text}" for i, c in enumerate(samples)
     )

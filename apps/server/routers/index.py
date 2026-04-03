@@ -22,7 +22,7 @@ router = APIRouter()
 SUPPORTED = {".pdf", ".docx", ".txt", ".md", ".markdown"}
 
 # Tracks per-folder indexing progress (simple in-memory dict)
-_progress: dict[str, dict] = {}
+_progress: dict[tuple[str, str], dict] = {}
 
 
 class IndexRequest(BaseModel):
@@ -45,8 +45,8 @@ class IndexStatusRequest(BaseModel):
     folder_path: str
 
 
-def _progress_key(matter_id: str, folder: str) -> str:
-    return f"{matter_id}::{folder}"
+def _progress_key(matter_id: str, folder: str) -> tuple[str, str]:
+    return (matter_id, folder)
 
 
 def _do_index(folder: str, matter_id: str, user: str) -> None:
