@@ -68,18 +68,25 @@ class VectorStore:
             return []
 
         vec = np.array([query_vector], dtype=np.float32)
-        candidate_k = min(top_k * 10, self._index.ntotal)
-        distances, indices = self._index.search(vec, candidate_k)
         results: List[Tuple[Chunk, float]] = []
-        for dist, idx in zip(distances[0], indices[0]):
-            if idx == -1:
-                continue
-            chunk = self._chunks[idx]
-            if matter_id and chunk.metadata.get("matter_id") != matter_id:
-                continue
-            results.append((chunk, float(dist)))
-            if len(results) >= top_k:
-                break
+        factor = 10 if matter_id is None else 50
+        candidate_k = min(max(top_k * factor, top_k), self._index.ntotal)
+
+        while True:
+            distances, indices = self._index.search(vec, candidate_k)
+            results = []
+            for dist, idx in zip(distances[0], indices[0]):
+                if idx == -1:
+                    continue
+                chunk = self._chunks[idx]
+                if matter_id and chunk.metadata.get("matter_id") != matter_id:
+                    continue
+                results.append((chunk, float(dist)))
+                if len(results) >= top_k:
+                    return results
+            if candidate_k >= self._index.ntotal:
+                return results
+            candidate_k = min(candidate_k * 2, self._index.ntotal)
         return results
 
     def clear_file(self, file_path: str, matter_id: str | None = None) -> int:

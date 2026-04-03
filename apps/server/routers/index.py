@@ -116,10 +116,9 @@ async def start_indexing(req: IndexRequest, bg: BackgroundTasks):
     return IndexStatus(folder=folder, status="running")
 
 
-@router.post("/status", response_model=IndexStatus)
-async def get_status(req: IndexStatusRequest):
-    folder = os.path.expanduser(req.folder_path)
-    key = _progress_key(req.matter_id, folder)
+def _status_for(matter_id: str, folder_path: str) -> IndexStatus:
+    folder = os.path.expanduser(folder_path)
+    key = _progress_key(matter_id, folder)
     if key not in _progress:
         return IndexStatus(folder=folder, status="idle")
     p = _progress[key]
@@ -131,6 +130,16 @@ async def get_status(req: IndexStatusRequest):
         files=p.get("files", []),
         error=p.get("error"),
     )
+
+
+@router.get("/status", response_model=IndexStatus)
+async def get_status(folder_path: str, matter_id: str):
+    return _status_for(matter_id, folder_path)
+
+
+@router.post("/status", response_model=IndexStatus)
+async def get_status_post(req: IndexStatusRequest):
+    return _status_for(req.matter_id, req.folder_path)
 
 
 @router.get("/files", response_model=List[str])

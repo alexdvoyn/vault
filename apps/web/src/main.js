@@ -80,13 +80,9 @@ function pollIndexStatus(folder, matterId) {
   clearInterval(pollTimer);
   pollTimer = setInterval(async () => {
     try {
-      const s = await apiFetch('/index/status', {
-        method: 'POST',
-        body: JSON.stringify({
-          folder_path: folder,
-          matter_id: matterId,
-        }),
-      });
+      const s = await apiFetch(
+        `/index/status?folder_path=${encodeURIComponent(folder)}&matter_id=${encodeURIComponent(matterId)}`
+      );
       const pct = s.total > 0 ? Math.round((s.indexed / s.total) * 100) : 0;
       progressFill.style.width = `${pct}%`;
       progressLabel.textContent = `${s.indexed} / ${s.total}`;
