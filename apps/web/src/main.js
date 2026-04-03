@@ -7,6 +7,7 @@ const API = '/api';
 
 // ── DOM refs ──────────────────────────────────────────────────────────────────
 const folderInput      = document.getElementById('folderInput');
+const matterInput      = document.getElementById('matterInput');
 const btnIndex         = document.getElementById('btnIndex');
 const indexProgress    = document.getElementById('indexProgress');
 const progressFill     = document.getElementById('progressFill');
@@ -46,9 +47,17 @@ async function apiFetch(path, opts = {}) {
 
 let pollTimer = null;
 
+function getMatterId() {
+  return (matterInput?.value || '').trim();
+}
+
 btnIndex.addEventListener('click', async () => {
   const folder = folderInput.value.trim();
-  if (!folder) return;
+  const matterId = getMatterId();
+  if (!folder || !matterId) {
+    alert('Enter both matter ID and folder path.');
+    return;
+  }
 
   btnIndex.disabled = true;
   setStatus('Indexing…', 'running');
@@ -57,9 +66,9 @@ btnIndex.addEventListener('click', async () => {
   try {
     await apiFetch('/index/start', {
       method: 'POST',
-      body: JSON.stringify({ folder_path: folder }),
+      body: JSON.stringify({ matter_id: matterId, folder_path: folder }),
     });
-    pollIndexStatus(folder);
+    pollIndexStatus(folder, matterId);
   } catch (e) {
     alert(`Index error: ${e.message}`);
     btnIndex.disabled = false;
@@ -67,11 +76,17 @@ btnIndex.addEventListener('click', async () => {
   }
 });
 
-function pollIndexStatus(folder) {
+function pollIndexStatus(folder, matterId) {
   clearInterval(pollTimer);
   pollTimer = setInterval(async () => {
     try {
-      const s = await apiFetch(`/index/status?folder_path=${encodeURIComponent(folder)}`);
+      const s = await apiFetch('/index/status', {
+        method: 'POST',
+        body: JSON.stringify({
+          folder_path: folder,
+          matter_id: matterId,
+        }),
+      });
       const pct = s.total > 0 ? Math.round((s.indexed / s.total) * 100) : 0;
       progressFill.style.width = `${pct}%`;
       progressLabel.textContent = `${s.indexed} / ${s.total}`;
@@ -95,8 +110,13 @@ function pollIndexStatus(folder) {
 }
 
 async function refreshFileList() {
+  const matterId = getMatterId();
+  if (!matterId) {
+    fileList.innerHTML = '<li class="file-list-empty">Enter a matter ID to view files.</li>';
+    return;
+  }
   try {
-    const files = await apiFetch('/index/files');
+    const files = await apiFetch(`/index/files?matter_id=${encodeURIComponent(matterId)}`);
     fileList.innerHTML = '';
     if (!files.length) {
       fileList.innerHTML = '<li class="file-list-empty">No files indexed yet.</li>';
@@ -117,13 +137,20 @@ async function refreshFileList() {
 
 // Load file list on startup
 refreshFileList();
+matterInput?.addEventListener('change', refreshFileList);
+matterInput?.addEventListener('blur', refreshFileList);
 
 // ── Chat ──────────────────────────────────────────────────────────────────────
 
 chatForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const q = chatInput.value.trim();
+  const matterId = getMatterId();
   if (!q) return;
+  if (!matterId) {
+    alert('Enter a matter ID first.');
+    return;
+  }
 
   addUserMessage(q);
   chatInput.value = '';
@@ -133,7 +160,7 @@ chatForm.addEventListener('submit', async (e) => {
   try {
     const res = await apiFetch('/query/', {
       method: 'POST',
-      body: JSON.stringify({ question: q }),
+      body: JSON.stringify({ matter_id: matterId, question: q }),
     });
     thinkingEl.remove();
     addAssistantMessage(res.answer, res.citations);
@@ -193,13 +220,15 @@ function addAssistantMessage(text, citations = []) {
 
 btnSummarise.addEventListener('click', async () => {
   const fp = summariseInput.value.trim();
+  const matterId = getMatterId();
   if (!fp) { alert('Enter a file path first.'); return; }
+  if (!matterId) { alert('Enter a matter ID first.'); return; }
 
   showWorkflowLoading('Summarising…');
   try {
     const res = await apiFetch('/workflows/summarise', {
       method: 'POST',
-      body: JSON.stringify({ file_path: fp }),
+      body: JSON.stringify({ matter_id: matterId, file_path: fp }),
     });
     showWorkflowResult(formatSummary(res));
     await refreshAuditLog();
@@ -209,11 +238,13 @@ btnSummarise.addEventListener('click', async () => {
 });
 
 btnWeeklyReport.addEventListener('click', async () => {
+  const matterId = getMatterId();
+  if (!matterId) { alert('Enter a matter ID first.'); return; }
   showWorkflowLoading('Generating report…');
   try {
     const res = await apiFetch('/workflows/weekly-report', {
       method: 'POST',
-      body: JSON.stringify({}),
+      body: JSON.stringify({ matter_id: matterId }),
     });
     showWorkflowResult(formatReport(res));
     await refreshAuditLog();

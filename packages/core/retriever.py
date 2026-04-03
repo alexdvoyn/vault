@@ -47,10 +47,10 @@ class Retriever:
         self.embedder = embedder
         self.top_k = top_k
 
-    def retrieve(self, query: str) -> RetrievalResult:
+    def retrieve(self, query: str, matter_id: str) -> RetrievalResult:
         """Retrieve the most relevant chunks for *query*."""
         vec = self.embedder.embed(query)
-        results = self.store.search(vec, top_k=self.top_k)
+        results = self.store.search(vec, top_k=self.top_k, matter_id=matter_id)
 
         chunks: List[Chunk] = []
         citations: List[Citation] = []

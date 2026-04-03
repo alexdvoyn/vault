@@ -31,6 +31,7 @@ _SYSTEM_PROMPT = (
 
 
 class QueryRequest(BaseModel):
+    matter_id: str
     question: str
     top_k: int = 5
     user: str = "admin"
@@ -64,13 +65,13 @@ def _ask_ollama(prompt: str, model: str) -> str:
 async def query(req: QueryRequest):
     retriever = get_retriever()
 
-    if retriever.store.chunk_count == 0:
+    if not retriever.store.list_files_by_matter(req.matter_id):
         raise HTTPException(
             status_code=400,
-            detail="No documents indexed yet. Please index a folder first.",
+            detail="No documents indexed for this matter yet. Please index a folder first.",
         )
 
-    result = retriever.retrieve(req.question)
+    result = retriever.retrieve(req.question, matter_id=req.matter_id)
 
     prompt = (
         f"{_SYSTEM_PROMPT}\n\n"
@@ -90,6 +91,7 @@ async def query(req: QueryRequest):
     log_event(
         user=req.user,
         action="query",
+        matter_id=req.matter_id,
         files=[c.file_path for c in result.citations],
         model=_MODEL,
         extra={"question": req.question},

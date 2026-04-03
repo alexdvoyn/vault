@@ -26,6 +26,7 @@ _progress: dict[str, dict] = {}
 
 
 class IndexRequest(BaseModel):
+    matter_id: str
     folder_path: str
     user: str = "admin"
 
@@ -39,21 +40,31 @@ class IndexStatus(BaseModel):
     error: str | None = None
 
 
-def _do_index(folder: str, user: str) -> None:
+class IndexStatusRequest(BaseModel):
+    matter_id: str
+    folder_path: str
+
+
+def _progress_key(matter_id: str, folder: str) -> str:
+    return f"{matter_id}::{folder}"
+
+
+def _do_index(folder: str, matter_id: str, user: str) -> None:
     """Background task: walk *folder* and index all supported files."""
-    _progress[folder] = {"status": "running", "total": 0, "indexed": 0, "files": []}
+    key = _progress_key(matter_id, folder)
+    _progress[key] = {"status": "running", "total": 0, "indexed": 0, "files": []}
     store = get_store()
     embedder = get_embedder()
 
     p = Path(folder)
     files = [f for f in p.rglob("*") if f.is_file() and f.suffix.lower() in SUPPORTED]
-    _progress[folder]["total"] = len(files)
+    _progress[key]["total"] = len(files)
 
     indexed_files: list[str] = []
     try:
         for f in files:
             # Remove stale chunks for this file before re-indexing
-            store.clear_file(str(f))
+            store.clear_file(str(f), matter_id=matter_id)
             try:
                 pages = parse_document(f)
             except Exception:
@@ -64,6 +75,8 @@ def _do_index(folder: str, user: str) -> None:
                 chunks_for_file.extend(
                     chunk_text(text, str(f), page=page_num)
                 )
+            for chunk in chunks_for_file:
+                chunk.metadata["matter_id"] = matter_id
 
             texts = [c.text for c in chunks_for_file]
             if not texts:
@@ -75,34 +88,41 @@ def _do_index(folder: str, user: str) -> None:
 
             store.add(chunks_for_file)
             indexed_files.append(str(f))
-            _progress[folder]["indexed"] += 1
+            _progress[key]["indexed"] += 1
 
-        _progress[folder].update(
+        _progress[key].update(
             {"status": "done", "files": indexed_files}
         )
-        log_event(user=user, action="index_folder", files=indexed_files)
+        log_event(
+            user=user,
+            action="index_folder",
+            matter_id=matter_id,
+            files=indexed_files,
+        )
     except Exception as exc:
-        _progress[folder].update({"status": "error", "error": str(exc)})
+        _progress[key].update({"status": "error", "error": str(exc)})
 
 
 @router.post("/start", response_model=IndexStatus)
 async def start_indexing(req: IndexRequest, bg: BackgroundTasks):
     folder = os.path.expanduser(req.folder_path)
+    key = _progress_key(req.matter_id, folder)
     if not os.path.isdir(folder):
         raise HTTPException(status_code=400, detail=f"Not a directory: {folder}")
-    if _progress.get(folder, {}).get("status") == "running":
-        return IndexStatus(folder=folder, status="running", **_progress[folder])
-    bg.add_task(_do_index, folder, req.user)
-    _progress[folder] = {"status": "running", "total": 0, "indexed": 0, "files": []}
+    if _progress.get(key, {}).get("status") == "running":
+        return IndexStatus(folder=folder, status="running", **_progress[key])
+    bg.add_task(_do_index, folder, req.matter_id, req.user)
+    _progress[key] = {"status": "running", "total": 0, "indexed": 0, "files": []}
     return IndexStatus(folder=folder, status="running")
 
 
-@router.get("/status", response_model=IndexStatus)
-async def get_status(folder_path: str):
-    folder = os.path.expanduser(folder_path)
-    if folder not in _progress:
+@router.post("/status", response_model=IndexStatus)
+async def get_status(req: IndexStatusRequest):
+    folder = os.path.expanduser(req.folder_path)
+    key = _progress_key(req.matter_id, folder)
+    if key not in _progress:
         return IndexStatus(folder=folder, status="idle")
-    p = _progress[folder]
+    p = _progress[key]
     return IndexStatus(
         folder=folder,
         status=p.get("status", "idle"),
@@ -114,5 +134,5 @@ async def get_status(folder_path: str):
 
 
 @router.get("/files", response_model=List[str])
-async def list_indexed_files():
-    return get_store().list_files()
+async def list_indexed_files(matter_id: str):
+    return get_store().list_files_by_matter(matter_id)

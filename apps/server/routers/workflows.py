@@ -42,6 +42,7 @@ def _read_file_text(file_path: str) -> str:
 # ── Summarise file ────────────────────────────────────────────────────────────
 
 class SummariseRequest(BaseModel):
+    matter_id: str
     file_path: str
     user: str = "admin"
 
@@ -118,7 +119,13 @@ async def summarise_file(req: SummariseRequest):
         raise HTTPException(status_code=502, detail=f"Ollama error: {exc}")
 
     parsed = _parse_structured(raw)
-    log_event(user=req.user, action="summarise", files=[req.file_path], model=_MODEL)
+    log_event(
+        user=req.user,
+        action="summarise",
+        matter_id=req.matter_id,
+        files=[req.file_path],
+        model=_MODEL,
+    )
 
     return SummariseResponse(
         summary=parsed["summary"] or raw,
@@ -131,6 +138,7 @@ async def summarise_file(req: SummariseRequest):
 # ── Weekly report ─────────────────────────────────────────────────────────────
 
 class WeeklyReportRequest(BaseModel):
+    matter_id: str
     user: str = "admin"
 
 
@@ -168,11 +176,12 @@ Documents:
 @router.post("/weekly-report", response_model=WeeklyReportResponse)
 async def weekly_report(req: WeeklyReportRequest):
     retriever = get_retriever()
-    if retriever.store.chunk_count == 0:
-        raise HTTPException(status_code=400, detail="No documents indexed.")
+    matter_files = retriever.store.list_files_by_matter(req.matter_id)
+    if not matter_files:
+        raise HTTPException(status_code=400, detail="No documents indexed for this matter.")
 
     # Sample up to 20 chunks as a cross-section of the knowledge base
-    samples = retriever.store._chunks[:20]
+    samples = [c for c in retriever.store._chunks if c.metadata.get("matter_id") == req.matter_id][:20]
     context = "\n\n---\n\n".join(
         f"[{i+1}] {c.file_path}:\n{c.text}" for i, c in enumerate(samples)
     )
@@ -184,7 +193,7 @@ async def weekly_report(req: WeeklyReportRequest):
         raise HTTPException(status_code=502, detail=f"Ollama error: {exc}")
 
     parsed = _parse_structured(raw)
-    log_event(user=req.user, action="weekly_report", model=_MODEL)
+    log_event(user=req.user, action="weekly_report", matter_id=req.matter_id, model=_MODEL)
 
     return WeeklyReportResponse(
         bullet_summary=parsed.get("summary", "").splitlines() or [raw],

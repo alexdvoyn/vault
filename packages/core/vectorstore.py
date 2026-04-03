@@ -24,7 +24,9 @@ class VectorStore:
 
     INDEX_FILE = "index.faiss"
     CHUNKS_FILE = "chunks.pkl"
+    CHUNKS_VERSION_FILE = "chunks.version"
     META_FILE = "meta.json"
+    CHUNKS_VERSION = 2
 
     def __init__(self, path: str | os.PathLike = _DEFAULT_PATH) -> None:
         self.path = Path(path)
@@ -58,24 +60,39 @@ class VectorStore:
         self._chunks.extend(c for c in chunks if c.embedding is not None)
         self._save()
 
-    def search(self, query_vector: List[float], top_k: int = 5) -> List[Tuple[Chunk, float]]:
+    def search(
+        self, query_vector: List[float], top_k: int = 5, matter_id: str | None = None
+    ) -> List[Tuple[Chunk, float]]:
         """Return the top-k most similar chunks with their L2 distances."""
         if self._index is None or self._index.ntotal == 0:
             return []
 
         vec = np.array([query_vector], dtype=np.float32)
-        distances, indices = self._index.search(vec, min(top_k, self._index.ntotal))
+        candidate_k = min(max(top_k * 10, top_k), self._index.ntotal)
+        distances, indices = self._index.search(vec, candidate_k)
         results: List[Tuple[Chunk, float]] = []
         for dist, idx in zip(distances[0], indices[0]):
             if idx == -1:
                 continue
-            results.append((self._chunks[idx], float(dist)))
+            chunk = self._chunks[idx]
+            if matter_id and chunk.metadata.get("matter_id") != matter_id:
+                continue
+            results.append((chunk, float(dist)))
+            if len(results) >= top_k:
+                break
         return results
 
-    def clear_file(self, file_path: str) -> int:
+    def clear_file(self, file_path: str, matter_id: str | None = None) -> int:
         """Remove all chunks belonging to *file_path*. Returns removed count."""
         before = len(self._chunks)
-        self._chunks = [c for c in self._chunks if c.file_path != file_path]
+        self._chunks = [
+            c
+            for c in self._chunks
+            if not (
+                c.file_path == file_path
+                and (matter_id is None or c.metadata.get("matter_id") == matter_id)
+            )
+        ]
         removed = before - len(self._chunks)
         if removed:
             self._rebuild_index()
@@ -87,6 +104,18 @@ class VectorStore:
         seen: set[str] = set()
         result: list[str] = []
         for c in self._chunks:
+            if c.file_path not in seen:
+                seen.add(c.file_path)
+                result.append(c.file_path)
+        return result
+
+    def list_files_by_matter(self, matter_id: str) -> List[str]:
+        """Return a deduplicated list of indexed file paths for a matter."""
+        seen: set[str] = set()
+        result: list[str] = []
+        for c in self._chunks:
+            if c.metadata.get("matter_id") != matter_id:
+                continue
             if c.file_path not in seen:
                 seen.add(c.file_path)
                 result.append(c.file_path)
@@ -112,6 +141,44 @@ class VectorStore:
         self._index = faiss.IndexFlatL2(vectors.shape[1])
         self._index.add(vectors)
 
+    def _load(self) -> None:
+        index_path = self.path / self.INDEX_FILE
+        chunks_path = self.path / self.CHUNKS_FILE
+        version_path = self.path / self.CHUNKS_VERSION_FILE
+        if version_path.exists():
+            try:
+                stored_version = int(version_path.read_text(encoding="utf-8").strip())
+            except (OSError, ValueError):
+                stored_version = 1
+        else:
+            stored_version = 1
+        if stored_version < self.CHUNKS_VERSION:
+            self._invalidate_store_files()
+            return
+        if index_path.exists() and chunks_path.exists():
+            self._index = faiss.read_index(str(index_path))
+            with open(chunks_path, "rb") as fh:
+                self._chunks = pickle.load(fh)
+            if any("matter_id" not in c.metadata for c in self._chunks):
+                self._invalidate_store_files()
+                return
+            if self._chunks and self._chunks[0].embedding is not None:
+                self._dim = len(self._chunks[0].embedding)
+
+    def _invalidate_store_files(self) -> None:
+        """Remove stale persisted files so store starts empty and requires reindex."""
+        self._index = None
+        self._chunks = []
+        self._dim = 0
+        for p in (
+            self.path / self.INDEX_FILE,
+            self.path / self.CHUNKS_FILE,
+            self.path / self.META_FILE,
+            self.path / self.CHUNKS_VERSION_FILE,
+        ):
+            if p.exists():
+                p.unlink()
+
     def _save(self) -> None:
         if self._index is not None:
             faiss.write_index(self._index, str(self.path / self.INDEX_FILE))
@@ -119,13 +186,6 @@ class VectorStore:
             pickle.dump(self._chunks, fh)
         with open(self.path / self.META_FILE, "w") as fh:
             json.dump({"dim": self._dim, "total": len(self._chunks)}, fh)
-
-    def _load(self) -> None:
-        index_path = self.path / self.INDEX_FILE
-        chunks_path = self.path / self.CHUNKS_FILE
-        if index_path.exists() and chunks_path.exists():
-            self._index = faiss.read_index(str(index_path))
-            with open(chunks_path, "rb") as fh:
-                self._chunks = pickle.load(fh)
-            if self._chunks and self._chunks[0].embedding is not None:
-                self._dim = len(self._chunks[0].embedding)
+        (self.path / self.CHUNKS_VERSION_FILE).write_text(
+            str(self.CHUNKS_VERSION), encoding="utf-8"
+        )
