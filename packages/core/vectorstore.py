@@ -26,7 +26,7 @@ class VectorStore:
     CHUNKS_FILE = "chunks.pkl"
     CHUNKS_VERSION_FILE = "chunks.version"
     META_FILE = "meta.json"
-    CHUNKS_VERSION = 2
+    CHUNKS_VERSION = 3
 
     def __init__(self, path: str | os.PathLike = _DEFAULT_PATH) -> None:
         self.path = Path(path)
@@ -61,15 +61,19 @@ class VectorStore:
         self._save()
 
     def search(
-        self, query_vector: List[float], top_k: int = 5, matter_id: str | None = None
+        self, query_vector: List[float], top_k: int = 5, matter_id: str = ""
     ) -> List[Tuple[Chunk, float]]:
         """Return the top-k most similar chunks with their L2 distances."""
-        if self._index is None or self._index.ntotal == 0:
+        if self._index is None or self._index.ntotal == 0 or not matter_id:
             return []
 
         vec = np.array([query_vector], dtype=np.float32)
         results: List[Tuple[Chunk, float]] = []
-        factor = 10 if matter_id is None else 50
+        matter_chunk_count = len(self.get_chunks_by_matter(matter_id))
+        if matter_chunk_count == 0:
+            return []
+        ratio = max(matter_chunk_count / self._index.ntotal, 0.01)
+        factor = min(max(int(1 / ratio), 10), 100)
         candidate_k = min(max(top_k * factor, top_k), self._index.ntotal)
 
         while True:
@@ -79,7 +83,7 @@ class VectorStore:
                 if idx == -1:
                     continue
                 chunk = self._chunks[idx]
-                if matter_id and chunk.metadata.get("matter_id") != matter_id:
+                if chunk.metadata.get("matter_id") != matter_id:
                     continue
                 results.append((chunk, float(dist)))
                 if len(results) >= top_k:
@@ -156,6 +160,7 @@ class VectorStore:
     def _load(self) -> None:
         index_path = self.path / self.INDEX_FILE
         chunks_path = self.path / self.CHUNKS_FILE
+        meta_path = self.path / self.META_FILE
         version_path = self.path / self.CHUNKS_VERSION_FILE
         if version_path.exists():
             try:
@@ -164,6 +169,13 @@ class VectorStore:
                 stored_version = 1
         else:
             stored_version = 1
+        if meta_path.exists():
+            try:
+                meta = json.loads(meta_path.read_text(encoding="utf-8"))
+                if not meta.get("requires_matter_id", False):
+                    stored_version = 1
+            except (OSError, json.JSONDecodeError):
+                stored_version = 1
         if stored_version < self.CHUNKS_VERSION:
             self._invalidate_store_files()
             return
@@ -171,9 +183,6 @@ class VectorStore:
             self._index = faiss.read_index(str(index_path))
             with open(chunks_path, "rb") as fh:
                 self._chunks = pickle.load(fh)
-            if any("matter_id" not in c.metadata for c in self._chunks):
-                self._invalidate_store_files()
-                return
             if self._chunks and self._chunks[0].embedding is not None:
                 self._dim = len(self._chunks[0].embedding)
 
@@ -197,7 +206,10 @@ class VectorStore:
         with open(self.path / self.CHUNKS_FILE, "wb") as fh:
             pickle.dump(self._chunks, fh)
         with open(self.path / self.META_FILE, "w") as fh:
-            json.dump({"dim": self._dim, "total": len(self._chunks)}, fh)
+            json.dump(
+                {"dim": self._dim, "total": len(self._chunks), "requires_matter_id": True},
+                fh,
+            )
         (self.path / self.CHUNKS_VERSION_FILE).write_text(
             str(self.CHUNKS_VERSION), encoding="utf-8"
         )

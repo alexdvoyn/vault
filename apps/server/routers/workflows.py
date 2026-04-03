@@ -16,6 +16,7 @@ sys.path.insert(0, str(_ROOT))
 from packages.core.parsers import parse_document
 from apps.server.deps import get_retriever
 from apps.server.audit import log_event
+from apps.server.matter import ensure_matter_has_indexed_docs
 
 router = APIRouter()
 
@@ -176,9 +177,7 @@ Documents:
 @router.post("/weekly-report", response_model=WeeklyReportResponse)
 async def weekly_report(req: WeeklyReportRequest):
     retriever = get_retriever()
-    matter_files = retriever.store.list_files_by_matter(req.matter_id)
-    if not matter_files:
-        raise HTTPException(status_code=400, detail="No documents indexed for this matter.")
+    ensure_matter_has_indexed_docs(retriever, req.matter_id)
 
     # Sample up to 20 chunks as a cross-section of the knowledge base
     samples = retriever.store.get_chunks_by_matter(req.matter_id, limit=20)

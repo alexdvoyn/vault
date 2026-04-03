@@ -54,3 +54,10 @@ def test_retriever_scoped_by_matter(tmp_path):
     assert result_a.chunks[0].metadata["matter_id"] == "matter-A"
     assert len(result_b.chunks) == 1
     assert result_b.chunks[0].metadata["matter_id"] == "matter-B"
+
+
+def test_vectorstore_search_requires_matter_id(tmp_path):
+    store = VectorStore(path=tmp_path / "vectorstore")
+    store.add([_chunk("/tmp/a.txt", "M1", [0.0, 0.0], "alpha")])
+
+    assert store.search([0.0, 0.0], top_k=5, matter_id="") == []

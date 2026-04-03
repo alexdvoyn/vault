@@ -15,6 +15,7 @@ sys.path.insert(0, str(_ROOT))
 
 from apps.server.deps import get_retriever
 from apps.server.audit import log_event
+from apps.server.matter import ensure_matter_has_indexed_docs
 
 router = APIRouter()
 
@@ -64,12 +65,7 @@ def _ask_ollama(prompt: str, model: str) -> str:
 @router.post("/", response_model=QueryResponse)
 async def query(req: QueryRequest):
     retriever = get_retriever()
-
-    if not retriever.store.list_files_by_matter(req.matter_id):
-        raise HTTPException(
-            status_code=400,
-            detail="No documents indexed for this matter yet. Please index a folder first.",
-        )
+    ensure_matter_has_indexed_docs(retriever, req.matter_id)
 
     result = retriever.retrieve(req.question, matter_id=req.matter_id)
 
