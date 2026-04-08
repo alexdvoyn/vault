@@ -60,3 +60,18 @@ def test_verify_chain_detects_tampering(tmp_path, monkeypatch):
     audit_path.write_text("\n".join(json.dumps(entry) for entry in entries) + "\n", encoding="utf-8")
 
     assert audit.verify_chain() == {"status": "failed", "first_bad_line": 2}
+
+
+def test_verify_chain_detects_deleted_middle_entry(tmp_path, monkeypatch):
+    audit_path = tmp_path / "audit.log"
+    monkeypatch.setattr(audit, "_AUDIT_PATH", audit_path)
+
+    audit.log_event(user="alice", action="a1", matter_id="m-1")
+    audit.log_event(user="alice", action="a2", matter_id="m-1")
+    audit.log_event(user="alice", action="a3", matter_id="m-1")
+
+    entries = _read_entries(audit_path)
+    tampered_entries = [entries[0], entries[2]]
+    audit_path.write_text("\n".join(json.dumps(entry) for entry in tampered_entries) + "\n", encoding="utf-8")
+
+    assert audit.verify_chain() == {"status": "failed", "first_bad_line": 2}

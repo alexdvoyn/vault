@@ -10,6 +10,9 @@ from pathlib import Path
 import fcntl
 
 _AUDIT_PATH = Path(os.getenv("AUDIT_LOG_PATH", "./data/audit.log"))
+_DEFAULT_MODEL = "llama3"
+_HASH_ALGORITHM = "sha256"
+_REQUIRED_CHAIN_FIELDS = {"timestamp", "user", "action", "files", "extra", "app_version", "prev_hash", "hash"}
 
 
 def _app_version() -> str:
@@ -28,7 +31,7 @@ def _entry_payload(
     model: str | None = None,
     extra: dict | None = None,
 ) -> dict:
-    resolved_model = model or os.getenv("OLLAMA_MODEL", "llama3")
+    resolved_model = model or os.getenv("OLLAMA_MODEL", _DEFAULT_MODEL)
     return {
         "timestamp": _utc_rfc3339(),
         "user": user,
@@ -46,7 +49,7 @@ def _canonical_json(data: dict) -> str:
 
 
 def _hash_entry(entry_data: dict) -> str:
-    return hashlib.sha256(_canonical_json(entry_data).encode("utf-8")).hexdigest()
+    return hashlib.new(_HASH_ALGORITHM, _canonical_json(entry_data).encode("utf-8")).hexdigest()
 
 
 def _last_hash_from_lines(lines: list[str]) -> str | None:
@@ -64,15 +67,15 @@ def _last_hash_from_lines(lines: list[str]) -> str | None:
 
 def _hashable_entry(entry: dict) -> dict:
     return {
-        "timestamp": entry.get("timestamp"),
-        "user": entry.get("user"),
-        "action": entry.get("action"),
+        "timestamp": entry["timestamp"],
+        "user": entry["user"],
+        "action": entry["action"],
         "matter_id": entry.get("matter_id"),
-        "files": entry.get("files"),
+        "files": entry["files"],
         "model": entry.get("model"),
-        "extra": entry.get("extra"),
-        "app_version": entry.get("app_version"),
-        "prev_hash": entry.get("prev_hash"),
+        "extra": entry["extra"],
+        "app_version": entry["app_version"],
+        "prev_hash": entry["prev_hash"],
     }
 
 
@@ -86,7 +89,8 @@ def log_event(
 ) -> None:
     _AUDIT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with _AUDIT_PATH.open("a+", encoding="utf-8") as fh:
-        # Single-host advisory lock to serialize read+append writes.
+        # Single-host advisory lock to serialize read+append writes
+        # (does not protect against multi-host concurrent writes).
         fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
         try:
             fh.seek(0)
@@ -130,8 +134,18 @@ def verify_chain() -> dict:
                 if not isinstance(entry, dict):
                     return {"status": "failed", "first_bad_line": line_num}
 
-                required = {"timestamp", "user", "action", "files", "extra", "app_version", "prev_hash", "hash"}
-                if not required.issubset(entry.keys()):
+                if not _REQUIRED_CHAIN_FIELDS.issubset(entry.keys()):
+                    return {"status": "failed", "first_bad_line": line_num}
+                if (
+                    not isinstance(entry["timestamp"], str)
+                    or not isinstance(entry["user"], str)
+                    or not isinstance(entry["action"], str)
+                    or not isinstance(entry["app_version"], str)
+                    or not isinstance(entry["files"], list)
+                    or not isinstance(entry["extra"], dict)
+                    or (entry["prev_hash"] is not None and not isinstance(entry["prev_hash"], str))
+                    or not isinstance(entry["hash"], str)
+                ):
                     return {"status": "failed", "first_bad_line": line_num}
 
                 if entry.get("prev_hash") != prev_hash:
