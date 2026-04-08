@@ -132,6 +132,28 @@ Role policy:
 
 ---
 
+## Audit integrity
+
+Audit events are written to `AUDIT_LOG_PATH` as append-only JSONL with:
+- RFC3339 UTC timestamp (`timestamp`)
+- `user`, `action`, optional `model`, `files`, `extra`, and `app_version`
+- tamper-evident chain fields: `prev_hash` and `hash` (SHA-256 over the canonical entry payload)
+
+Writes are protected with a single-host file lock to avoid concurrent write corruption.
+
+Admins can verify chain integrity:
+
+```bash
+curl http://localhost:8000/api/audit/verify \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+Response:
+- `{"status":"ok","first_bad_line":null}` when valid
+- `{"status":"failed","first_bad_line":<line_number>}` when corruption/tampering is detected
+
+---
+
 ## Repo structure
 
 ```

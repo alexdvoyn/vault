@@ -35,9 +35,11 @@ def test_dev_token_and_admin_access(monkeypatch):
     health_resp = client.get("/api/health", headers=_headers(token))
     assert health_resp.status_code == 200
 
-    # Admin-only audit endpoint accepts admin token.
+    # Admin-only audit endpoints accept admin token.
     audit_resp = client.get("/api/audit/", headers=_headers(token))
     assert audit_resp.status_code == 200
+    verify_resp = client.get("/api/audit/verify", headers=_headers(token))
+    assert verify_resp.status_code == 200
 
 
 def test_readonly_cannot_access_admin_endpoint(monkeypatch):
@@ -50,3 +52,5 @@ def test_readonly_cannot_access_admin_endpoint(monkeypatch):
 
     audit_resp = client.get("/api/audit/", headers=_headers(token))
     assert audit_resp.status_code == 403
+    verify_resp = client.get("/api/audit/verify", headers=_headers(token))
+    assert verify_resp.status_code == 403

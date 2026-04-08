@@ -1,12 +1,63 @@
 """Audit log helpers (append-only JSON lines)."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
 
+import fcntl
+
 _AUDIT_PATH = Path(os.getenv("AUDIT_LOG_PATH", "./data/audit.log"))
+
+
+def _app_version() -> str:
+    return os.getenv("APP_VERSION", "0.1.0")
+
+
+def _utc_rfc3339() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+def _entry_payload(
+    user: str,
+    action: str,
+    matter_id: str | None = None,
+    files: list[str] | None = None,
+    model: str | None = None,
+    extra: dict | None = None,
+) -> dict:
+    return {
+        "timestamp": _utc_rfc3339(),
+        "user": user,
+        "action": action,
+        "matter_id": matter_id,
+        "files": files or [],
+        "model": model,
+        "extra": extra or {},
+        "app_version": _app_version(),
+    }
+
+
+def _canonical_json(data: dict) -> str:
+    return json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def _hash_entry(entry_without_hash: dict) -> str:
+    return hashlib.sha256(_canonical_json(entry_without_hash).encode("utf-8")).hexdigest()
+
+
+def _last_hash_from_lines(lines: list[str]) -> str | None:
+    for raw in reversed(lines):
+        line = raw.strip()
+        if not line:
+            continue
+        entry = json.loads(line)
+        if not isinstance(entry, dict) or "hash" not in entry:
+            raise ValueError("Audit log contains malformed entries.")
+        return entry["hash"]
+    return None
 
 
 def log_event(
@@ -18,17 +69,62 @@ def log_event(
     extra: dict | None = None,
 ) -> None:
     _AUDIT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    entry = {
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "user": user,
-        "action": action,
-        "matter_id": matter_id,
-        "files": files or [],
-        "model": model or os.getenv("OLLAMA_MODEL", "llama3"),
-        **(extra or {}),
-    }
-    with _AUDIT_PATH.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(entry) + "\n")
+    with _AUDIT_PATH.open("a+", encoding="utf-8") as fh:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+        fh.seek(0)
+        lines = fh.readlines()
+        prev_hash = _last_hash_from_lines(lines)
+        entry = _entry_payload(
+            user=user,
+            action=action,
+            matter_id=matter_id,
+            files=files,
+            model=model,
+            extra=extra,
+        )
+        entry["prev_hash"] = prev_hash
+        entry["hash"] = _hash_entry(entry)
+        fh.seek(0, os.SEEK_END)
+        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        fh.flush()
+        os.fsync(fh.fileno())
+        fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+
+
+def verify_chain() -> dict:
+    if not _AUDIT_PATH.exists():
+        return {"status": "ok", "first_bad_line": None}
+
+    prev_hash: str | None = None
+    with _AUDIT_PATH.open("r", encoding="utf-8") as fh:
+        for line_num, raw_line in enumerate(fh, start=1):
+            line = raw_line.strip()
+            if not line:
+                continue
+            try:
+                entry = json.loads(line)
+            except json.JSONDecodeError:
+                return {"status": "failed", "first_bad_line": line_num}
+
+            if not isinstance(entry, dict):
+                return {"status": "failed", "first_bad_line": line_num}
+
+            required = {"timestamp", "user", "action", "files", "extra", "app_version", "prev_hash", "hash"}
+            if not required.issubset(entry.keys()):
+                return {"status": "failed", "first_bad_line": line_num}
+
+            if entry.get("prev_hash") != prev_hash:
+                return {"status": "failed", "first_bad_line": line_num}
+
+            stored_hash = entry.get("hash")
+            hashed_entry = dict(entry)
+            hashed_entry.pop("hash", None)
+            if stored_hash != _hash_entry(hashed_entry):
+                return {"status": "failed", "first_bad_line": line_num}
+
+            prev_hash = stored_hash
+
+    return {"status": "ok", "first_bad_line": None}
 
 
 def read_log() -> list[dict]:
