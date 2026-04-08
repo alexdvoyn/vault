@@ -44,20 +44,35 @@ def _canonical_json(data: dict) -> str:
     return json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
 
-def _hash_entry(entry_without_hash: dict) -> str:
-    return hashlib.sha256(_canonical_json(entry_without_hash).encode("utf-8")).hexdigest()
+def _hash_entry(entry_data: dict) -> str:
+    return hashlib.sha256(_canonical_json(entry_data).encode("utf-8")).hexdigest()
 
 
 def _last_hash_from_lines(lines: list[str]) -> str | None:
-    for raw in reversed(lines):
+    last_hash: str | None = None
+    for line_num, raw in enumerate(lines, start=1):
         line = raw.strip()
         if not line:
             continue
         entry = json.loads(line)
         if not isinstance(entry, dict) or "hash" not in entry:
-            raise ValueError("Audit log contains malformed entries.")
-        return entry["hash"]
-    return None
+            raise ValueError(f"Audit log contains malformed entry at line {line_num}.")
+        last_hash = entry["hash"]
+    return last_hash
+
+
+def _hashable_entry(entry: dict) -> dict:
+    return {
+        "timestamp": entry.get("timestamp"),
+        "user": entry.get("user"),
+        "action": entry.get("action"),
+        "matter_id": entry.get("matter_id"),
+        "files": entry.get("files"),
+        "model": entry.get("model"),
+        "extra": entry.get("extra"),
+        "app_version": entry.get("app_version"),
+        "prev_hash": entry.get("prev_hash"),
+    }
 
 
 def log_event(
@@ -70,25 +85,28 @@ def log_event(
 ) -> None:
     _AUDIT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with _AUDIT_PATH.open("a+", encoding="utf-8") as fh:
+        # Single-host advisory lock to serialize read+append writes.
         fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
-        fh.seek(0)
-        lines = fh.readlines()
-        prev_hash = _last_hash_from_lines(lines)
-        entry = _entry_payload(
-            user=user,
-            action=action,
-            matter_id=matter_id,
-            files=files,
-            model=model,
-            extra=extra,
-        )
-        entry["prev_hash"] = prev_hash
-        entry["hash"] = _hash_entry(entry)
-        fh.seek(0, os.SEEK_END)
-        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
-        fh.flush()
-        os.fsync(fh.fileno())
-        fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+        try:
+            fh.seek(0)
+            lines = fh.readlines()
+            prev_hash = _last_hash_from_lines(lines)
+            entry = _entry_payload(
+                user=user,
+                action=action,
+                matter_id=matter_id,
+                files=files,
+                model=model,
+                extra=extra,
+            )
+            entry["prev_hash"] = prev_hash
+            entry["hash"] = _hash_entry(_hashable_entry(entry))
+            fh.seek(0, os.SEEK_END)
+            fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+        finally:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
 
 
 def verify_chain() -> dict:
@@ -117,9 +135,7 @@ def verify_chain() -> dict:
                 return {"status": "failed", "first_bad_line": line_num}
 
             stored_hash = entry.get("hash")
-            hashed_entry = dict(entry)
-            hashed_entry.pop("hash", None)
-            if stored_hash != _hash_entry(hashed_entry):
+            if stored_hash != _hash_entry(_hashable_entry(entry)):
                 return {"status": "failed", "first_bad_line": line_num}
 
             prev_hash = stored_hash
