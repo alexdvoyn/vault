@@ -89,8 +89,9 @@ def log_event(
 ) -> None:
     _AUDIT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with _AUDIT_PATH.open("a+", encoding="utf-8") as fh:
-        # Single-host advisory lock to serialize read+append writes
-        # (does not protect against multi-host concurrent writes).
+        # Single-host advisory lock to serialize read+append writes.
+        # This relies on cooperating processes and does not protect against
+        # non-cooperating writers or multi-host concurrent writes.
         fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
         try:
             fh.seek(0)
