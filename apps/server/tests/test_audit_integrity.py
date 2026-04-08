@@ -15,6 +15,7 @@ def test_log_event_writes_chained_entries(tmp_path, monkeypatch):
     audit_path = tmp_path / "audit.log"
     monkeypatch.setattr(audit, "_AUDIT_PATH", audit_path)
     monkeypatch.setenv("APP_VERSION", "1.2.3")
+    monkeypatch.setenv("OLLAMA_MODEL", "fallback-model")
 
     audit.log_event(
         user="alice",
@@ -43,7 +44,7 @@ def test_log_event_writes_chained_entries(tmp_path, monkeypatch):
     assert second["prev_hash"] == first["hash"]
     assert second["files"] == []
     assert second["extra"] == {}
-    assert second["model"] is None
+    assert second["model"] == "fallback-model"
 
 
 def test_verify_chain_detects_tampering(tmp_path, monkeypatch):

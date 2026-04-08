@@ -28,13 +28,14 @@ def _entry_payload(
     model: str | None = None,
     extra: dict | None = None,
 ) -> dict:
+    resolved_model = model or os.getenv("OLLAMA_MODEL", "llama3")
     return {
         "timestamp": _utc_rfc3339(),
         "user": user,
         "action": action,
         "matter_id": matter_id,
         "files": files or [],
-        "model": model,
+        "model": resolved_model,
         "extra": extra or {},
         "app_version": _app_version(),
     }
@@ -115,30 +116,34 @@ def verify_chain() -> dict:
 
     prev_hash: str | None = None
     with _AUDIT_PATH.open("r", encoding="utf-8") as fh:
-        for line_num, raw_line in enumerate(fh, start=1):
-            line = raw_line.strip()
-            if not line:
-                continue
-            try:
-                entry = json.loads(line)
-            except json.JSONDecodeError:
-                return {"status": "failed", "first_bad_line": line_num}
+        fcntl.flock(fh.fileno(), fcntl.LOCK_SH)
+        try:
+            for line_num, raw_line in enumerate(fh, start=1):
+                line = raw_line.strip()
+                if not line:
+                    continue
+                try:
+                    entry = json.loads(line)
+                except json.JSONDecodeError:
+                    return {"status": "failed", "first_bad_line": line_num}
 
-            if not isinstance(entry, dict):
-                return {"status": "failed", "first_bad_line": line_num}
+                if not isinstance(entry, dict):
+                    return {"status": "failed", "first_bad_line": line_num}
 
-            required = {"timestamp", "user", "action", "files", "extra", "app_version", "prev_hash", "hash"}
-            if not required.issubset(entry.keys()):
-                return {"status": "failed", "first_bad_line": line_num}
+                required = {"timestamp", "user", "action", "files", "extra", "app_version", "prev_hash", "hash"}
+                if not required.issubset(entry.keys()):
+                    return {"status": "failed", "first_bad_line": line_num}
 
-            if entry.get("prev_hash") != prev_hash:
-                return {"status": "failed", "first_bad_line": line_num}
+                if entry.get("prev_hash") != prev_hash:
+                    return {"status": "failed", "first_bad_line": line_num}
 
-            stored_hash = entry.get("hash")
-            if stored_hash != _hash_entry(_hashable_entry(entry)):
-                return {"status": "failed", "first_bad_line": line_num}
+                stored_hash = entry.get("hash")
+                if stored_hash != _hash_entry(_hashable_entry(entry)):
+                    return {"status": "failed", "first_bad_line": line_num}
 
-            prev_hash = stored_hash
+                prev_hash = stored_hash
+        finally:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
 
     return {"status": "ok", "first_bad_line": None}
 
