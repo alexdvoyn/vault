@@ -16,6 +16,7 @@ sys.path.insert(0, str(_ROOT))
 from packages.core.parsers import parse_document
 from apps.server.deps import get_retriever
 from apps.server.audit import log_event
+from apps.server.matter import ensure_matter_has_indexed_docs
 
 router = APIRouter()
 
@@ -42,6 +43,7 @@ def _read_file_text(file_path: str) -> str:
 # ── Summarise file ────────────────────────────────────────────────────────────
 
 class SummariseRequest(BaseModel):
+    matter_id: str
     file_path: str
     user: str = "admin"
 
@@ -118,7 +120,13 @@ async def summarise_file(req: SummariseRequest):
         raise HTTPException(status_code=502, detail=f"Ollama error: {exc}")
 
     parsed = _parse_structured(raw)
-    log_event(user=req.user, action="summarise", files=[req.file_path], model=_MODEL)
+    log_event(
+        user=req.user,
+        action="summarise",
+        matter_id=req.matter_id,
+        files=[req.file_path],
+        model=_MODEL,
+    )
 
     return SummariseResponse(
         summary=parsed["summary"] or raw,
@@ -131,6 +139,7 @@ async def summarise_file(req: SummariseRequest):
 # ── Weekly report ─────────────────────────────────────────────────────────────
 
 class WeeklyReportRequest(BaseModel):
+    matter_id: str
     user: str = "admin"
 
 
@@ -168,11 +177,10 @@ Documents:
 @router.post("/weekly-report", response_model=WeeklyReportResponse)
 async def weekly_report(req: WeeklyReportRequest):
     retriever = get_retriever()
-    if retriever.store.chunk_count == 0:
-        raise HTTPException(status_code=400, detail="No documents indexed.")
+    ensure_matter_has_indexed_docs(retriever, req.matter_id)
 
     # Sample up to 20 chunks as a cross-section of the knowledge base
-    samples = retriever.store._chunks[:20]
+    samples = retriever.store.get_chunks_by_matter(req.matter_id, limit=20)
     context = "\n\n---\n\n".join(
         f"[{i+1}] {c.file_path}:\n{c.text}" for i, c in enumerate(samples)
     )
@@ -184,7 +192,7 @@ async def weekly_report(req: WeeklyReportRequest):
         raise HTTPException(status_code=502, detail=f"Ollama error: {exc}")
 
     parsed = _parse_structured(raw)
-    log_event(user=req.user, action="weekly_report", model=_MODEL)
+    log_event(user=req.user, action="weekly_report", matter_id=req.matter_id, model=_MODEL)
 
     return WeeklyReportResponse(
         bullet_summary=parsed.get("summary", "").splitlines() or [raw],

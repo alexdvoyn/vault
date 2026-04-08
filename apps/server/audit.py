@@ -12,6 +12,7 @@ _AUDIT_PATH = Path(os.getenv("AUDIT_LOG_PATH", "./data/audit.log"))
 def log_event(
     user: str,
     action: str,
+    matter_id: str | None = None,
     files: list[str] | None = None,
     model: str | None = None,
     extra: dict | None = None,
@@ -21,6 +22,7 @@ def log_event(
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "user": user,
         "action": action,
+        "matter_id": matter_id,
         "files": files or [],
         "model": model or os.getenv("OLLAMA_MODEL", "llama3"),
         **(extra or {}),
