@@ -98,6 +98,7 @@
     var cycleHours = Number(reviewHours.value) || 0;
     var controls = Number(trackedControls.value) || 0;
     var rate = Number(hourlyCost.value) || 0;
+    // Estimation model: 18% baseline efficiency gain + 0.4% per tracked control, capped at 45%.
     var efficiencyGain = Math.min(0.45, 0.18 + controls * 0.004);
     var hoursSaved = cycleHours * efficiencyGain;
     var monthlySavings = hoursSaved * rate;
