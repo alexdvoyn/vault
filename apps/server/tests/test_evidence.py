@@ -21,7 +21,7 @@ class _FakeRetriever:
     def __init__(self) -> None:
         self.store = _FakeStore()
 
-    def retrieve(self, query: str, matter_id: str) -> RetrievalResult:  # noqa: ARG002
+    def retrieve(self, query: str, matter_id: str) -> RetrievalResult:
         chunk = Chunk(
             text="Policy confirms KYC checks and periodic monitoring are performed.",
             file_path=f"/tmp/{matter_id}.pdf",
@@ -66,7 +66,7 @@ def _set_common_mocks(monkeypatch, tmp_path):
 def test_evidence_generate_endpoint_with_mocked_ollama(monkeypatch, tmp_path):
     _set_common_mocks(monkeypatch, tmp_path)
 
-    def _mock_ollama_compliant_response(prompt: str) -> str:  # noqa: ARG001
+    def _mock_ollama_compliant_response(_prompt: str) -> str:
         return json.dumps(
             {
                 "finding": "Control appears largely implemented based on documented KYC processes.",

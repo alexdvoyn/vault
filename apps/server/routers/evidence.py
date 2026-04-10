@@ -18,9 +18,9 @@ from pydantic import BaseModel
 _ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(_ROOT))
 
-from apps.server.audit import log_event, read_log
-from apps.server.deps import get_retriever
-from apps.server.matter import ensure_matter_has_indexed_docs
+from apps.server.audit import log_event, read_log  # noqa: E402
+from apps.server.deps import get_retriever  # noqa: E402
+from apps.server.matter import ensure_matter_has_indexed_docs  # noqa: E402
 
 router = APIRouter()
 
@@ -146,13 +146,17 @@ def _extract_json(raw: str) -> dict:
             return loaded
     except json.JSONDecodeError:
         pass
-    match = re.search(r"\{.*\}", text, flags=re.DOTALL)
-    if not match:
-        raise ValueError("Model did not return a JSON object.")
-    loaded = json.loads(match.group(0))
-    if not isinstance(loaded, dict):
-        raise ValueError("Model output JSON is not an object.")
-    return loaded
+    decoder = json.JSONDecoder()
+    start = text.find("{")
+    while start != -1:
+        try:
+            loaded, _ = decoder.raw_decode(text[start:])
+            if isinstance(loaded, dict):
+                return loaded
+        except json.JSONDecodeError:
+            pass
+        start = text.find("{", start + 1)
+    raise ValueError("Model did not return a valid JSON object.")
 
 
 def _generate_control_result(
@@ -347,8 +351,8 @@ async def generate_pack(req: EvidencePackRequest):
         model=_MODEL,
         extra={"pack_id": pack_id, "pack_name": req.pack_name, "control_ids": req.control_ids},
     )
-    audit_entries = read_log()
-    audit_hash = audit_entries[-1].get("hash") if audit_entries else None
+    pack_entries = _pack_audit_entries(req.matter_id, pack_id)
+    audit_hash = pack_entries[-1].get("hash") if pack_entries else None
 
     pack = EvidencePackResponse(
         pack_id=pack_id,

@@ -20,7 +20,7 @@ from .routers import index as index_router
 from .routers import query as query_router
 from .routers import workflows as wf_router
 from .routers import audit as audit_router
-from .routers import evidence as evidence_router
+from .routers import evidence as evidence_router  # noqa: E402
 
 app = FastAPI(
     title="Vault Node API",
