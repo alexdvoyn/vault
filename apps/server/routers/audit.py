@@ -5,7 +5,7 @@ from fastapi import APIRouter
 from fastapi.responses import PlainTextResponse
 import json
 
-from apps.server.audit import read_log
+from apps.server.audit import read_log, verify_chain
 
 router = APIRouter()
 
@@ -19,3 +19,8 @@ async def list_audit() -> list[dict]:
 async def export_audit() -> str:
     entries = read_log()
     return "\n".join(json.dumps(e) for e in entries)
+
+
+@router.get("/verify", summary="Verify audit chain integrity")
+async def verify_audit() -> dict:
+    return verify_chain()
