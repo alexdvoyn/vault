@@ -171,13 +171,13 @@ def _generate_control_result(
 
     try:
         raw = _call_ollama(prompt)
-    except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Ollama error: {exc}")
+    except Exception:
+        raise HTTPException(status_code=502, detail="Ollama request failed.")
 
     try:
         parsed = _EvidenceLLMResponse.model_validate(_extract_json(raw))
-    except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Invalid structured LLM output: {exc}")
+    except Exception:
+        raise HTTPException(status_code=502, detail="Failed to parse structured LLM output.")
 
     files = [citation.file_path for citation in result.citations]
     log_event(
@@ -236,6 +236,10 @@ def _status_badge(status: str) -> str:
     return badges.get(status, status)
 
 
+def _control_anchor(control_id: str) -> str:
+    return control_id.lower().replace(".", "")
+
+
 def _md_escape(value: str) -> str:
     return value.replace("|", r"\|").replace("\n", " ")
 
@@ -253,7 +257,7 @@ def _render_markdown(pack: EvidencePackResponse) -> str:
         "## Table of Contents",
     ]
     for control in pack.controls:
-        lines.append(f"- [{control.control_id}](#{control.control_id.lower().replace('.', '')})")
+        lines.append(f"- [{control.control_id}](#{_control_anchor(control.control_id)})")
 
     for control in pack.controls:
         lines.extend(

@@ -66,7 +66,7 @@ def _set_common_mocks(monkeypatch, tmp_path):
 def test_evidence_generate_endpoint_with_mocked_ollama(monkeypatch, tmp_path):
     _set_common_mocks(monkeypatch, tmp_path)
 
-    def _mock_ollama(prompt: str) -> str:  # noqa: ARG001
+    def _mock_ollama_compliant_response(prompt: str) -> str:  # noqa: ARG001
         return json.dumps(
             {
                 "finding": "Control appears largely implemented based on documented KYC processes.",
@@ -84,7 +84,7 @@ def test_evidence_generate_endpoint_with_mocked_ollama(monkeypatch, tmp_path):
             }
         )
 
-    monkeypatch.setattr(evidence_router, "_call_ollama", _mock_ollama)
+    monkeypatch.setattr(evidence_router, "_call_ollama", _mock_ollama_compliant_response)
 
     client = TestClient(app)
     token = _token(client, role="user")
@@ -113,7 +113,7 @@ def test_evidence_generate_endpoint_with_mocked_ollama(monkeypatch, tmp_path):
 def test_evidence_pack_assembly_and_audit_logging(monkeypatch, tmp_path):
     _set_common_mocks(monkeypatch, tmp_path)
 
-    def _mock_ollama(prompt: str) -> str:
+    def _mock_ollama_status_based_response(prompt: str) -> str:
         status = "non_compliant" if "AML-4.1" in prompt else "compliant"
         finding = "Gap identified." if status == "non_compliant" else "Control appears satisfied."
         return json.dumps(
@@ -133,7 +133,7 @@ def test_evidence_pack_assembly_and_audit_logging(monkeypatch, tmp_path):
             }
         )
 
-    monkeypatch.setattr(evidence_router, "_call_ollama", _mock_ollama)
+    monkeypatch.setattr(evidence_router, "_call_ollama", _mock_ollama_status_based_response)
 
     client = TestClient(app)
     token = _token(client, role="admin")
@@ -166,7 +166,7 @@ def test_evidence_pack_assembly_and_audit_logging(monkeypatch, tmp_path):
 def test_evidence_markdown_export(monkeypatch, tmp_path):
     _set_common_mocks(monkeypatch, tmp_path)
 
-    def _mock_ollama(prompt: str) -> str:  # noqa: ARG001
+    def _mock_ollama_partial_response(prompt: str) -> str:  # noqa: ARG001
         return json.dumps(
             {
                 "finding": "Control is partially met based on current evidence.",
@@ -184,7 +184,7 @@ def test_evidence_markdown_export(monkeypatch, tmp_path):
             }
         )
 
-    monkeypatch.setattr(evidence_router, "_call_ollama", _mock_ollama)
+    monkeypatch.setattr(evidence_router, "_call_ollama", _mock_ollama_partial_response)
 
     client = TestClient(app)
     token = _token(client, role="user")
