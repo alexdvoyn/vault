@@ -166,7 +166,7 @@ def test_evidence_pack_assembly_and_audit_logging(monkeypatch, tmp_path):
 def test_evidence_markdown_export(monkeypatch, tmp_path):
     _set_common_mocks(monkeypatch, tmp_path)
 
-    def _mock_ollama_partial_response(prompt: str) -> str:  # noqa: ARG001
+    def _mock_ollama_partial_response(_prompt: str) -> str:
         return json.dumps(
             {
                 "finding": "Control is partially met based on current evidence.",
