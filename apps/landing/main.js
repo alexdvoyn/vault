@@ -98,7 +98,10 @@
     var cycleHours = Number(reviewHours.value) || 0;
     var controls = Number(trackedControls.value) || 0;
     var rate = Number(hourlyCost.value) || 0;
-    // Estimation model: 18% baseline efficiency gain + 0.4% per tracked control, capped at 45%.
+    // Estimation model for planning conversations only:
+    // - 18% baseline efficiency gain from cited evidence generation and reusable templates
+    // - +0.4% gain per tracked control/regulation as workflow reuse increases
+    // - capped at 45% to keep estimates conservative for regulated-team rollouts
     var efficiencyGain = Math.min(0.45, 0.18 + controls * 0.004);
     var hoursSaved = cycleHours * efficiencyGain;
     var monthlySavings = hoursSaved * rate;
