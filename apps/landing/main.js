@@ -58,7 +58,7 @@
   });
 
   function buildMailtoFromForm(data) {
-    var subject = encodeURIComponent('Vault Node Evidence Pack Request');
+    var subject = encodeURIComponent('LemonVault Evidence Pack Request');
     var body = encodeURIComponent(
       'Name: ' + data.name + '\n' +
       'Email: ' + data.email + '\n' +
@@ -66,7 +66,7 @@
       'Company type: ' + data.companyType + '\n' +
       'Use case: ' + data.useCase + '\n'
     );
-    return 'mailto:hello@vaultnode.io?subject=' + subject + '&body=' + body;
+    return 'mailto:hello@lemonvault.io?subject=' + subject + '&body=' + body;
   }
 
   if (demoForm && mailtoFallback) {

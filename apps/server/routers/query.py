@@ -24,7 +24,7 @@ _MODEL = os.getenv("OLLAMA_MODEL", "llama3")
 _TIMEOUT = 120.0
 
 _SYSTEM_PROMPT = (
-    "You are Vault Node, a private AI assistant. "
+    "You are LemonVault, a private AI assistant. "
     "Answer questions using ONLY the provided context. "
     "Always cite your sources by referencing the [N] markers. "
     "If the context does not contain the answer, say so clearly."

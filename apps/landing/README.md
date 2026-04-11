@@ -1,6 +1,6 @@
-# Vault Node Landing Page
+# LemonVault Landing Page
 
-Enterprise-focused static landing page for Vault Node, built with plain HTML/CSS/JS.
+Enterprise-focused static landing page for LemonVault, built with plain HTML/CSS/JS.
 
 ## Local preview
 
@@ -26,7 +26,7 @@ The page is fully static and self-contained.
 
 - **All page copy and section content:** `apps/landing/index.html`
 - **Pricing tiers and add-ons:** `apps/landing/index.html` in the `#pricing` section
-- **Demo request email destination:** `hello@vaultnode.io` occurrences in `index.html` and `main.js`
+- **Demo request email destination:** `hello@lemonvault.io` occurrences in `index.html` and `main.js`
 - **Design system (colors, spacing, type scale, components):** `apps/landing/styles.css`
 - **Interactions (mobile nav, modal form, ROI calculator):** `apps/landing/main.js`
 
