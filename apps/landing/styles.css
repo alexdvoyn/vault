@@ -35,12 +35,14 @@
   --muted: var(--slate-500);
   --border: var(--slate-200);
   --border-light: var(--slate-100);
+  --bg-rgb: 255, 255, 255;
   
   /* Brand colors */
   --primary: var(--lemon-500);
   --primary-light: var(--lemon-400);
   --primary-dark: var(--lemon-600);
   --primary-bg: var(--lemon-50);
+  --primary-rgb: 234, 179, 8;
   --accent: var(--slate-900);
   --accent-light: var(--slate-800);
   
@@ -318,7 +320,7 @@ ul { margin: 0; padding-left: 1.25rem; }
   place-items: center;
   padding: clamp(2rem, 5vw, 3.5rem);
   border-radius: var(--radius-2xl);
-  background: radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.2) 0%, rgba(250, 204, 21, 0.06) 45%, rgba(255, 255, 255, 0) 100%);
+  background: radial-gradient(circle at 50% 35%, rgba(var(--primary-rgb), 0.2) 0%, rgba(var(--primary-rgb), 0.06) 45%, rgba(var(--bg-rgb), 0) 100%);
 }
 
 .hero-logo-showcase img {
