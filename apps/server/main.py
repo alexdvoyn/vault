@@ -21,6 +21,7 @@ from .routers import query as query_router
 from .routers import workflows as wf_router
 from .routers import audit as audit_router
 from .routers import evidence as evidence_router  # noqa: E402
+from .routers import controls as controls_router
 
 app = FastAPI(
     title="Vault Node API",
@@ -65,6 +66,12 @@ app.include_router(
     prefix="/api/evidence",
     tags=["Evidence"],
     dependencies=[Depends(require_role("user", "admin"))],
+)
+app.include_router(
+    controls_router.router,
+    prefix="/api/controls",
+    tags=["Controls"],
+    dependencies=[Depends(require_role("readonly"))],
 )
 app.include_router(
     audit_router.router,

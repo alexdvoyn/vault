@@ -1,0 +1,98 @@
+{
+  "framework_id": "aml-cdd-2024",
+  "name": "AML/CDD - Ireland CJA 2010 and CBI Expectations",
+  "version": "2024.1",
+  "source_url": "https://www.irishstatutebook.ie/eli/2010/act/6/enacted/en/html",
+  "controls": [
+    {
+      "control_id": "AML-CDD-1.1",
+      "title": "Customer Identification Programme",
+      "description": "Apply customer due diligence measures to identify and verify customer identity before establishing a business relationship or carrying out relevant transactions.",
+      "regulation_reference": "Criminal Justice (Money Laundering and Terrorist Financing) Act 2010 (as amended), sections 33 and 33A",
+      "evidence_guidance": "Maintain written CDD procedures and onboarding checklists showing when identification is mandatory, accepted identity/document standards, verification workflows, and exception approvals; evidence should include sampled customer files with ID/KYC verification timestamps and quality control sign-off.",
+      "category": "Customer Due Diligence",
+      "criticality": "high"
+    },
+    {
+      "control_id": "AML-CDD-1.2",
+      "title": "Beneficial Ownership Identification",
+      "description": "Identify and take reasonable measures to verify beneficial owners and ownership/control structures for legal entities.",
+      "regulation_reference": "Criminal Justice (Money Laundering and Terrorist Financing) Act 2010 (as amended), section 33(1)(b)-(d)",
+      "evidence_guidance": "Retain beneficial ownership procedures, ownership-threshold criteria, UBO verification records, corporate structure diagrams, and escalation documentation for complex structures; include evidence of checks against public registers and rationale where beneficial ownership could not be conclusively verified.",
+      "category": "Customer Due Diligence",
+      "criticality": "high"
+    },
+    {
+      "control_id": "AML-CDD-2.1",
+      "title": "Customer Risk Assessment",
+      "description": "Assess ML/TF risk associated with each customer and apply risk-sensitive due diligence measures.",
+      "regulation_reference": "Criminal Justice (Money Laundering and Terrorist Financing) Act 2010 (as amended), sections 30A and 34",
+      "evidence_guidance": "Keep documented risk-rating methodology covering customer, product, geography, and channel risk factors, with model governance and periodic recalibration records; provide sampled customer risk assessments showing assigned risk ratings, rationale, reviewer approval, and trigger-based reassessment evidence.",
+      "category": "Risk Assessment",
+      "criticality": "high"
+    },
+    {
+      "control_id": "AML-CDD-2.2",
+      "title": "Enhanced Due Diligence for High-Risk Customers",
+      "description": "Apply enhanced measures for high-risk relationships, including PEPs and high-risk third countries, and obtain appropriate senior approval.",
+      "regulation_reference": "Criminal Justice (Money Laundering and Terrorist Financing) Act 2010 (as amended), sections 37, 37A, 38, and 39",
+      "evidence_guidance": "Maintain EDD procedures with mandatory scenarios, source-of-funds/source-of-wealth requirements, frequency of review, and approval hierarchy; evidence should include high-risk file samples showing senior management approval, EDD documentation completeness checks, and periodic review outcomes.",
+      "category": "Enhanced Due Diligence",
+      "criticality": "high"
+    },
+    {
+      "control_id": "AML-CDD-3.1",
+      "title": "Ongoing Monitoring",
+      "description": "Monitor business relationships on an ongoing basis to ensure transactions are consistent with knowledge of the customer and risk profile.",
+      "regulation_reference": "Criminal Justice (Money Laundering and Terrorist Financing) Act 2010 (as amended), section 35",
+      "evidence_guidance": "Retain ongoing monitoring standards and operating metrics, including periodic review schedules by risk tier, review completion tracking, quality assurance results, and evidence of profile updates when customer behavior, ownership, or risk factors materially change.",
+      "category": "Ongoing Monitoring",
+      "criticality": "high"
+    },
+    {
+      "control_id": "AML-CDD-3.2",
+      "title": "Transaction Monitoring",
+      "description": "Operate systems and controls to detect unusual or suspicious transactions for further investigation.",
+      "regulation_reference": "Criminal Justice (Money Laundering and Terrorist Financing) Act 2010 (as amended), sections 35 and 42",
+      "evidence_guidance": "Maintain transaction monitoring rule documentation, scenario tuning records, alert governance minutes, and performance metrics (alert volumes, disposition times, false-positive rates); include sample alert investigations demonstrating analyst rationale, escalation decisions, and closure approvals.",
+      "category": "Ongoing Monitoring",
+      "criticality": "high"
+    },
+    {
+      "control_id": "AML-SAR-4.1",
+      "title": "Suspicious Activity Reporting Procedures",
+      "description": "Implement procedures for prompt external reporting of suspicious transactions and activities to relevant authorities.",
+      "regulation_reference": "Criminal Justice (Money Laundering and Terrorist Financing) Act 2010 (as amended), section 42",
+      "evidence_guidance": "Keep documented SAR/STR procedures covering detection-to-report workflow, legal thresholds, confidentiality controls, and statutory timelines; evidence should include anonymized submission logs, filing timestamps, review/approval records by MLRO, and periodic effectiveness reviews.",
+      "category": "Reporting",
+      "criticality": "high"
+    },
+    {
+      "control_id": "AML-SAR-4.2",
+      "title": "Internal Escalation Process",
+      "description": "Ensure staff escalate internal suspicions to the nominated officer/MLRO without delay using controlled channels.",
+      "regulation_reference": "Criminal Justice (Money Laundering and Terrorist Financing) Act 2010 (as amended), section 42 and CBI AML/CFT Guidelines on internal reporting arrangements",
+      "evidence_guidance": "Maintain internal escalation procedures and staff guidance showing reporting channels, confidentiality safeguards, and non-tipping-off controls; provide evidence of case handling timelines from first-line report to MLRO decision, including audit trails and oversight reporting.",
+      "category": "Reporting",
+      "criticality": "medium"
+    },
+    {
+      "control_id": "AML-TRAIN-5.1",
+      "title": "Staff AML Training Programme",
+      "description": "Provide AML/CFT training tailored to role-specific risk exposure and responsibilities, including updates for legal or typology changes.",
+      "regulation_reference": "Criminal Justice (Money Laundering and Terrorist Financing) Act 2010 (as amended), section 54",
+      "evidence_guidance": "Retain annual AML training plan, role-based curriculum, and change-driven update materials covering CJA obligations, CBI expectations, typologies, sanctions, and suspicious reporting duties; evidence should show board or senior management oversight of completion and effectiveness.",
+      "category": "Training",
+      "criticality": "medium"
+    },
+    {
+      "control_id": "AML-TRAIN-5.2",
+      "title": "Training Records and Assessment",
+      "description": "Maintain complete training attendance records and assess comprehension to evidence effective AML/CFT awareness.",
+      "regulation_reference": "Criminal Justice (Money Laundering and Terrorist Financing) Act 2010 (as amended), section 54 and CBI AML/CFT Guidelines on staff competence",
+      "evidence_guidance": "Maintain training completion registers, overdue tracking, assessment scores, remedial training evidence for failed assessments, and attestations for policy understanding; include monitoring reports by function/location and documented management action where completion or pass rates fall below thresholds.",
+      "category": "Training",
+      "criticality": "medium"
+    }
+  ]
+}
