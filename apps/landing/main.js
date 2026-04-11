@@ -58,11 +58,12 @@
   });
 
   function buildMailtoFromForm(data) {
-    var subject = encodeURIComponent('Vault Node Demo Request');
+    var subject = encodeURIComponent('Vault Node Evidence Pack Request');
     var body = encodeURIComponent(
       'Name: ' + data.name + '\n' +
       'Email: ' + data.email + '\n' +
       'Company: ' + data.company + '\n' +
+      'Company type: ' + data.companyType + '\n' +
       'Use case: ' + data.useCase + '\n'
     );
     return 'mailto:hello@vaultnode.io?subject=' + subject + '&body=' + body;
@@ -75,6 +76,7 @@
         name: (document.getElementById('demoName') || {}).value || '',
         email: (document.getElementById('demoEmail') || {}).value || '',
         company: (document.getElementById('demoCompany') || {}).value || '',
+        companyType: (document.getElementById('demoCompanyType') || {}).value || '',
         useCase: (document.getElementById('demoUseCase') || {}).value || ''
       };
 
@@ -84,27 +86,38 @@
     });
   }
 
-  var roiUsers = document.getElementById('roiUsers');
-  var roiRate = document.getElementById('roiRate');
-  var roiHours = document.getElementById('roiHours');
-  var roiResult = document.getElementById('roiResult');
+  var reviewHours = document.getElementById('reviewHours');
+  var trackedControls = document.getElementById('trackedControls');
+  var hourlyCost = document.getElementById('hourlyCost');
+  var timeSavedResult = document.getElementById('timeSavedResult');
+  var monthlySavingsResult = document.getElementById('monthlySavingsResult');
 
   function updateRoi() {
-    if (!roiUsers || !roiRate || !roiHours || !roiResult) return;
+    if (!reviewHours || !trackedControls || !hourlyCost || !timeSavedResult || !monthlySavingsResult) return;
 
-    var users = Number(roiUsers.value) || 0;
-    var rate = Number(roiRate.value) || 0;
-    var hours = Number(roiHours.value) || 0;
-    var monthly = users * rate * hours * 4;
+    var cycleHours = Number(reviewHours.value) || 0;
+    var controls = Number(trackedControls.value) || 0;
+    var rate = Number(hourlyCost.value) || 0;
+    // Preliminary planning heuristic (not a contractual performance claim):
+    // - 18% baseline gain for evidence-pack drafting/citation assembly
+    // - +0.4% per tracked control as evidence reuse scales
+    // - capped at 45% to avoid overstating expected savings
+    var efficiencyGain = Math.min(0.45, 0.18 + controls * 0.004);
+    var hoursSaved = cycleHours * efficiencyGain;
+    var monthlySavings = hoursSaved * rate;
 
-    roiResult.textContent = new Intl.NumberFormat('de-DE', {
+    timeSavedResult.textContent = new Intl.NumberFormat('de-DE', {
+      maximumFractionDigits: 1
+    }).format(hoursSaved) + ' hours';
+
+    monthlySavingsResult.textContent = new Intl.NumberFormat('de-DE', {
       style: 'currency',
       currency: 'EUR',
       maximumFractionDigits: 0
-    }).format(monthly);
+    }).format(monthlySavings);
   }
 
-  [roiUsers, roiRate, roiHours].forEach(function (el) {
+  [reviewHours, trackedControls, hourlyCost].forEach(function (el) {
     if (el) el.addEventListener('input', updateRoi);
   });
 
