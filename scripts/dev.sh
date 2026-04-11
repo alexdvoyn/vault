@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Vault Node – development start script
+# LemonVault – development start script
 # Usage: ./scripts/dev.sh
 #
 # Starts the FastAPI backend and Vite frontend in parallel.
@@ -25,7 +25,7 @@ BIND_HOST="${BIND_HOST:-127.0.0.1}"
 BIND_PORT="${BIND_PORT:-8000}"
 
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "  Vault Node – Development"
+echo "  LemonVault – Development"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo "  Backend  →  http://${BIND_HOST}:${BIND_PORT}"
 echo "  Frontend →  http://localhost:5173"

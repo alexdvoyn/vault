@@ -1,4 +1,4 @@
-"""Vault Node – FastAPI application entry point."""
+"""LemonVault – FastAPI application entry point."""
 from __future__ import annotations
 
 import sys
@@ -24,7 +24,7 @@ from .routers import evidence as evidence_router  # noqa: E402
 from .routers import controls as controls_router
 
 app = FastAPI(
-    title="Vault Node API",
+    title="LemonVault API",
     version="0.1.0",
     description="Local RAG + workflow engine for regulated industries.",
 )

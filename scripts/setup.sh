@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Vault Node – first-time setup script
+# LemonVault – first-time setup script
 # Usage: ./scripts/setup.sh
 
 set -euo pipefail
@@ -8,7 +8,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "  Vault Node – Setup"
+echo "  LemonVault – Setup"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
 # ── Python virtualenv ──────────────────────────────────────────────────────────
@@ -42,4 +42,4 @@ echo ""
 echo "  Next steps:"
 echo "  1. Ensure Ollama is running:  ollama serve"
 echo "  2. Pull models:               ollama pull llama3 && ollama pull nomic-embed-text"
-echo "  3. Start Vault Node:          ./scripts/dev.sh  (or: make dev)"
+echo "  3. Start LemonVault:          ./scripts/dev.sh  (or: make dev)"

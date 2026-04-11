@@ -1,4 +1,4 @@
-"""Vault Node – core RAG library."""
+"""LemonVault – core RAG library."""
 from .chunker import chunk_text
 from .parsers import parse_document
 from .vectorstore import VectorStore

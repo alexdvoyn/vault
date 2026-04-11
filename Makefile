@@ -21,7 +21,7 @@ setup:
 
 # ── Development (backend + frontend) ─────────────────────────────────────────
 dev:
-	@echo "→ Starting Vault Node …"
+	@echo "→ Starting LemonVault …"
 	@echo "   Backend  → http://localhost:8000"
 	@echo "   Frontend → http://localhost:5173"
 	@trap 'kill 0' SIGINT; \

@@ -1,5 +1,5 @@
 /**
- * Vault Node – Demo App
+ * LemonVault – Demo App
  * Handles: indexing, chat/RAG queries, workflows, audit log UI.
  */
 

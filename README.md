@@ -1,6 +1,6 @@
-# Vault Node – Private AI Workflow + Smart Storage
+# LemonVault – Private AI for Compliance Evidence Generation
 
-> On‑premises AI knowledge platform for regulated industries.  
+> On-premises AI knowledge platform for regulated industries.  
 > All processing happens locally — no cloud, no data leakage.
 
 ---
