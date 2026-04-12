@@ -3,6 +3,24 @@
 
   var menuToggle = document.getElementById('menuToggle');
   var mobileNav = document.getElementById('mobileNav');
+  var topbar = document.getElementById('topbar');
+  var heroShowcase = document.querySelector('.hero-logo-showcase');
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TILT_PERSPECTIVE = 900;
+  var TILT_X_MULTIPLIER = 2;
+  var TILT_Y_MULTIPLIER = 2.8;
+
+  function updateTopbarOnScroll() {
+    if (!topbar) return;
+    if (window.scrollY > 10) {
+      topbar.classList.add('is-scrolled');
+    } else {
+      topbar.classList.remove('is-scrolled');
+    }
+  }
+
+  updateTopbarOnScroll();
+  window.addEventListener('scroll', updateTopbarOnScroll, { passive: true });
 
   if (menuToggle && mobileNav) {
     menuToggle.addEventListener('click', function () {
@@ -56,6 +74,45 @@
       closeModal();
     }
   });
+
+  if (heroShowcase && !prefersReducedMotion) {
+    var showcaseRect = null;
+    var rafId = null;
+    var tiltX = 0;
+    var tiltY = 0;
+
+    function cacheShowcaseRect() {
+      showcaseRect = heroShowcase.getBoundingClientRect();
+    }
+
+    cacheShowcaseRect();
+    window.addEventListener('resize', cacheShowcaseRect);
+    heroShowcase.addEventListener('pointerenter', cacheShowcaseRect);
+
+    function renderTilt() {
+      heroShowcase.style.transform = 'perspective(' + TILT_PERSPECTIVE + 'px) rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) + 'deg)';
+      rafId = null;
+    }
+
+    heroShowcase.addEventListener('pointermove', function (event) {
+      if (!showcaseRect) cacheShowcaseRect();
+      var x = ((event.clientX - showcaseRect.left) / showcaseRect.width - 0.5) * 2;
+      var y = ((event.clientY - showcaseRect.top) / showcaseRect.height - 0.5) * 2;
+      tiltX = -y * TILT_X_MULTIPLIER;
+      tiltY = x * TILT_Y_MULTIPLIER;
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(renderTilt);
+      }
+    });
+
+    heroShowcase.addEventListener('pointerleave', function () {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      heroShowcase.style.transform = '';
+    });
+  }
 
   function buildMailtoFromForm(data) {
     var subject = encodeURIComponent('LemonVault Evidence Pack Request');

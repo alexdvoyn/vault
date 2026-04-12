@@ -1,6 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0f172a"/>
-  <ellipse cx="32" cy="32" rx="18" ry="20" fill="#facc15"/>
-  <ellipse cx="32" cy="32" rx="12" ry="14" fill="#fef08a"/>
-  <path d="M32 12C32 12 36 16 36 20C36 22 34 24 32 24C30 24 28 22 28 20C28 16 32 12 32 12Z" fill="#22c55e"/>
+  <defs>
+    <radialGradient id="g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(26 26) rotate(48) scale(34 32)">
+      <stop stop-color="#FEF08A"/>
+      <stop offset="1" stop-color="#FACC15"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(30 30) rotate(45) scale(18 16)">
+      <stop stop-color="#FFFDE0"/>
+      <stop offset="1" stop-color="#FEF08A"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="34" rx="18" ry="20" fill="url(#g1)"/>
+  <ellipse cx="32" cy="34" rx="11" ry="12.5" fill="url(#g2)" opacity="0.95"/>
+  <path d="M32 12C32 12 36 16 36 20C36 22 34 24 32 24C30 24 28 22 28 20C28 16 32 12 32 12Z" fill="#22C55E"/>
 </svg>
