@@ -6,8 +6,11 @@
   var topbar = document.getElementById('topbar');
   var heroShowcase = document.querySelector('.hero-logo-showcase');
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TILT_PERSPECTIVE = 900;
+  var TILT_X_MULTIPLIER = 2;
+  var TILT_Y_MULTIPLIER = 2.8;
 
-  function syncTopbarState() {
+  function updateTopbarOnScroll() {
     if (!topbar) return;
     if (window.scrollY > 10) {
       topbar.classList.add('is-scrolled');
@@ -16,8 +19,8 @@
     }
   }
 
-  syncTopbarState();
-  window.addEventListener('scroll', syncTopbarState, { passive: true });
+  updateTopbarOnScroll();
+  window.addEventListener('scroll', updateTopbarOnScroll, { passive: true });
 
   if (menuToggle && mobileNav) {
     menuToggle.addEventListener('click', function () {
@@ -73,14 +76,40 @@
   });
 
   if (heroShowcase && !prefersReducedMotion) {
+    var showcaseRect = null;
+    var rafId = null;
+    var tiltX = 0;
+    var tiltY = 0;
+
+    function cacheShowcaseRect() {
+      showcaseRect = heroShowcase.getBoundingClientRect();
+    }
+
+    cacheShowcaseRect();
+    window.addEventListener('resize', cacheShowcaseRect);
+    heroShowcase.addEventListener('pointerenter', cacheShowcaseRect);
+
+    function renderTilt() {
+      heroShowcase.style.transform = 'perspective(' + TILT_PERSPECTIVE + 'px) rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) + 'deg)';
+      rafId = null;
+    }
+
     heroShowcase.addEventListener('pointermove', function (event) {
-      var rect = heroShowcase.getBoundingClientRect();
-      var x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-      var y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-      heroShowcase.style.transform = 'perspective(900px) rotateX(' + (-y * 2).toFixed(2) + 'deg) rotateY(' + (x * 2.8).toFixed(2) + 'deg)';
+      if (!showcaseRect) cacheShowcaseRect();
+      var x = ((event.clientX - showcaseRect.left) / showcaseRect.width - 0.5) * 2;
+      var y = ((event.clientY - showcaseRect.top) / showcaseRect.height - 0.5) * 2;
+      tiltX = -y * TILT_X_MULTIPLIER;
+      tiltY = x * TILT_Y_MULTIPLIER;
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(renderTilt);
+      }
     });
 
     heroShowcase.addEventListener('pointerleave', function () {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
       heroShowcase.style.transform = '';
     });
   }

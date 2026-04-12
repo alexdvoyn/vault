@@ -221,7 +221,7 @@ ul { margin: 0; padding-left: 1.25rem; }
 .brand:hover { color: var(--text); text-decoration: none; }
 .brand svg { flex-shrink: 0; }
 .brand img {
-  width: clamp(10rem, 17vw, 13rem);
+  width: min(12rem, 45vw);
   height: auto;
   filter: drop-shadow(0 8px 24px rgba(2, 6, 23, 0.12));
 }
@@ -1204,7 +1204,19 @@ details p {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .hero-copy,
+  .hero-logo-showcase,
+  .hero-ambient,
+  .card,
+  .btn,
+  .topbar,
+  .menu-toggle span,
+  .mobile-nav a,
+  input,
+  select {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Checklist utility (used in cred-list, removing old styles) */
