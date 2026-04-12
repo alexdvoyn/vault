@@ -10,6 +10,8 @@
   var TILT_X_MULTIPLIER = 2;
   var TILT_Y_MULTIPLIER = 2.8;
   var REVEAL_BATCH_SIZE = 8;
+  var REVEAL_THRESHOLD = 0.16;
+  var REVEAL_ROOT_MARGIN = '0px 0px -6% 0px';
 
   function updateTopbarOnScroll() {
     if (!topbar) return;
@@ -138,7 +140,7 @@
             observer.unobserve(entry.target);
           });
         },
-        { threshold: 0.16, rootMargin: '0px 0px -6% 0px' }
+        { threshold: REVEAL_THRESHOLD, rootMargin: REVEAL_ROOT_MARGIN }
       );
 
       revealTargets.forEach(function (el) {
