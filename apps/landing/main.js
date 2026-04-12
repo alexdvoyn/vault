@@ -16,9 +16,14 @@
       'with local-first AI workflows'
     ];
   })();
+  // 22 dots keeps the hero lively without noticeable frame drops on modest laptops.
   var MOTION_DOT_COUNT = 22;
   var HERO_PHRASE_ANIMATION_MS = 500;
   var HERO_PHRASE_SWAP_DELAY_MS = HERO_PHRASE_ANIMATION_MS / 2;
+  var TILT_X_MULTIPLIER = 3.4;
+  var TILT_Y_MULTIPLIER = 4.2;
+  var TILT_X_MAX = 9;
+  var TILT_Y_MAX = 11;
 
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
@@ -51,7 +56,6 @@
   }
 
   if (motionCloud && !prefersReducedMotion) {
-    // 22 dots keeps the hero lively without noticeable frame drops on modest laptops.
     for (var i = 0; i < MOTION_DOT_COUNT; i += 1) {
       var dot = document.createElement('span');
       var size = 6 + Math.random() * 18;
@@ -97,8 +101,8 @@
       if (!box) cacheBox();
       var px = ((event.clientX - box.left) / box.width - 0.5) * 2;
       var py = ((event.clientY - box.top) / box.height - 0.5) * 2;
-      tiltX = clamp(-py * 3.4, -9, 9);
-      tiltY = clamp(px * 4.2, -11, 11);
+      tiltX = clamp(-py * TILT_X_MULTIPLIER, -TILT_X_MAX, TILT_X_MAX);
+      tiltY = clamp(px * TILT_Y_MULTIPLIER, -TILT_Y_MAX, TILT_Y_MAX);
       if (rafId === null) {
         rafId = window.requestAnimationFrame(applyTilt);
       }
@@ -303,8 +307,8 @@
     var cycleHours = Number(reviewHours.value) || 0;
     var controls = Number(trackedControls.value) || 0;
     var rate = Number(hourlyCost.value) || 0;
-    // Planning heuristic only (not a contractual claim):
-    // baseline 18% evidence-pack efficiency +0.4% per tracked control, capped at 45%.
+    // Planning heuristic only (not a contractual claim): baseline 18% evidence-pack
+    // efficiency +0.4% per tracked control, capped at 45%.
     var efficiencyGain = Math.min(0.45, 0.18 + controls * 0.004);
     var hoursSaved = cycleHours * efficiencyGain;
     var monthlySavings = hoursSaved * rate;
