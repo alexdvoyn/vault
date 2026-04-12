@@ -9,6 +9,9 @@
   var TILT_PERSPECTIVE = 900;
   var TILT_X_MULTIPLIER = 2;
   var TILT_Y_MULTIPLIER = 2.8;
+  var REVEAL_BATCH_SIZE = 8;
+  var REVEAL_THRESHOLD = 0.16;
+  var REVEAL_ROOT_MARGIN = '0px 0px -6% 0px';
 
   function updateTopbarOnScroll() {
     if (!topbar) return;
@@ -112,6 +115,38 @@
       }
       heroShowcase.style.transform = '';
     });
+  }
+
+  var revealTargets = document.querySelectorAll(
+    '.section h2, .section .card, .section .section-intro, .section .disclaimer, .faq-list details, .addons, .footer-inner > *'
+  );
+
+  if (revealTargets.length) {
+    revealTargets.forEach(function (el, index) {
+      el.classList.add('fx-reveal');
+      el.classList.add('fx-reveal-delay-' + String(index % REVEAL_BATCH_SIZE));
+    });
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      revealTargets.forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+    } else {
+      var revealObserver = new IntersectionObserver(
+        function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: REVEAL_THRESHOLD, rootMargin: REVEAL_ROOT_MARGIN }
+      );
+
+      revealTargets.forEach(function (el) {
+        revealObserver.observe(el);
+      });
+    }
   }
 
   function buildMailtoFromForm(data) {

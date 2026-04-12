@@ -48,5 +48,6 @@ The root `vercel.json` rewrites all routes to `apps/landing/*`, so this folder i
 
 ## Assets
 
-- Favicon: `apps/landing/assets/favicon.svg`
+- Favicon: `apps/landing/assets/Favi.png`
+- Responsive logo assets: `apps/landing/assets/logo-280.png`, `logo-560.png`, `logo-960.png`
 - Social preview image: `apps/landing/assets/og-image.svg`
