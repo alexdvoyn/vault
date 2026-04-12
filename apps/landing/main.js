@@ -3,6 +3,21 @@
 
   var menuToggle = document.getElementById('menuToggle');
   var mobileNav = document.getElementById('mobileNav');
+  var topbar = document.getElementById('topbar');
+  var heroShowcase = document.querySelector('.hero-logo-showcase');
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function syncTopbarState() {
+    if (!topbar) return;
+    if (window.scrollY > 10) {
+      topbar.classList.add('is-scrolled');
+    } else {
+      topbar.classList.remove('is-scrolled');
+    }
+  }
+
+  syncTopbarState();
+  window.addEventListener('scroll', syncTopbarState, { passive: true });
 
   if (menuToggle && mobileNav) {
     menuToggle.addEventListener('click', function () {
@@ -56,6 +71,19 @@
       closeModal();
     }
   });
+
+  if (heroShowcase && !prefersReducedMotion) {
+    heroShowcase.addEventListener('pointermove', function (event) {
+      var rect = heroShowcase.getBoundingClientRect();
+      var x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      var y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      heroShowcase.style.transform = 'perspective(900px) rotateX(' + (-y * 2).toFixed(2) + 'deg) rotateY(' + (x * 2.8).toFixed(2) + 'deg)';
+    });
+
+    heroShowcase.addEventListener('pointerleave', function () {
+      heroShowcase.style.transform = '';
+    });
+  }
 
   function buildMailtoFromForm(data) {
     var subject = encodeURIComponent('LemonVault Evidence Pack Request');
