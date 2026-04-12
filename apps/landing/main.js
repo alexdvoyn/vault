@@ -7,12 +7,18 @@
   var heroShowcase = document.querySelector('[data-tilt]');
   var motionCloud = document.getElementById('motionCloud');
   var heroCycle = document.getElementById('heroCycle');
-  var cyclePhrases = [
-    'in minutes, not months',
-    'without cloud exposure',
-    'with proofs auditors trust',
-    'with local-first AI workflows'
-  ];
+  var cyclePhrases = (function () {
+    var initialPhrase = heroCycle ? heroCycle.textContent.trim() : 'in minutes, not months';
+    return [
+      initialPhrase,
+      'without cloud exposure',
+      'with proofs auditors trust',
+      'with local-first AI workflows'
+    ];
+  })();
+  var MOTION_DOT_COUNT = 22;
+  var HERO_PHRASE_ANIMATION_MS = 500;
+  var HERO_PHRASE_SWAP_DELAY_MS = HERO_PHRASE_ANIMATION_MS / 2;
 
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
@@ -45,8 +51,8 @@
   }
 
   if (motionCloud && !prefersReducedMotion) {
-    var DOT_COUNT = 22;
-    for (var i = 0; i < DOT_COUNT; i += 1) {
+    // 22 dots keeps the hero lively without noticeable frame drops on modest laptops.
+    for (var i = 0; i < MOTION_DOT_COUNT; i += 1) {
       var dot = document.createElement('span');
       var size = 6 + Math.random() * 18;
       var left = Math.random() * 100;
@@ -114,10 +120,12 @@
         { opacity: 0, transform: 'translateY(8px)' },
         { opacity: 1, transform: 'translateY(0)' }
       ], {
-        duration: 500,
+        duration: HERO_PHRASE_ANIMATION_MS,
         easing: 'ease'
       });
-      heroCycle.textContent = cyclePhrases[cycleIndex];
+      window.setTimeout(function () {
+        heroCycle.textContent = cyclePhrases[cycleIndex];
+      }, HERO_PHRASE_SWAP_DELAY_MS);
     }, 2600);
   }
 
@@ -295,6 +303,8 @@
     var cycleHours = Number(reviewHours.value) || 0;
     var controls = Number(trackedControls.value) || 0;
     var rate = Number(hourlyCost.value) || 0;
+    // Planning heuristic only (not a contractual claim):
+    // baseline 18% evidence-pack efficiency +0.4% per tracked control, capped at 45%.
     var efficiencyGain = Math.min(0.45, 0.18 + controls * 0.004);
     var hoursSaved = cycleHours * efficiencyGain;
     var monthlySavings = hoursSaved * rate;
