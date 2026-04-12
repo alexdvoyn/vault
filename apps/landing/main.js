@@ -114,6 +114,38 @@
     });
   }
 
+  var revealTargets = document.querySelectorAll(
+    '.section h2, .section .card, .section .section-intro, .section .disclaimer, .faq-list details, .addons, .footer-inner > *'
+  );
+
+  if (revealTargets.length) {
+    revealTargets.forEach(function (el, index) {
+      el.classList.add('fx-reveal');
+      el.style.transitionDelay = String((index % 8) * 0.05) + 's';
+    });
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      revealTargets.forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+    } else {
+      var revealObserver = new IntersectionObserver(
+        function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.16, rootMargin: '0px 0px -6% 0px' }
+      );
+
+      revealTargets.forEach(function (el) {
+        revealObserver.observe(el);
+      });
+    }
+  }
+
   function buildMailtoFromForm(data) {
     var subject = encodeURIComponent('LemonVault Evidence Pack Request');
     var body = encodeURIComponent(
