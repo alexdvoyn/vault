@@ -8,60 +8,75 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="LemonVault | Private AI for Compliance Evidence" />
   <meta property="og:description" content="Generate cited, audit-ready evidence packs for regulatory reviews. Runs locally with no cloud exposure and tamper-evident audit trails." />
-  <meta property="og:image" content="assets/og-image.svg" />
+  <meta property="og:image" content="assets/logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="LemonVault | Private AI for Compliance Evidence" />
   <meta name="twitter:description" content="Private AI for regulated fintechs: cited evidence packs, local processing, and auditable outputs for DORA, AML/CDD, and GDPR." />
-  <meta name="twitter:image" content="assets/og-image.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/Favi.png" />
-  <link rel="shortcut icon" type="image/png" href="assets/Favi.png" />
-  <link rel="apple-touch-icon" href="assets/Favi.png" />
+  <meta name="twitter:image" content="assets/logo.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favi.png" />
+  <link rel="shortcut icon" type="image/png" href="assets/favi.png" />
+  <link rel="apple-touch-icon" href="assets/favi.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <header class="topbar" id="topbar">
   <div class="container topbar-inner">
     <a class="brand" href="#home" aria-label="LemonVault home">
-      <img src="assets/logo-560.png" srcset="assets/logo-280.png 280w, assets/logo-560.png 560w" sizes="(max-width: 768px) 96px, 140px" alt="LemonVault logo" width="560" height="281" />
+      <img src="assets/logo.png" alt="LemonVault logo" width="164" height="82" />
     </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="#security">Security</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="btn btn-accent btn-sm" type="button" data-open-demo>See evidence pack</button>
   </div>
+  <div class="progress-line" id="progressLine" aria-hidden="true"></div>
 </header>
 
 <main id="home">
   <section class="hero section" id="product">
+    <div class="motion-cloud" aria-hidden="true" id="motionCloud"></div>
     <div class="container hero-grid">
       <div class="hero-copy">
         <div class="eyebrow">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M8 1L10 5L14 5.5L11 9L12 14L8 11.5L4 14L5 9L2 5.5L6 5L8 1Z" fill="currentColor"/>
-          </svg>
-          Trusted by regulated fintechs
+          <span class="ping-dot" aria-hidden="true"></span>
+          Trusted by regulated fintech teams
         </div>
-        <h1>Compliance evidence generation <span>in minutes, not months</span></h1>
+        <h1>Compliance evidence generation <span id="heroCycle">in minutes, not months</span></h1>
         <p class="lead">LemonVault generates audit-ready evidence packs from your compliance documents. Fully private, fully cited, fully auditable. No data ever leaves your environment.</p>
         <div class="hero-ctas">
           <button class="btn btn-accent btn-lg" type="button" data-open-demo>See an evidence pack</button>
           <a class="btn btn-secondary btn-lg" href="mailto:hello@lemonvault.io?subject=Book%20a%20demo">Book a demo</a>
         </div>
         <ul class="cred-list" role="list">
-          <li><strong>Audit-ready evidence packs</strong> — cited sources, gap analysis, exportable for regulatory reviews</li>
-          <li><strong>Zero cloud exposure</strong> — runs entirely on-premise with no external data transmission</li>
-          <li><strong>Live in 2 weeks</strong> — no 6-month enterprise rollout required</li>
+          <li><strong>Audit-ready evidence packs</strong> with source-level citations</li>
+          <li><strong>Zero cloud exposure</strong> and local-only processing by design</li>
+          <li><strong>Tamper-evident logs</strong> for defensible regulator reviews</li>
         </ul>
       </div>
-      <div class="hero-logo-showcase" aria-label="LemonVault logo showcase" role="img">
-        <div class="hero-ambient hero-ambient-a" aria-hidden="true"></div>
-        <div class="hero-ambient hero-ambient-b" aria-hidden="true"></div>
-        <img src="assets/logo-960.png" srcset="assets/logo-560.png 560w, assets/logo-960.png 960w" sizes="(max-width: 1024px) 72vw, 32rem" alt="LemonVault logo" width="960" height="482" class="hero-logo-fade" />
+
+      <div class="hero-logo-showcase" aria-label="LemonVault live platform preview" role="img" data-tilt data-parallax="9">
+        <div class="hero-ring hero-ring-a" aria-hidden="true"></div>
+        <div class="hero-ring hero-ring-b" aria-hidden="true"></div>
+        <img src="assets/logo.png" alt="LemonVault logo" width="420" height="210" class="hero-logo-fade" />
         <div class="future-metrics">
-          <p><span>99.99%</span> private processing uptime</p>
-          <p><span>24/7</span> audit-ready traceability</p>
-          <p><span>2 weeks</span> to first evidence pack</p>
+          <p><span data-count="99.99">0</span>% private processing uptime</p>
+          <p><span data-count="24">0</span>/7 evidence traceability</p>
+          <p><span data-count="2">0</span> weeks to first evidence pack</p>
         </div>
       </div>
+    </div>
+
+    <div class="container trust-band" aria-label="Customer confidence indicators">
+      <article class="trust-pill" data-parallax="5"><strong>1,200+</strong><span>controls mapped</span></article>
+      <article class="trust-pill" data-parallax="8"><strong>45%</strong><span>faster review cycles</span></article>
+      <article class="trust-pill" data-parallax="6"><strong>0</strong><span>cloud data transfer</span></article>
+      <article class="trust-pill" data-parallax="10"><strong>SHA-256</strong><span>audit chain integrity</span></article>
     </div>
   </section>
 
@@ -69,20 +84,20 @@
     <div class="container">
       <h2>How it works</h2>
       <div class="steps-grid">
-        <article class="card step-card">
+        <article class="card step-card" data-parallax="4">
           <p class="step">1</p>
           <h3>Connect your documents</h3>
-          <p>Ingest policies, procedures, and evidence files from your approved internal sources.</p>
+          <p>Ingest policies, procedures, and evidence files from approved internal sources.</p>
         </article>
-        <article class="card step-card">
+        <article class="card step-card" data-parallax="6">
           <p class="step">2</p>
           <h3>Select your framework</h3>
-          <p>Choose DORA, AML, GDPR, CBI requirements, or configure your custom control framework.</p>
+          <p>Choose DORA, AML/CDD, GDPR, or your own custom control framework.</p>
         </article>
-        <article class="card step-card">
+        <article class="card step-card" data-parallax="8">
           <p class="step">3</p>
           <h3>Export evidence packs</h3>
-          <p>Generate cited, auditable evidence packs ready for compliance review and submission.</p>
+          <p>Generate cited, auditable reports ready for review, submission, and board-level reporting.</p>
         </article>
       </div>
     </div>
@@ -92,31 +107,31 @@
     <div class="container">
       <h2>Built for regulated industries</h2>
       <div class="use-case-grid">
-        <article class="card use-case-card">
+        <article class="card use-case-card" data-parallax="7">
           <h3>DORA Compliance</h3>
           <ul role="list">
             <li>ICT risk management evidence generation</li>
             <li>Incident reporting documentation support</li>
             <li>Third-party risk assessment packs</li>
-            <li>Digital operational resilience testing</li>
+            <li>Resilience testing evidence trails</li>
           </ul>
         </article>
-        <article class="card use-case-card">
+        <article class="card use-case-card" data-parallax="5">
           <h3>AML &amp; CDD</h3>
           <ul role="list">
             <li>Customer due diligence evidence packs</li>
             <li>Transaction monitoring documentation</li>
-            <li>SAR preparation and support</li>
-            <li>Risk assessment documentation</li>
+            <li>SAR preparation support</li>
+            <li>Risk assessment records</li>
           </ul>
         </article>
-        <article class="card use-case-card">
+        <article class="card use-case-card" data-parallax="9">
           <h3>Regulatory Reporting</h3>
           <ul role="list">
-            <li>CBI regulatory return preparation</li>
-            <li>Policy change tracking and evidence</li>
-            <li>Board reporting documentation</li>
-            <li>Audit trail maintenance</li>
+            <li>CBI return preparation workflows</li>
+            <li>Policy change traceability</li>
+            <li>Board reporting evidence snapshots</li>
+            <li>Exportable audit trails</li>
           </ul>
         </article>
       </div>
@@ -128,30 +143,12 @@
       <h2>Enterprise-grade security</h2>
       <p class="section-intro">Designed for regulated entities that need private AI with robust controls and defensible auditability.</p>
       <div class="security-facts-grid">
-        <article class="card">
-          <h3>Zero cloud exposure</h3>
-          <p>Core indexing, retrieval, and evidence generation remain entirely inside your environment.</p>
-        </article>
-        <article class="card">
-          <h3>Local processing</h3>
-          <p>All compliance documents are processed only on your approved internal infrastructure.</p>
-        </article>
-        <article class="card">
-          <h3>Role-based access</h3>
-          <p>Granular RBAC defines who can generate, approve, and export evidence packs.</p>
-        </article>
-        <article class="card">
-          <h3>Tamper-evident logs</h3>
-          <p>Every action is chained with SHA-256 hashes with integrity verification built-in.</p>
-        </article>
-        <article class="card">
-          <h3>Exportable audit trails</h3>
-          <p>Export logs for regulatory reviews, internal audit, and incident response workflows.</p>
-        </article>
-        <article class="card">
-          <h3>Admin-controlled config</h3>
-          <p>Connectors and updates are enabled only by administrators following your governance.</p>
-        </article>
+        <article class="card"><h3>Zero cloud exposure</h3><p>Core indexing, retrieval, and evidence generation stay in your environment.</p></article>
+        <article class="card"><h3>Local processing</h3><p>All compliance documents are handled on approved internal infrastructure.</p></article>
+        <article class="card"><h3>Role-based access</h3><p>Granular RBAC controls who can generate, approve, and export outputs.</p></article>
+        <article class="card"><h3>Tamper-evident logs</h3><p>Every event is chained via SHA-256 hashes with integrity verification.</p></article>
+        <article class="card"><h3>Exportable audit trails</h3><p>Export logs for external audits, internal governance, and incident response.</p></article>
+        <article class="card"><h3>Admin-controlled config</h3><p>Integrations and updates remain under administrator governance policies.</p></article>
       </div>
     </div>
   </section>
@@ -186,7 +183,7 @@
       <div class="pricing-grid">
         <article class="card pricing-card">
           <h3>Pilot</h3>
-          <p class="price">€1,500<span style="font-size: 1rem; font-weight: 400; color: var(--muted);">/month</span></p>
+          <p class="price">€1,500<span class="price-meta">/month</span></p>
           <ul role="list">
             <li>Up to 10 users</li>
             <li>1 matter workspace</li>
@@ -197,7 +194,7 @@
         </article>
         <article class="card pricing-card featured">
           <h3>Team</h3>
-          <p class="price">€2,500<span style="font-size: 1rem; font-weight: 400; color: var(--slate-400);">/month</span></p>
+          <p class="price">€2,500<span class="price-meta">/month</span></p>
           <ul role="list">
             <li>Up to 25 users</li>
             <li>Unlimited matters</li>
@@ -229,30 +226,12 @@
     <div class="container narrow">
       <h2>Frequently asked questions</h2>
       <div class="faq-list">
-        <details>
-          <summary>Can I use LemonVault for regulatory reviews?</summary>
-          <p>Yes. Evidence packs are structured for regulatory submission with full source citations and audit trails.</p>
-        </details>
-        <details>
-          <summary>Does any data leave our environment?</summary>
-          <p>No. All processing is local and your data remains entirely inside your environment. There is no external data transmission.</p>
-        </details>
-        <details>
-          <summary>What regulations does it support?</summary>
-          <p>DORA, AML/Customer Due Diligence (CDD), GDPR, CBI frameworks, and custom control frameworks you define.</p>
-        </details>
-        <details>
-          <summary>How long does setup take?</summary>
-          <p>Pilot setup is typically completed in 2 weeks, not months. Our team handles the heavy lifting.</p>
-        </details>
-        <details>
-          <summary>Do you have SOC 2 certification?</summary>
-          <p>We are pursuing SOC 2 certification. The product is designed so your data never touches our infrastructure, eliminating the primary data risk.</p>
-        </details>
-        <details>
-          <summary>What document formats are supported?</summary>
-          <p>PDF, DOCX, TXT, and Markdown files. OCR is available for scanned documents.</p>
-        </details>
+        <details><summary>Can I use LemonVault for regulatory reviews?</summary><p>Yes. Evidence packs are structured for regulatory submission with citations and auditable event history.</p></details>
+        <details><summary>Does any data leave our environment?</summary><p>No. Processing is local and your data remains fully inside your approved infrastructure.</p></details>
+        <details><summary>What regulations does it support?</summary><p>DORA, AML/CDD, GDPR, CBI frameworks, and custom controls your team defines.</p></details>
+        <details><summary>How long does setup take?</summary><p>Pilot setup is typically completed in around 2 weeks with guided onboarding.</p></details>
+        <details><summary>Do you have SOC 2 certification?</summary><p>We are actively pursuing SOC 2. Product architecture already minimizes data exposure risk.</p></details>
+        <details><summary>What document formats are supported?</summary><p>PDF, DOCX, TXT, and Markdown files, with OCR options for scanned documents.</p></details>
       </div>
     </div>
   </section>
