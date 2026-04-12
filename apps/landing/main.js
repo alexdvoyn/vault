@@ -9,6 +9,8 @@
   var TILT_PERSPECTIVE = 900;
   var TILT_X_MULTIPLIER = 2;
   var TILT_Y_MULTIPLIER = 2.8;
+  var REVEAL_BATCH_SIZE = 8;
+  var REVEAL_DELAY_STEP = 0.05;
 
   function updateTopbarOnScroll() {
     if (!topbar) return;
@@ -121,7 +123,7 @@
   if (revealTargets.length) {
     revealTargets.forEach(function (el, index) {
       el.classList.add('fx-reveal');
-      el.style.transitionDelay = String((index % 8) * 0.05) + 's';
+      el.style.transitionDelay = String((index % REVEAL_BATCH_SIZE) * REVEAL_DELAY_STEP) + 's';
     });
 
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {

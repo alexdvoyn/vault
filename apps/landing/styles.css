@@ -389,6 +389,8 @@ ul { margin: 0; padding-left: 1.25rem; }
   z-index: 2;
   opacity: 1;
   mix-blend-mode: normal;
+  will-change: transform;
+  filter: drop-shadow(0 16px 40px rgba(250, 204, 21, 0.3));
   animation: logoPulse 4.5s ease-in-out infinite;
 }
 
@@ -1237,8 +1239,8 @@ details p {
 }
 
 @keyframes logoPulse {
-  0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 12px 36px rgba(250, 204, 21, 0.26)); }
-  50% { transform: translateY(-6px) scale(1.02); filter: drop-shadow(0 22px 44px rgba(56, 189, 248, 0.34)); }
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.02); }
 }
 
 @keyframes driftAura {
