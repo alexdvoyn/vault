@@ -55,11 +55,20 @@ function getRequestHeaders(opts = {}) {
   return headers;
 }
 
+function isLocalDemoHost() {
+  const host = window.location.hostname;
+  return host === 'localhost' || host === '127.0.0.1';
+}
+
 async function ensureAuthToken() {
   if (authToken) return authToken;
+  if (!isLocalDemoHost()) {
+    rememberToken(null);
+    return null;
+  }
   const stored = localStorage.getItem(DEV_TOKEN_STORAGE_KEY);
   if (stored) {
-    authToken = stored;
+    rememberToken(stored);
     return authToken;
   }
   if (authInitPromise) return authInitPromise;
@@ -377,9 +386,10 @@ btnExportLog.addEventListener('click', async () => {
     const text = await res.text();
     const blob = new Blob([text], { type: 'application/jsonlines' });
     const url = URL.createObjectURL(blob);
+    const stamp = new Date().toISOString().split('.')[0].replace(/:/g, '-');
     const a = document.createElement('a');
     a.href = url;
-    a.download = `vault-audit-${Date.now()}.jsonl`;
+    a.download = `vault-audit-${stamp}.jsonl`;
     a.click();
     URL.revokeObjectURL(url);
   } catch (e) {
@@ -391,7 +401,7 @@ btnExportLog.addEventListener('click', async () => {
 refreshAuditLog();
 ensureAuthToken().then((token) => {
   if (!token) {
-    setStatus('Auth required', 'error');
+    setStatus('Authentication required', 'error');
   }
 });
 
