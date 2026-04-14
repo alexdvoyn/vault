@@ -48,6 +48,10 @@ Then open:
 - **Demo UI** → http://localhost:5173
 - **API docs** → http://localhost:8000/docs
 
+The demo UI now auto-requests a local dev token when `DEV_MODE=true` (default).
+If you disable `DEV_MODE`, generate a bearer token manually via `/api/auth/dev-token`
+or your own auth flow before using demo actions.
+
 ---
 
 ## Landing page (local preview)

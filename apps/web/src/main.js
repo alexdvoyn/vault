@@ -4,6 +4,9 @@
  */
 
 const API = '/api';
+const DEV_TOKEN_STORAGE_KEY = 'vault_demo_token';
+let authToken = null;
+let authInitPromise = null;
 
 // ── DOM refs ──────────────────────────────────────────────────────────────────
 const folderInput      = document.getElementById('folderInput');
@@ -31,14 +34,79 @@ function setStatus(label, cls) {
   statusBadge.className = `badge badge-${cls}`;
 }
 
-async function apiFetch(path, opts = {}) {
-  const res = await fetch(API + path, {
-    headers: { 'Content-Type': 'application/json' },
-    ...opts,
+function rememberToken(token) {
+  authToken = token || null;
+  if (authToken) {
+    localStorage.setItem(DEV_TOKEN_STORAGE_KEY, authToken);
+  } else {
+    localStorage.removeItem(DEV_TOKEN_STORAGE_KEY);
+  }
+}
+
+function getRequestHeaders(opts = {}) {
+  const headers = { ...(opts.headers || {}) };
+  const method = String(opts.method || 'GET').toUpperCase();
+  if (!headers['Content-Type'] && method !== 'GET' && method !== 'HEAD') {
+    headers['Content-Type'] = 'application/json';
+  }
+  if (authToken) {
+    headers.Authorization = `Bearer ${authToken}`;
+  }
+  return headers;
+}
+
+async function ensureAuthToken() {
+  if (authToken) return authToken;
+  const stored = localStorage.getItem(DEV_TOKEN_STORAGE_KEY);
+  if (stored) {
+    authToken = stored;
+    return authToken;
+  }
+  if (authInitPromise) return authInitPromise;
+
+  authInitPromise = (async () => {
+    const res = await fetch(API + '/auth/dev-token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'demo-user', role: 'admin' }),
+    }).catch(() => null);
+    if (!res || !res.ok) return null;
+
+    const payload = await res.json().catch(() => null);
+    const token = payload?.access_token;
+    if (token) rememberToken(token);
+    return authToken;
+  })().finally(() => {
+    authInitPromise = null;
   });
+
+  return authInitPromise;
+}
+
+async function apiFetch(path, opts = {}) {
+  await ensureAuthToken();
+  let res = await fetch(API + path, {
+    ...opts,
+    headers: getRequestHeaders(opts),
+  });
+
+  if (res.status === 401 && authToken) {
+    rememberToken(null);
+    await ensureAuthToken();
+    res = await fetch(API + path, {
+      ...opts,
+      headers: getRequestHeaders(opts),
+    });
+  }
+
   if (!res.ok) {
-    const err = await res.json().catch(() => ({ detail: res.statusText }));
-    throw new Error(err.detail || res.statusText);
+    const contentType = (res.headers.get('content-type') || '').toLowerCase();
+    if (contentType.includes('application/json')) {
+      const err = await res.json().catch(() => ({ detail: res.statusText }));
+      throw new Error(err.detail || res.statusText);
+    }
+    const detail = await res.text().catch(() => '');
+    throw new Error(detail || res.statusText);
   }
   return res.json();
 }
@@ -297,19 +365,35 @@ async function refreshAuditLog() {
 }
 
 btnExportLog.addEventListener('click', async () => {
-  const res = await fetch(API + '/audit/export');
-  const text = await res.text();
-  const blob = new Blob([text], { type: 'application/jsonlines' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `vault-audit-${Date.now()}.jsonl`;
-  a.click();
-  URL.revokeObjectURL(url);
+  try {
+    await ensureAuthToken();
+    const res = await fetch(API + '/audit/export', {
+      headers: getRequestHeaders(),
+    });
+    if (!res.ok) {
+      const detail = await res.text().catch(() => '');
+      throw new Error(detail || res.statusText);
+    }
+    const text = await res.text();
+    const blob = new Blob([text], { type: 'application/jsonlines' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `vault-audit-${Date.now()}.jsonl`;
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch (e) {
+    alert(`Export failed: ${e.message}`);
+  }
 });
 
 // Refresh audit on startup
 refreshAuditLog();
+ensureAuthToken().then((token) => {
+  if (!token) {
+    setStatus('Auth required', 'error');
+  }
+});
 
 // ── Utils ─────────────────────────────────────────────────────────────────────
 function escapeHtml(str) {
