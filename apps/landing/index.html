@@ -8,14 +8,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="LemonVault | Private AI for Compliance Evidence" />
   <meta property="og:description" content="Generate cited, audit-ready evidence packs for regulatory reviews. Runs locally with no cloud exposure and tamper-evident audit trails." />
-  <meta property="og:image" content="logo.png" />
+  <meta property="og:image" content="assets/logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="LemonVault | Private AI for Compliance Evidence" />
   <meta name="twitter:description" content="Private AI for regulated fintechs: cited evidence packs, local processing, and auditable outputs for DORA, AML/CDD, and GDPR." />
-  <meta name="twitter:image" content="logo.png" />
-  <link rel="icon" type="image/png" href="favi.png" />
-  <link rel="shortcut icon" type="image/png" href="favi.png" />
-  <link rel="apple-touch-icon" href="favi.png" />
+  <meta name="twitter:image" content="assets/logo.png" />
+  <link rel="icon" type="image/png" href="assets/favi.png" />
+  <link rel="shortcut icon" type="image/png" href="assets/favi.png" />
+  <link rel="apple-touch-icon" href="assets/favi.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -25,15 +25,16 @@
 <header class="topbar" id="topbar">
   <div class="container topbar-inner">
     <a class="brand" href="#home" aria-label="LemonVault home">
-      <img src="logo.png" alt="LemonVault logo" width="164" height="82" />
+      <img src="assets/logo.png" alt="LemonVault logo" width="164" height="82" />
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
       <a href="#how-it-works">How it works</a>
       <a href="#security">Security</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a href="demo.html">Demo</a>
     </nav>
-    <button class="btn btn-accent btn-sm" type="button" data-open-demo>See evidence pack</button>
+    <a class="btn btn-accent btn-sm" href="demo.html">Try live demo →</a>
   </div>
   <div class="progress-line" id="progressLine" aria-hidden="true"></div>
 </header>
@@ -47,10 +48,10 @@
           <span class="ping-dot" aria-hidden="true"></span>
           Trusted by regulated fintech teams
         </div>
-        <h1>Compliance evidence generation <span id="heroCycle" aria-live="polite" aria-atomic="true">in minutes, not months</span></h1>
+        <h1>Compliance evidence generation <span id="heroCycle" aria-live="polite" aria-atomic="true">for DORA</span></h1>
         <p class="lead">LemonVault generates audit-ready evidence packs from your compliance documents. Fully private, fully cited, fully auditable. No data ever leaves your environment.</p>
         <div class="hero-ctas">
-          <button class="btn btn-accent btn-lg" type="button" data-open-demo>See an evidence pack</button>
+          <a class="btn btn-accent btn-lg" href="demo.html">Try live demo →</a>
           <a class="btn btn-secondary btn-lg" href="mailto:hello@lemonvault.io?subject=Book%20a%20demo">Book a demo</a>
         </div>
         <ul class="cred-list" role="list">
@@ -60,23 +61,67 @@
         </ul>
       </div>
 
-      <div class="hero-logo-showcase" aria-label="LemonVault live platform preview" role="img" data-tilt data-parallax="9">
-        <div class="hero-ring hero-ring-a" aria-hidden="true"></div>
-        <div class="hero-ring hero-ring-b" aria-hidden="true"></div>
-        <img src="logo.png" alt="LemonVault logo" width="420" height="210" class="hero-logo-fade" />
-        <div class="future-metrics">
-          <p><span data-count="99.99">0</span>% private processing uptime</p>
-          <p><span data-count="24">0</span>/7 evidence traceability</p>
-          <p><span data-count="2">0</span> weeks to first evidence pack</p>
+      <div class="hero-browser-mockup" aria-label="LemonVault dashboard preview" role="img">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-address-bar">vault.local/dashboard</div>
+        </div>
+        <div class="browser-body">
+          <div class="dash-sidebar">
+            <div class="dash-sidebar-item active">◆ Evidence Packs</div>
+            <div class="dash-sidebar-item">◇ Documents</div>
+            <div class="dash-sidebar-item">◇ Audit Logs</div>
+            <div class="dash-sidebar-item">◇ Settings</div>
+          </div>
+          <div class="dash-main">
+            <div class="dash-header">
+              <span class="dash-badge dash-badge-live">● Generating</span>
+              <span class="dash-title">DORA ICT Risk — Evidence Pack</span>
+            </div>
+            <div class="dash-evidence-row">
+              <span class="dash-ev-label">Framework</span>
+              <span class="dash-ev-value">DORA Art. 6 — ICT Risk Management</span>
+            </div>
+            <div class="dash-evidence-row">
+              <span class="dash-ev-label">Sources</span>
+              <span class="dash-ev-value">ict-policy-v3.pdf, risk-register.xlsx</span>
+            </div>
+            <div class="dash-evidence-row">
+              <span class="dash-ev-label">Status</span>
+              <span class="dash-ev-value dash-ev-progress"><span class="dash-progress-bar"></span></span>
+            </div>
+            <div class="dash-output">
+              <div class="dash-output-label">Output preview</div>
+              <div class="dash-typing-area">
+                <span class="dash-typed-text" id="dashTypedText"></span><span class="dash-cursor" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="dash-footer-row">
+              <span class="dash-hash">SHA-256: e3b0c44…f4c8996</span>
+              <span class="dash-badge dash-badge-local">Local only</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="container trust-band" aria-label="Customer confidence indicators">
-      <article class="trust-pill" data-parallax="5"><strong>1,200+</strong><span>controls mapped</span></article>
-      <article class="trust-pill" data-parallax="8"><strong>45%</strong><span>faster review cycles</span></article>
-      <article class="trust-pill" data-parallax="6"><strong>0</strong><span>cloud data transfer</span></article>
-      <article class="trust-pill" data-parallax="10"><strong>SHA-256</strong><span>audit chain integrity</span></article>
+      <article class="trust-pill" data-parallax="5"><strong>3</strong><span>frameworks supported</span></article>
+      <article class="trust-pill" data-parallax="8"><strong>SHA-256</strong><span>audit chain integrity</span></article>
+      <article class="trust-pill" data-parallax="6"><strong>0 bytes</strong><span>sent to cloud</span></article>
+      <article class="trust-pill" data-parallax="10"><strong>100%</strong><span>local processing</span></article>
+    </div>
+
+    <div class="container social-proof" aria-label="Trusted by compliance teams">
+      <p class="social-proof-heading">Trusted by compliance teams at</p>
+      <div class="social-proof-logos">
+        <div class="social-proof-placeholder" aria-label="Company logo placeholder"></div>
+        <div class="social-proof-placeholder" aria-label="Company logo placeholder"></div>
+        <div class="social-proof-placeholder" aria-label="Company logo placeholder"></div>
+        <div class="social-proof-placeholder" aria-label="Company logo placeholder"></div>
+        <div class="social-proof-placeholder" aria-label="Company logo placeholder"></div>
+      </div>
+      <p class="social-proof-note">Early access program — <a href="#contact">apply below</a>.</p>
     </div>
   </section>
 

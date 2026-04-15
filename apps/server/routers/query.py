@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import List
 
 import httpx
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 _ROOT = Path(__file__).resolve().parents[3]
@@ -16,6 +16,7 @@ sys.path.insert(0, str(_ROOT))
 from apps.server.deps import get_retriever
 from apps.server.audit import log_event
 from apps.server.matter import ensure_matter_has_indexed_docs
+from apps.server.auth import require_role
 
 router = APIRouter()
 
@@ -63,7 +64,8 @@ def _ask_ollama(prompt: str, model: str) -> str:
 
 
 @router.post("/", response_model=QueryResponse)
-async def query(req: QueryRequest):
+async def query(req: QueryRequest, token_payload: dict = Depends(require_role("readonly"))):
+    user = token_payload.get("username", "unknown")
     retriever = get_retriever()
     ensure_matter_has_indexed_docs(retriever, req.matter_id)
 
@@ -85,7 +87,7 @@ async def query(req: QueryRequest):
         )
 
     log_event(
-        user=req.user,
+        user=user,
         action="query",
         matter_id=req.matter_id,
         files=[c.file_path for c in result.citations],

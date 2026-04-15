@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from typing import List
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from pydantic import BaseModel
 
 _ROOT = Path(__file__).resolve().parents[3]
@@ -16,6 +16,7 @@ from packages.core.chunker import chunk_text
 from packages.core.parsers import parse_document
 from apps.server.deps import get_embedder, get_store
 from apps.server.audit import log_event
+from apps.server.auth import require_role
 
 router = APIRouter()
 
@@ -104,14 +105,15 @@ def _do_index(folder: str, matter_id: str, user: str) -> None:
 
 
 @router.post("/start", response_model=IndexStatus)
-async def start_indexing(req: IndexRequest, bg: BackgroundTasks):
+async def start_indexing(req: IndexRequest, bg: BackgroundTasks, token_payload: dict = Depends(require_role("admin"))):
+    user = token_payload.get("username", "unknown")
     folder = os.path.expanduser(req.folder_path)
     key = _progress_key(req.matter_id, folder)
     if not os.path.isdir(folder):
         raise HTTPException(status_code=400, detail=f"Not a directory: {folder}")
     if _progress.get(key, {}).get("status") == "running":
         return IndexStatus(folder=folder, status="running", **_progress[key])
-    bg.add_task(_do_index, folder, req.matter_id, req.user)
+    bg.add_task(_do_index, folder, req.matter_id, user)
     _progress[key] = {"status": "running", "total": 0, "indexed": 0, "files": []}
     return IndexStatus(folder=folder, status="running")
 

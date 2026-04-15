@@ -11,7 +11,7 @@ from typing import Literal
 from uuid import uuid4
 
 import httpx
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response
 from pydantic import BaseModel
 
@@ -21,6 +21,7 @@ sys.path.insert(0, str(_ROOT))
 from apps.server.audit import log_event, read_log  # noqa: E402
 from apps.server.deps import get_retriever  # noqa: E402
 from apps.server.matter import ensure_matter_has_indexed_docs  # noqa: E402
+from apps.server.auth import require_role  # noqa: E402
 
 router = APIRouter()
 
@@ -313,18 +314,20 @@ def _render_markdown(pack: EvidencePackResponse) -> str:
 
 
 @router.post("/generate", response_model=EvidenceGenerateResponse)
-async def generate_evidence(req: EvidenceGenerateRequest):
+async def generate_evidence(req: EvidenceGenerateRequest, token_payload: dict = Depends(require_role("user", "admin"))):
+    user = token_payload.get("username", "unknown")
     return _generate_control_result(
         matter_id=req.matter_id,
         control_id=req.control_id,
         question=req.question,
-        user=req.user,
+        user=user,
         output_format=req.output_format,
     )
 
 
 @router.post("/pack", response_model=EvidencePackResponse)
-async def generate_pack(req: EvidencePackRequest):
+async def generate_pack(req: EvidencePackRequest, token_payload: dict = Depends(require_role("user", "admin"))):
+    user = token_payload.get("username", "unknown")
     if not req.control_ids:
         raise HTTPException(status_code=422, detail="control_ids must not be empty.")
 
@@ -337,14 +340,14 @@ async def generate_pack(req: EvidencePackRequest):
                 matter_id=req.matter_id,
                 control_id=control_id,
                 question=question,
-                user=req.user,
+                user=user,
                 output_format="json",
                 pack_id=pack_id,
             )
         )
 
     log_event(
-        user=req.user,
+        user=user,
         action="evidence_pack",
         matter_id=req.matter_id,
         files=[excerpt.source_file for control in controls for excerpt in control.evidence_excerpts],

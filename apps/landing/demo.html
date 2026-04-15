@@ -3,153 +3,1143 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Run the Demo – LemonVault</title>
+  <title>Interactive Demo – LemonVault</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/favi.png" />
-  <link rel="stylesheet" href="styles.css" />
   <style>
-    .demo-page { max-width: 800px; margin: 0 auto; padding: 120px 24px 64px; }
-    .demo-page h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.03em; text-align: left; }
-    .demo-page .lead { font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 48px; }
-    .step-box { background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 28px 32px; margin-bottom: 20px; transition: all 0.2s ease; }
-    .step-box:hover { border-color: var(--slate-300); box-shadow: var(--shadow-md); }
-    .step-box h3 { font-size: 1.125rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 14px; }
-    .step-box .num { background: var(--lemon-500); color: var(--slate-900); font-size: 0.75rem; font-weight: 800; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .step-box p { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 8px; }
-    pre { background: var(--slate-900); color: var(--slate-200); padding: 18px 20px; border-radius: var(--radius-lg); font-size: 0.875rem; overflow-x: auto; margin-top: 12px; border: 1px solid var(--slate-800); }
-    code { font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace; }
-    .note { background: var(--lemon-50); border: 1px solid var(--lemon-200); border-radius: var(--radius-lg); padding: 16px 20px; font-size: 0.9rem; color: var(--lemon-600); margin-bottom: 24px; display: flex; align-items: flex-start; gap: 12px; }
-    .note svg { flex-shrink: 0; margin-top: 2px; }
-    .back-link { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 40px; transition: color 0.2s ease; }
-    .back-link:hover { color: var(--text); text-decoration: none; }
-    .screenshot-placeholder { background: var(--slate-900); border-radius: var(--radius-xl); height: 280px; display: flex; align-items: center; justify-content: center; color: var(--slate-500); font-size: 0.9rem; margin: 32px 0; border: 1px solid var(--slate-800); }
-    .demo-cta { margin-top: 48px; text-align: center; }
-    
-    .nav { 
-      position: fixed; 
-      top: 0; 
-      left: 0; 
-      right: 0; 
-      z-index: 100;
-      backdrop-filter: saturate(180%) blur(20px);
-      background: rgba(255, 255, 255, 0.85);
-      border-bottom: 1px solid var(--border-light);
+    /* ── Reset & Variables ──────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #1e40af;
+      --brand-light: #3b82f6;
+      --accent: #0ea5e9;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface2: #293548;
+      --border: #334155;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --radius: 8px;
+      --font: 'Inter', system-ui, sans-serif;
     }
-    .nav-inner { 
-      display: flex; 
-      align-items: center; 
-      justify-content: space-between; 
-      min-height: 4.5rem; 
-    }
-    .nav-logo { 
-      display: flex; 
-      align-items: center; 
-      gap: 12px; 
-      font-weight: 700; 
-      font-size: 1.125rem; 
+
+    html, body { height: 100%; overflow: hidden; }
+
+    body {
+      background: var(--bg);
       color: var(--text);
-      letter-spacing: -0.02em;
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
     }
-    .nav-logo:hover { text-decoration: none; }
-    .nav-actions { display: flex; gap: 12px; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Topbar ─────────────────────────────────────────────────────────────── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 53px;
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.3px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .topbar-brand:hover { text-decoration: none; }
+    .topbar-brand img { height: 32px; width: auto; }
+    .topbar-back {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .topbar-back:hover { color: var(--text); text-decoration: none; }
+
+    /* ── Step Indicator ─────────────────────────────────────────────────────── */
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .step-pip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+    .step-pip.active { color: var(--accent); }
+    .step-pip.done { color: var(--success); }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface2);
+      border: 2px solid var(--border);
+      transition: all 0.3s;
+    }
+    .step-pip.active .step-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .step-pip.done .step-num {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .step-connector {
+      width: 32px;
+      height: 2px;
+      background: var(--border);
+      transition: background 0.3s;
+    }
+    .step-connector.done { background: var(--success); }
+
+    /* ── Layout ─────────────────────────────────────────────────────────────── */
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr 320px;
+      height: calc(100vh - 53px - 49px - 56px);
+      overflow: hidden;
+    }
+
+    /* ── Panels ─────────────────────────────────────────────────────────────── */
+    .panel-left,
+    .panel-right {
+      background: var(--surface);
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .panel-left { border-right: 1px solid var(--border); }
+    .panel-right { border-left: 1px solid var(--border); }
+    .panel-center {
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      overflow: hidden;
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .panel-dimmed { opacity: 0.35; pointer-events: none; transition: opacity 0.4s; }
+    .panel-active { opacity: 1; pointer-events: auto; }
+
+    /* ── Skeleton ───────────────────────────────────────────────────────────── */
+    .skeleton {
+      background: linear-gradient(90deg, var(--surface2) 25%, #344155 50%, var(--surface2) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 4px;
+    }
+    .skeleton-line { height: 14px; margin-bottom: 10px; }
+    .skeleton-line:last-child { width: 60%; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* ── File list ──────────────────────────────────────────────────────────── */
+    .file-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface2);
+      border-radius: var(--radius);
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .file-item.visible { opacity: 1; transform: translateY(0); }
+    .file-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .file-icon.pdf { background: #ef44441a; color: var(--error); }
+    .file-icon.docx { background: #3b82f61a; color: var(--brand-light); }
+    .file-icon.xlsx { background: #22c55e1a; color: var(--success); }
+    .file-info { flex: 1; min-width: 0; }
+    .file-name { color: var(--text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-meta { color: var(--text-muted); font-size: 11px; margin-top: 2px; }
+    .badge-indexed {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 100px;
+      background: #22c55e1a;
+      color: var(--success);
+      flex-shrink: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Chat ───────────────────────────────────────────────────────────────── */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 12px;
+    }
+    .chat-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+    .chat-empty-icon { font-size: 32px; opacity: 0.4; }
+    .chat-empty-text { font-size: 13px; }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .chat-input {
+      flex: 1;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-family: var(--font);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .chat-input:focus { border-color: var(--brand-light); }
+    .chat-input::placeholder { color: var(--text-muted); }
+
+    .message { display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
+    .message-user { align-items: flex-end; }
+    .message-user .bubble {
+      background: var(--brand);
+      color: #fff;
+      border-radius: var(--radius) var(--radius) 2px var(--radius);
+      padding: 10px 14px;
+      max-width: 85%;
+      font-size: 14px;
+    }
+    .message-assistant .bubble {
+      background: var(--surface2);
+      color: var(--text);
+      border-radius: var(--radius) var(--radius) var(--radius) 2px;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .message-assistant .bubble strong { color: #fff; }
+
+    .citations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .citation-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--accent);
+      cursor: default;
+      transition: border-color 0.2s;
+    }
+    .citation-chip:hover { border-color: var(--accent); }
+
+    /* Typing indicator */
+    .thinking {
+      display: flex;
+      gap: 5px;
+      padding: 14px 16px;
+      background: var(--surface2);
+      border-radius: var(--radius);
+      width: fit-content;
+    }
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      animation: bounce 1.2s infinite;
+    }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-7px); }
+    }
+
+    /* ── Buttons ────────────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      font-family: var(--font);
+      padding: 9px 16px;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-light); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #38bdf8; }
+    .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--border); }
+    .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+    .btn-ghost:hover { color: var(--text); }
+    .btn-sm { font-size: 12px; padding: 6px 12px; }
+    .btn-lg { font-size: 14px; padding: 12px 24px; }
+    .btn-block { width: 100%; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── Evidence Pack ──────────────────────────────────────────────────────── */
+    .evidence-pack { display: flex; flex-direction: column; gap: 16px; }
+    .ep-header {
+      padding: 14px 16px;
+      background: var(--surface2);
+      border-radius: var(--radius);
+      border-left: 3px solid var(--warning);
+    }
+    .ep-header h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .ep-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--warning);
+      background: #f59e0b1a;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .ep-section h4 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .ep-section p { font-size: 13px; color: var(--text); line-height: 1.6; }
+
+    .ep-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .ep-table th {
+      text-align: left;
+      padding: 8px 10px;
+      background: var(--surface2);
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ep-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+    .ep-table tr:last-child td { border-bottom: none; }
+    .confidence-high { color: var(--success); font-weight: 700; }
+    .confidence-mid { color: var(--warning); font-weight: 700; }
+
+    .ep-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ep-list li {
+      font-size: 12px;
+      color: var(--text);
+      padding: 6px 10px;
+      background: var(--surface2);
+      border-radius: 4px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+    .ep-list li::before { content: ''; flex-shrink: 0; }
+    .gap-item::before { content: '⚠'; }
+    .rec-item::before { content: '→'; color: var(--accent); }
+
+    /* ── Audit Trail ───────────────────────────────────────────────────────── */
+    .audit-entry {
+      padding: 10px 12px;
+      background: var(--surface2);
+      border-radius: var(--radius);
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+    .audit-entry .audit-time { color: var(--text-muted); }
+    .audit-entry .audit-action { color: var(--accent); font-weight: 600; }
+    .audit-entry .audit-hash {
+      font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      word-break: break-all;
+    }
+
+    .hash-chain {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--surface2);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .hash-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'SF Mono', monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .hash-link .arrow { color: var(--accent); font-size: 14px; }
+    .hash-link .hash-val { color: var(--success); }
+
+    .verify-result {
+      padding: 12px 16px;
+      background: #22c55e1a;
+      border: 1px solid #22c55e44;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--success);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.4s, transform 0.4s;
+    }
+    .verify-result.visible { opacity: 1; transform: translateY(0); }
+
+    .progress-bar-wrap {
+      height: 6px;
+      background: var(--surface2);
+      border-radius: 3px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      border-radius: 3px;
+      transition: width 0.05s linear;
+    }
+
+    /* ── Navigation Buttons ────────────────────────────────────────────────── */
+    .step-nav {
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+      gap: 12px;
+    }
+
+    /* ── Floating CTA ──────────────────────────────────────────────────────── */
+    .floating-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: linear-gradient(180deg, transparent, var(--surface) 30%);
+      padding: 20px 24px 16px;
+    }
+    .floating-cta-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 14px 24px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.4);
+    }
+    .floating-cta-inner .cta-btn {
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .floating-cta-inner .cta-btn:hover { background: #38bdf8; text-decoration: none; }
+
+    /* ── Toast ──────────────────────────────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      font-size: 13px;
+      color: var(--text);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+    }
+    .toast.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    /* ── Utilities ──────────────────────────────────────────────────────────── */
+    .hidden { display: none !important; }
+    .fade-in { animation: fadeIn 0.4s ease forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
   </style>
 </head>
 <body>
-<nav class="nav">
-  <div class="nav-inner container">
-    <a href="index.html" class="nav-logo">
-      <img src="assets/logo.png" alt="LemonVault logo" width="132" height="66" />
-    </a>
-    <div class="nav-actions">
-      <a href="index.html#contact" class="btn btn-accent btn-sm">Request demo</a>
-    </div>
+
+<!-- Topbar -->
+<header class="topbar">
+  <a href="index.html" class="topbar-brand">
+    <img src="assets/logo.png" alt="LemonVault" />
+  </a>
+  <a href="index.html" class="topbar-back">← Back to LemonVault</a>
+</header>
+
+<!-- Step Indicator -->
+<div class="step-indicator" id="stepIndicator">
+  <div class="step-pip active" data-step="1">
+    <span class="step-num">1</span>
+    <span class="step-label">Documents</span>
   </div>
-</nav>
-
-<div class="demo-page">
-  <a href="index.html" class="back-link">← Back to LemonVault</a>
-
-  <h1>Run the Local Demo</h1>
-  <p class="lead">Get LemonVault running on your Mac in under 15 minutes. All processing stays on your machine — no cloud, no data transmission.</p>
-
-  <div class="note">
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-      <path d="M10 2L12 7H17L13 10.5L14.5 16L10 12.5L5.5 16L7 10.5L3 7H8L10 2Z" fill="currentColor"/>
-    </svg>
-    <span>This is an MVP for demonstration purposes. Do not use in production without adding authentication.</span>
+  <div class="step-connector" data-conn="1"></div>
+  <div class="step-pip" data-step="2">
+    <span class="step-num">2</span>
+    <span class="step-label">Query</span>
   </div>
-
-  <div class="step-box">
-    <h3><span class="num">1</span> Install prerequisites</h3>
-    <p>Install Python 3.11+, Node.js 18+, and Ollama:</p>
-    <pre><code>brew install ollama python@3.11 node</code></pre>
+  <div class="step-connector" data-conn="2"></div>
+  <div class="step-pip" data-step="3">
+    <span class="step-num">3</span>
+    <span class="step-label">Evidence</span>
   </div>
-
-  <div class="step-box">
-    <h3><span class="num">2</span> Pull a local model</h3>
-    <p>LemonVault needs a local LLM and an embedding model via Ollama:</p>
-    <pre><code>ollama pull llama3              # ~4 GB – LLM for answers
-ollama pull nomic-embed-text    # ~250 MB – for embeddings</code></pre>
-  </div>
-
-  <div class="step-box">
-    <h3><span class="num">3</span> Clone and set up</h3>
-    <pre><code>git clone https://github.com/alexdvoyn/vault.git
-cd vault
-make setup</code></pre>
-    <p>This creates a Python virtualenv and installs all dependencies.</p>
-  </div>
-
-  <div class="step-box">
-    <h3><span class="num">4</span> Start everything</h3>
-    <pre><code>make dev</code></pre>
-    <p>This starts the FastAPI backend on <strong>http://localhost:8000</strong> and the Vite frontend on <strong>http://localhost:5173</strong>.</p>
-  </div>
-
-  <div class="step-box">
-    <h3><span class="num">5</span> Index a folder</h3>
-    <p>Open <a href="http://localhost:5173" target="_blank">http://localhost:5173</a> in your browser. Enter a local folder path (e.g. <code>~/Documents/test-docs</code>) and click <strong>Index Folder</strong>.</p>
-    <p>Supported formats: .pdf, .docx, .txt, .md</p>
-  </div>
-
-  <div class="screenshot-placeholder">
-    [Demo UI screenshot — left: indexed sources, center: chat with citations, right: workflows + audit]
-  </div>
-
-  <div class="step-box">
-    <h3><span class="num">6</span> Ask questions</h3>
-    <p>Type any question about your documents in the chat panel. Answers include source citations (file name, page number, excerpt).</p>
-  </div>
-
-  <div class="step-box">
-    <h3><span class="num">7</span> Try workflow actions</h3>
-    <p>In the right panel:</p>
-    <ul style="margin-left:20px;font-size:.9rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:8px;margin-top:12px;">
-      <li>Enter a file path and click <strong>Summarise</strong> to get a structured summary, key risks, and action items.</li>
-      <li>Click <strong>Generate Weekly Report</strong> to get a cross-document summary of the indexed knowledge base.</li>
-      <li>Click <strong>↓ Export Audit Log</strong> to download a JSON Lines file of all actions.</li>
-    </ul>
-  </div>
-
-  <div class="step-box">
-    <h3><span class="num">8</span> Configuration</h3>
-    <p>Edit <code>.env</code> to change the model, bind address, or storage paths. See the full list in the <a href="https://github.com/alexdvoyn/vault#configuration">README</a>.</p>
-    <pre><code>OLLAMA_MODEL=mistral          # use a different model
-BIND_HOST=0.0.0.0             # expose on LAN (use with care)
-CHUNK_SIZE=256                # smaller chunks for precise retrieval</code></pre>
-  </div>
-
-  <div class="demo-cta">
-    <a href="index.html#contact" class="btn btn-accent btn-lg">Request a guided demo</a>
+  <div class="step-connector" data-conn="3"></div>
+  <div class="step-pip" data-step="4">
+    <span class="step-num">4</span>
+    <span class="step-label">Audit</span>
   </div>
 </div>
 
-<footer class="footer">
-  <div class="container">
-    <p class="footer-legal">© 2024 LemonVault. Built for regulated teams that require private, auditable AI workflows.</p>
+<!-- Main Layout -->
+<div class="layout">
+
+  <!-- Left Panel: Sources -->
+  <div class="panel-left panel-active" id="panelLeft">
+    <div class="panel-title">📁 Indexed Sources</div>
+    <div id="fileSkeletons">
+      <div class="skeleton skeleton-line" style="width:90%"></div>
+      <div class="skeleton skeleton-line" style="width:75%"></div>
+      <div class="skeleton skeleton-line" style="width:85%"></div>
+      <div class="skeleton skeleton-line" style="width:70%"></div>
+      <div class="skeleton skeleton-line" style="width:60%"></div>
+    </div>
+    <ul class="file-list hidden" id="fileList">
+      <li class="file-item" data-idx="0">
+        <div class="file-icon pdf">📄</div>
+        <div class="file-info">
+          <div class="file-name">DORA_ICT_Risk_Policy_v2.pdf</div>
+          <div class="file-meta">14 pages · 2.3 MB</div>
+        </div>
+        <span class="badge-indexed">Indexed</span>
+      </li>
+      <li class="file-item" data-idx="1">
+        <div class="file-icon docx">📝</div>
+        <div class="file-info">
+          <div class="file-name">AML_KYC_Procedures_2024.docx</div>
+          <div class="file-meta">8 pages · 840 KB</div>
+        </div>
+        <span class="badge-indexed">Indexed</span>
+      </li>
+      <li class="file-item" data-idx="2">
+        <div class="file-icon pdf">📄</div>
+        <div class="file-info">
+          <div class="file-name">Incident_Response_Plan.pdf</div>
+          <div class="file-meta">6 pages · 1.1 MB</div>
+        </div>
+        <span class="badge-indexed">Indexed</span>
+      </li>
+      <li class="file-item" data-idx="3">
+        <div class="file-icon xlsx">📊</div>
+        <div class="file-info">
+          <div class="file-name">Third_Party_Risk_Register.xlsx</div>
+          <div class="file-meta">3 pages · 420 KB</div>
+        </div>
+        <span class="badge-indexed">Indexed</span>
+      </li>
+      <li class="file-item" data-idx="4">
+        <div class="file-icon pdf">📄</div>
+        <div class="file-info">
+          <div class="file-name">BCP_Disaster_Recovery.pdf</div>
+          <div class="file-meta">11 pages · 1.8 MB</div>
+        </div>
+        <span class="badge-indexed">Indexed</span>
+      </li>
+    </ul>
+    <div class="step-nav" id="step1Nav" style="margin-top: 16px;">
+      <button class="btn btn-accent" id="btnNext1" disabled>Next →</button>
+    </div>
   </div>
-</footer>
+
+  <!-- Center Panel: Chat -->
+  <div class="panel-center panel-dimmed" id="panelCenter">
+    <div class="panel-title">💬 Compliance Query</div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-empty" id="chatEmpty">
+        <div class="chat-empty-icon">🔍</div>
+        <div class="chat-empty-text">Ask a question about your indexed documents</div>
+      </div>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Ask a compliance question…" disabled />
+      <button type="submit" class="btn btn-primary" id="btnSend" disabled>Send</button>
+    </form>
+  </div>
+
+  <!-- Right Panel: Evidence -->
+  <div class="panel-right panel-dimmed" id="panelRight">
+    <div class="panel-title">📋 Evidence Pack</div>
+
+    <!-- Step 3 content -->
+    <div id="evidenceContent" class="hidden" style="overflow-y:auto; flex:1;">
+      <div class="evidence-pack">
+        <div class="ep-header">
+          <h3>Evidence Pack: DORA Art. 28 — ICT Third-Party Risk</h3>
+          <div style="margin-top:8px;">
+            <span class="ep-status">🟡 Partial Compliance</span>
+          </div>
+        </div>
+
+        <div class="ep-section">
+          <h4>Finding</h4>
+          <p>The organisation has documented controls for ICT third-party risk management covering pre-contractual assessment and ongoing monitoring. However, concentration risk thresholds lack automated enforcement, and exit strategies for two critical providers are incomplete.</p>
+        </div>
+
+        <div class="ep-section">
+          <h4>Evidence Excerpts</h4>
+          <table class="ep-table">
+            <thead>
+              <tr><th>Source</th><th>Page</th><th>Excerpt</th><th>Conf.</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>DORA_ICT_Risk_Policy_v2.pdf</td>
+                <td>7</td>
+                <td>"All ICT third-party providers shall undergo a documented risk assessment prior to contract execution…"</td>
+                <td><span class="confidence-high">94%</span></td>
+              </tr>
+              <tr>
+                <td>Third_Party_Risk_Register.xlsx</td>
+                <td>2</td>
+                <td>"Quarterly SLA review scores: Provider A — 97%, Provider B — 84%, Provider C — flagged for remediation…"</td>
+                <td><span class="confidence-mid">87%</span></td>
+              </tr>
+              <tr>
+                <td>BCP_Disaster_Recovery.pdf</td>
+                <td>4</td>
+                <td>"Concentration risk: no single provider may support &gt;40% of critical functions without board approval…"</td>
+                <td><span class="confidence-mid">72%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ep-section">
+          <h4>Gaps Identified</h4>
+          <ul class="ep-list">
+            <li class="gap-item">No automated monitoring of concentration risk thresholds — current process is manual and quarterly</li>
+            <li class="gap-item">Exit strategies for Provider B and Provider C lack data migration timelines</li>
+            <li class="gap-item">Sub-contractor oversight clauses not present in 2 of 5 provider contracts</li>
+          </ul>
+        </div>
+
+        <div class="ep-section">
+          <h4>Recommendations</h4>
+          <ul class="ep-list">
+            <li class="rec-item">Implement real-time concentration risk dashboard with automated alerting</li>
+            <li class="rec-item">Complete exit strategy documentation for Providers B and C by Q2 2025</li>
+            <li class="rec-item">Add sub-contractor audit rights to all critical provider contracts at next renewal</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:8px;">
+          <button class="btn btn-secondary btn-block" id="btnExportPdf">⬇ Export PDF</button>
+        </div>
+
+        <!-- Audit Trail section (shown in Step 3 & 4) -->
+        <div class="ep-section" style="margin-top:8px;" id="auditSection">
+          <h4>Audit Trail</h4>
+          <div class="audit-entry">
+            <span class="audit-time">2025-01-15 09:12:03 UTC</span> · <span class="audit-action">INDEX</span>
+            <div class="audit-hash">hash: a1f3c8…e92b</div>
+          </div>
+          <div class="audit-entry">
+            <span class="audit-time">2025-01-15 09:14:17 UTC</span> · <span class="audit-action">QUERY</span>
+            <div class="audit-hash">hash: 7d2e4a…f10c → prev: a1f3c8…e92b</div>
+          </div>
+          <div class="audit-entry">
+            <span class="audit-time">2025-01-15 09:14:19 UTC</span> · <span class="audit-action">RESPONSE</span>
+            <div class="audit-hash">hash: b8c91f…d34a → prev: 7d2e4a…f10c</div>
+          </div>
+          <div class="audit-entry">
+            <span class="audit-time">2025-01-15 09:14:22 UTC</span> · <span class="audit-action">EVIDENCE_PACK</span>
+            <div class="audit-hash">hash: e4f7a2…8bc1 → prev: b8c91f…d34a</div>
+          </div>
+        </div>
+
+        <!-- Step 4 content -->
+        <div id="verifySection" class="hidden">
+          <div class="ep-section">
+            <h4>Chain Integrity Verification</h4>
+            <button class="btn btn-accent btn-block" id="btnVerify">🔐 Verify Chain Integrity</button>
+            <div class="progress-bar-wrap hidden" id="verifyProgress">
+              <div class="progress-bar-fill" id="verifyProgressFill"></div>
+            </div>
+            <div class="verify-result" id="verifyResult">✅ Chain integrity verified — 4 entries, 0 tampered</div>
+            <div class="hash-chain hidden" id="hashChain">
+              <div class="hash-link"><span class="hash-val">a1f3c8…e92b</span> <span class="arrow">→</span> INDEX</div>
+              <div class="hash-link"><span class="hash-val">7d2e4a…f10c</span> <span class="arrow">→</span> QUERY &nbsp;(prev: a1f3c8…e92b ✓)</div>
+              <div class="hash-link"><span class="hash-val">b8c91f…d34a</span> <span class="arrow">→</span> RESPONSE &nbsp;(prev: 7d2e4a…f10c ✓)</div>
+              <div class="hash-link"><span class="hash-val">e4f7a2…8bc1</span> <span class="arrow">→</span> EVIDENCE_PACK &nbsp;(prev: b8c91f…d34a ✓)</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Skeleton for right panel -->
+    <div id="rightSkeletons">
+      <div class="skeleton skeleton-line" style="width:85%; margin-top:8px;"></div>
+      <div class="skeleton skeleton-line" style="width:70%"></div>
+      <div class="skeleton skeleton-line" style="width:90%"></div>
+      <div class="skeleton skeleton-line" style="width:50%"></div>
+    </div>
+
+    <div class="step-nav hidden" id="step3Nav" style="margin-top:12px;">
+      <button class="btn btn-ghost btn-sm" id="btnPrev3">← Back</button>
+      <button class="btn btn-accent btn-sm" id="btnNext3">Next: Audit Trail →</button>
+    </div>
+    <div class="step-nav hidden" id="step4Nav" style="margin-top:12px;">
+      <button class="btn btn-ghost btn-sm" id="btnPrev4">← Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating CTA -->
+<div class="floating-cta">
+  <div class="floating-cta-inner">
+    <span>This is a simulated demo. Ready for the real thing?</span>
+    <span style="color:var(--text-muted);">→</span>
+    <a href="mailto:hello@lemonvault.io" class="cta-btn">Book a call</a>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── State ────────────────────────────────────────────────────────────── */
+  let currentStep = 1;
+
+  /* ── DOM refs ─────────────────────────────────────────────────────────── */
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => document.querySelectorAll(sel);
+
+  const panelLeft = $('#panelLeft');
+  const panelCenter = $('#panelCenter');
+  const panelRight = $('#panelRight');
+  const chatMessages = $('#chatMessages');
+  const chatEmpty = $('#chatEmpty');
+  const chatInput = $('#chatInput');
+  const chatForm = $('#chatForm');
+  const btnSend = $('#btnSend');
+  const btnNext1 = $('#btnNext1');
+  const fileSkeletons = $('#fileSkeletons');
+  const fileList = $('#fileList');
+  const evidenceContent = $('#evidenceContent');
+  const rightSkeletons = $('#rightSkeletons');
+  const verifySection = $('#verifySection');
+  const step3Nav = $('#step3Nav');
+  const step4Nav = $('#step4Nav');
+
+  /* ── Helpers ──────────────────────────────────────────────────────────── */
+  function showToast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('visible');
+    setTimeout(() => t.classList.remove('visible'), 3000);
+  }
+
+  function updateStepIndicator(step) {
+    $$('.step-pip').forEach((pip) => {
+      const s = parseInt(pip.dataset.step);
+      pip.classList.remove('active', 'done');
+      if (s < step) pip.classList.add('done');
+      else if (s === step) pip.classList.add('active');
+    });
+    $$('.step-connector').forEach((conn) => {
+      const c = parseInt(conn.dataset.conn);
+      conn.classList.toggle('done', c < step);
+    });
+  }
+
+  function activatePanel(panel) {
+    panel.classList.remove('panel-dimmed');
+    panel.classList.add('panel-active');
+  }
+  function dimPanel(panel) {
+    panel.classList.remove('panel-active');
+    panel.classList.add('panel-dimmed');
+  }
+
+  /* ── Step 1: Show pre-indexed documents ──────────────────────────────── */
+  function initStep1() {
+    setTimeout(() => {
+      fileSkeletons.classList.add('hidden');
+      fileList.classList.remove('hidden');
+
+      const items = fileList.querySelectorAll('.file-item');
+      items.forEach((item, i) => {
+        setTimeout(() => item.classList.add('visible'), i * 120);
+      });
+
+      setTimeout(() => { btnNext1.disabled = false; }, items.length * 120 + 200);
+    }, 800);
+  }
+
+  btnNext1.addEventListener('click', () => {
+    currentStep = 2;
+    updateStepIndicator(2);
+    activatePanel(panelCenter);
+    $('#step1Nav').classList.add('hidden');
+    initStep2();
+  });
+
+  /* ── Step 2: Ask a compliance question ───────────────────────────────── */
+  const DEMO_QUESTION = 'What controls exist for ICT third-party risk management under DORA?';
+  const DEMO_ANSWER = `Based on the indexed documents, the following controls exist for ICT third-party risk management under DORA:
+
+<strong>1. Pre-contractual assessment</strong> — All ICT third-party providers must undergo a risk assessment before engagement, covering operational resilience, data handling, and incident response capabilities. [1]
+
+<strong>2. Ongoing monitoring</strong> — Quarterly reviews of third-party performance against SLA metrics, with automated alerting for threshold breaches. [2]
+
+<strong>3. Exit strategy requirements</strong> — Each critical third-party arrangement must have a documented exit plan including data migration procedures and alternative provider identification. [1]
+
+<strong>4. Concentration risk limits</strong> — No single ICT provider may support more than 40% of critical business functions without board-level approval and enhanced monitoring. [3]`;
+
+  const DEMO_CITATIONS = [
+    { label: '[1] DORA_ICT_Risk_Policy_v2.pdf p.7' },
+    { label: '[2] Third_Party_Risk_Register.xlsx p.2' },
+    { label: '[3] BCP_Disaster_Recovery.pdf p.4' },
+  ];
+
+  function initStep2() {
+    chatInput.disabled = false;
+    btnSend.disabled = false;
+
+    /* Type the demo question character by character */
+    let i = 0;
+    chatInput.focus();
+    const typeInterval = setInterval(() => {
+      chatInput.value = DEMO_QUESTION.slice(0, i + 1);
+      i++;
+      if (i >= DEMO_QUESTION.length) clearInterval(typeInterval);
+    }, 22);
+  }
+
+  chatForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!chatInput.value.trim() || currentStep !== 2) return;
+
+    /* Show user message */
+    chatEmpty.classList.add('hidden');
+    const userMsg = document.createElement('div');
+    userMsg.className = 'message message-user fade-in';
+    userMsg.innerHTML = '<div class="bubble">' + escapeHtml(chatInput.value) + '</div>';
+    chatMessages.appendChild(userMsg);
+
+    chatInput.value = '';
+    chatInput.disabled = true;
+    btnSend.disabled = true;
+
+    /* Show typing indicator */
+    const thinking = document.createElement('div');
+    thinking.className = 'message message-assistant fade-in';
+    thinking.innerHTML = '<div class="thinking"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+    chatMessages.appendChild(thinking);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    /* After delay, show AI response */
+    setTimeout(() => {
+      thinking.remove();
+
+      const assistantMsg = document.createElement('div');
+      assistantMsg.className = 'message message-assistant fade-in';
+
+      let html = '<div class="bubble">' + DEMO_ANSWER + '</div>';
+      html += '<div class="citations">';
+      DEMO_CITATIONS.forEach((c) => {
+        html += '<span class="citation-chip">' + c.label + '</span>';
+      });
+      html += '</div>';
+
+      assistantMsg.innerHTML = html;
+      chatMessages.appendChild(assistantMsg);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      /* Show Next button after response */
+      setTimeout(() => {
+        const nav = document.createElement('div');
+        nav.className = 'step-nav fade-in';
+        nav.innerHTML = '<button class="btn btn-ghost btn-sm" id="btnPrev2">← Back</button><button class="btn btn-accent btn-sm" id="btnNext2">Next: Evidence Pack →</button>';
+        chatMessages.appendChild(nav);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        document.getElementById('btnNext2').addEventListener('click', () => {
+          currentStep = 3;
+          updateStepIndicator(3);
+          activatePanel(panelRight);
+          initStep3();
+        });
+        document.getElementById('btnPrev2').addEventListener('click', () => {
+          goToStep1();
+        });
+      }, 400);
+    }, 2000);
+  });
+
+  /* ── Step 3: Evidence pack ───────────────────────────────────────────── */
+  function initStep3() {
+    step3Nav.classList.remove('hidden');
+    step4Nav.classList.add('hidden');
+    verifySection.classList.add('hidden');
+
+    setTimeout(() => {
+      rightSkeletons.classList.add('hidden');
+      evidenceContent.classList.remove('hidden');
+      evidenceContent.classList.add('fade-in');
+    }, 600);
+  }
+
+  $('#btnExportPdf').addEventListener('click', () => {
+    showToast('Coming soon — PDF export available in the full version');
+  });
+
+  $('#btnNext3').addEventListener('click', () => {
+    currentStep = 4;
+    updateStepIndicator(4);
+    initStep4();
+  });
+
+  $('#btnPrev3').addEventListener('click', () => { goToStep2(); });
+
+  /* ── Step 4: Audit trail verification ────────────────────────────────── */
+  function initStep4() {
+    step3Nav.classList.add('hidden');
+    step4Nav.classList.remove('hidden');
+    verifySection.classList.remove('hidden');
+    verifySection.classList.add('fade-in');
+
+    /* scroll right panel to bottom */
+    panelRight.scrollTop = panelRight.scrollHeight;
+  }
+
+  $('#btnPrev4').addEventListener('click', () => { goToStep3(); });
+
+  $('#btnVerify').addEventListener('click', function () {
+    const btn = this;
+    btn.disabled = true;
+
+    const progressWrap = $('#verifyProgress');
+    const progressFill = $('#verifyProgressFill');
+    const result = $('#verifyResult');
+    const chain = $('#hashChain');
+
+    progressWrap.classList.remove('hidden');
+    progressFill.style.width = '0%';
+
+    let pct = 0;
+    const interval = setInterval(() => {
+      pct += 2;
+      progressFill.style.width = pct + '%';
+      if (pct >= 100) {
+        clearInterval(interval);
+        progressWrap.classList.add('hidden');
+        result.classList.add('visible');
+        chain.classList.remove('hidden');
+        chain.classList.add('fade-in');
+        panelRight.scrollTop = panelRight.scrollHeight;
+      }
+    }, 30);
+  });
+
+  /* ── Navigation helpers ──────────────────────────────────────────────── */
+  function goToStep1() {
+    currentStep = 1;
+    updateStepIndicator(1);
+    dimPanel(panelCenter);
+    dimPanel(panelRight);
+
+    /* Reset center panel */
+    chatMessages.innerHTML = '';
+    chatMessages.appendChild(chatEmpty);
+    chatEmpty.classList.remove('hidden');
+    chatInput.value = '';
+    chatInput.disabled = true;
+    btnSend.disabled = true;
+
+    /* Reset right panel */
+    evidenceContent.classList.add('hidden');
+    rightSkeletons.classList.remove('hidden');
+    step3Nav.classList.add('hidden');
+    step4Nav.classList.add('hidden');
+    verifySection.classList.add('hidden');
+    resetVerify();
+
+    $('#step1Nav').classList.remove('hidden');
+  }
+
+  function goToStep2() {
+    currentStep = 2;
+    updateStepIndicator(2);
+    dimPanel(panelRight);
+
+    /* Reset right panel */
+    evidenceContent.classList.add('hidden');
+    rightSkeletons.classList.remove('hidden');
+    step3Nav.classList.add('hidden');
+    step4Nav.classList.add('hidden');
+    verifySection.classList.add('hidden');
+    resetVerify();
+
+    /* Reset center chat but keep it active */
+    chatMessages.innerHTML = '';
+    chatMessages.appendChild(chatEmpty);
+    chatEmpty.classList.remove('hidden');
+    chatInput.value = '';
+    initStep2();
+  }
+
+  function goToStep3() {
+    currentStep = 3;
+    updateStepIndicator(3);
+    step3Nav.classList.remove('hidden');
+    step4Nav.classList.add('hidden');
+    verifySection.classList.add('hidden');
+    resetVerify();
+  }
+
+  function resetVerify() {
+    $('#verifyResult').classList.remove('visible');
+    $('#hashChain').classList.add('hidden');
+    $('#verifyProgress').classList.add('hidden');
+    $('#verifyProgressFill').style.width = '0%';
+    $('#btnVerify').disabled = false;
+  }
+
+  function escapeHtml(str) {
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  /* ── Init ─────────────────────────────────────────────────────────────── */
+  initStep1();
+
+})();
+</script>
 </body>
 </html>

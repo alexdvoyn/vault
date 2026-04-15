@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import List
 
 import httpx
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 _ROOT = Path(__file__).resolve().parents[3]
@@ -17,6 +17,7 @@ from packages.core.parsers import parse_document
 from apps.server.deps import get_retriever
 from apps.server.audit import log_event
 from apps.server.matter import ensure_matter_has_indexed_docs
+from apps.server.auth import require_role
 
 router = APIRouter()
 
@@ -91,21 +92,21 @@ def _parse_structured(raw: str) -> dict:
         lines = section.strip().splitlines()
         heading = lines[0].strip().lower()
         body = "\n".join(lines[1:]).strip()
-        if "summary" in heading:
+        bullets = [
+            line.lstrip("- ").strip() for line in body.splitlines() if line.strip()
+        ]
+        if heading in ("summary", "bullet summary"):
             result["summary"] = body
-        elif "risk" in heading:
-            result["key_risks"] = [
-                l.lstrip("- ").strip() for l in body.splitlines() if l.strip()
-            ]
-        elif "action" in heading:
-            result["action_items"] = [
-                l.lstrip("- ").strip() for l in body.splitlines() if l.strip()
-            ]
+        elif "risk" in heading or heading == "top changes":
+            result["key_risks"] = bullets
+        elif "action" in heading or heading in ("outstanding items", "outstanding"):
+            result["action_items"] = bullets
     return result
 
 
 @router.post("/summarise", response_model=SummariseResponse)
-async def summarise_file(req: SummariseRequest):
+async def summarise_file(req: SummariseRequest, token_payload: dict = Depends(require_role("user", "admin"))):
+    user = token_payload.get("username", "unknown")
     if not Path(req.file_path).exists():
         raise HTTPException(status_code=404, detail=f"File not found: {req.file_path}")
     try:
@@ -121,7 +122,7 @@ async def summarise_file(req: SummariseRequest):
 
     parsed = _parse_structured(raw)
     log_event(
-        user=req.user,
+        user=user,
         action="summarise",
         matter_id=req.matter_id,
         files=[req.file_path],
@@ -175,7 +176,8 @@ Documents:
 
 
 @router.post("/weekly-report", response_model=WeeklyReportResponse)
-async def weekly_report(req: WeeklyReportRequest):
+async def weekly_report(req: WeeklyReportRequest, token_payload: dict = Depends(require_role("user", "admin"))):
+    user = token_payload.get("username", "unknown")
     retriever = get_retriever()
     ensure_matter_has_indexed_docs(retriever, req.matter_id)
 
@@ -192,7 +194,7 @@ async def weekly_report(req: WeeklyReportRequest):
         raise HTTPException(status_code=502, detail=f"Ollama error: {exc}")
 
     parsed = _parse_structured(raw)
-    log_event(user=req.user, action="weekly_report", matter_id=req.matter_id, model=_MODEL)
+    log_event(user=user, action="weekly_report", matter_id=req.matter_id, model=_MODEL)
 
     return WeeklyReportResponse(
         bullet_summary=parsed.get("summary", "").splitlines() or [raw],
