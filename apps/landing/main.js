@@ -4,26 +4,13 @@
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var topbar = document.getElementById('topbar');
   var progressLine = document.getElementById('progressLine');
-  var heroShowcase = document.querySelector('[data-tilt]');
   var motionCloud = document.getElementById('motionCloud');
   var heroCycle = document.getElementById('heroCycle');
-  var cyclePhrases = (function () {
-    var initialPhrase = heroCycle ? heroCycle.textContent.trim() : 'in minutes, not months';
-    return [
-      initialPhrase,
-      'without cloud exposure',
-      'with proofs auditors trust',
-      'with local-first AI workflows'
-    ];
-  })();
+  var cyclePhrases = ['for DORA', 'for AML/CDD', 'for GDPR', 'for SOC 2'];
   // 22 dots keeps the hero lively without noticeable frame drops on modest laptops.
   var MOTION_DOT_COUNT = 22;
   var HERO_PHRASE_ANIMATION_MS = 500;
   var HERO_PHRASE_SWAP_DELAY_MS = HERO_PHRASE_ANIMATION_MS / 2;
-  var TILT_X_MULTIPLIER = 3.4;
-  var TILT_Y_MULTIPLIER = 4.2;
-  var TILT_X_MAX = 9;
-  var TILT_Y_MAX = 11;
 
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
@@ -77,42 +64,38 @@
     }
   }
 
-  if (heroShowcase && !prefersReducedMotion) {
-    var box = null;
-    var rafId = null;
-    var tiltX = 0;
-    var tiltY = 0;
+  // Dashboard typing animation
+  var dashTypedText = document.getElementById('dashTypedText');
+  var typingLines = [
+    'Finding: ICT risk management framework documented in\nict-policy-v3.pdf (Section 4.2, pp. 12–15).\n\n',
+    'Evidence: Risk register maps 23 controls to DORA Art. 6\nrequirements. Last review: 2024-11-14.\n\n',
+    'Citation: "All critical ICT systems undergo quarterly\nresilience testing per Board-approved schedule."\n— ict-policy-v3.pdf, §4.2.3'
+  ];
 
-    function cacheBox() {
-      box = heroShowcase.getBoundingClientRect();
-    }
+  if (dashTypedText && !prefersReducedMotion) {
+    var fullText = typingLines.join('');
+    var charIndex = 0;
+    var typingSpeed = 28;
 
-    function applyTilt() {
-      heroShowcase.style.transform =
-        'perspective(900px) rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) + 'deg)';
-      rafId = null;
-    }
-
-    cacheBox();
-    window.addEventListener('resize', cacheBox);
-
-    heroShowcase.addEventListener('pointerenter', cacheBox);
-    heroShowcase.addEventListener('pointermove', function (event) {
-      if (!box) cacheBox();
-      var px = ((event.clientX - box.left) / box.width - 0.5) * 2;
-      var py = ((event.clientY - box.top) / box.height - 0.5) * 2;
-      tiltX = clamp(-py * TILT_X_MULTIPLIER, -TILT_X_MAX, TILT_X_MAX);
-      tiltY = clamp(px * TILT_Y_MULTIPLIER, -TILT_Y_MAX, TILT_Y_MAX);
-      if (rafId === null) {
-        rafId = window.requestAnimationFrame(applyTilt);
+    function typeNext() {
+      if (charIndex < fullText.length) {
+        dashTypedText.textContent = fullText.slice(0, charIndex + 1);
+        charIndex += 1;
+        window.setTimeout(typeNext, typingSpeed);
+      } else {
+        // Loop: pause then restart
+        window.setTimeout(function () {
+          charIndex = 0;
+          dashTypedText.textContent = '';
+          typeNext();
+        }, 3000);
       }
-    });
+    }
 
-    heroShowcase.addEventListener('pointerleave', function () {
-      if (rafId !== null) window.cancelAnimationFrame(rafId);
-      heroShowcase.style.transform = '';
-      rafId = null;
-    });
+    // Start after a brief delay
+    window.setTimeout(typeNext, 800);
+  } else if (dashTypedText) {
+    dashTypedText.textContent = typingLines.join('');
   }
 
   var cycleIndex = 0;
