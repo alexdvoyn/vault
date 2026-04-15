@@ -542,7 +542,7 @@ ul {
 }
 
 .dash-typing-area {
-  font-family: 'Inter', monospace;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
   font-size: 0.68rem;
   line-height: 1.6;
   color: #c8d8f0;
@@ -571,7 +571,7 @@ ul {
 
 .dash-hash {
   font-size: 0.6rem;
-  font-family: 'Inter', monospace;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
   color: rgba(168, 183, 215, 0.5);
 }
 

@@ -67,7 +67,7 @@
   // Dashboard typing animation
   var dashTypedText = document.getElementById('dashTypedText');
   var typingLines = [
-    'Finding: ICT risk management framework documented in\nict-policy-v3.pdf (Section 4.2, pp. 12–15).\n\n',
+    'Finding: ICT risk management framework documented in\nict-policy-v3.pdf (Section 4.2, pp. 12-15).\n\n',
     'Evidence: Risk register maps 23 controls to DORA Art. 6\nrequirements. Last review: 2024-11-14.\n\n',
     'Citation: "All critical ICT systems undergo quarterly\nresilience testing per Board-approved schedule."\n— ict-policy-v3.pdf, §4.2.3'
   ];
