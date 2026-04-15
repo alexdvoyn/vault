@@ -26,6 +26,9 @@ const btnSummarise     = document.getElementById('btnSummarise');
 const btnWeeklyReport  = document.getElementById('btnWeeklyReport');
 const workflowResult   = document.getElementById('workflowResult');
 const auditList        = document.getElementById('auditList');
+const frameworkSelect  = document.getElementById('frameworkSelect');
+
+let selectedFrameworkId = '';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -192,7 +195,7 @@ async function refreshFileList() {
     const files = await apiFetch(`/index/files?matter_id=${encodeURIComponent(matterId)}`);
     fileList.innerHTML = '';
     if (!files.length) {
-      fileList.innerHTML = '<li class="file-list-empty">No files indexed yet.</li>';
+      fileList.innerHTML = '<li class="file-list-empty"><div class="empty-state"><div class="empty-state-icon">📁</div><div class="empty-state-text">No files indexed yet.<br>Enter a matter ID and folder path above, then click <strong>Index Folder</strong>.</div><div class="empty-state-arrow">↑</div></div></li>';
       return;
     }
     files.forEach(f => {
@@ -255,7 +258,12 @@ function addUserMessage(text) {
 function addThinking() {
   const el = document.createElement('div');
   el.className = 'message message-assistant';
-  el.innerHTML = `<div class="thinking"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+  el.innerHTML = `<div class="thinking"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`
+    + `<div class="skeleton" style="padding:12px 14px;margin-top:6px;">`
+    + `<div class="skeleton-line skeleton"></div>`
+    + `<div class="skeleton-line skeleton"></div>`
+    + `<div class="skeleton-line skeleton"></div>`
+    + `</div>`;
   chatMessages.appendChild(el);
   chatMessages.scrollTop = chatMessages.scrollHeight;
   return el;
@@ -399,6 +407,27 @@ btnExportLog.addEventListener('click', async () => {
 
 // Refresh audit on startup
 refreshAuditLog();
+
+// ── Framework selector ────────────────────────────────────────────────────────
+
+async function loadFrameworks() {
+  try {
+    const frameworks = await apiFetch('/controls/frameworks');
+    frameworks.forEach(fw => {
+      const opt = document.createElement('option');
+      opt.value = fw.framework_id;
+      opt.textContent = fw.name;
+      frameworkSelect.appendChild(opt);
+    });
+  } catch { /* API may not be available – fail gracefully */ }
+}
+
+frameworkSelect.addEventListener('change', () => {
+  selectedFrameworkId = frameworkSelect.value;
+});
+
+loadFrameworks();
+
 ensureAuthToken().then((token) => {
   if (!token) {
     setStatus('Authentication required', 'error');
