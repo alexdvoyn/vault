@@ -7,7 +7,36 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-import fcntl
+try:
+    import fcntl  # Unix
+except ImportError:
+    fcntl = None  # type: ignore[assignment]
+
+try:
+    import msvcrt  # Windows
+except ImportError:
+    msvcrt = None  # type: ignore[assignment]
+
+
+def _lock_file(fh, exclusive: bool = True) -> None:
+    """Acquire an advisory file lock (cross-platform)."""
+    if fcntl is not None:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH)
+    elif msvcrt is not None:
+        # msvcrt.locking requires the file position at byte 0 for whole-file lock
+        msvcrt.locking(fh.fileno(), msvcrt.LK_LOCK, 1)
+    # If neither is available, proceed without locking (single-process fallback).
+
+
+def _unlock_file(fh) -> None:
+    """Release an advisory file lock (cross-platform)."""
+    if fcntl is not None:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+    elif msvcrt is not None:
+        try:
+            msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+        except OSError:
+            pass
 
 _AUDIT_PATH = Path(os.getenv("AUDIT_LOG_PATH", "./data/audit.log"))
 _DEFAULT_MODEL = "llama3"
@@ -92,7 +121,7 @@ def log_event(
         # Single-host advisory lock to serialize read+append writes.
         # This relies on cooperating processes and does not protect against
         # non-cooperating writers or multi-host concurrent writes.
-        fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+        _lock_file(fh, exclusive=True)
         try:
             fh.seek(0)
             lines = fh.readlines()
@@ -112,7 +141,7 @@ def log_event(
             fh.flush()
             os.fsync(fh.fileno())
         finally:
-            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+            _unlock_file(fh)
 
 
 def verify_chain() -> dict:
@@ -121,7 +150,7 @@ def verify_chain() -> dict:
 
     prev_hash: str | None = None
     with _AUDIT_PATH.open("r", encoding="utf-8") as fh:
-        fcntl.flock(fh.fileno(), fcntl.LOCK_SH)
+        _lock_file(fh, exclusive=False)
         try:
             for line_num, raw_line in enumerate(fh, start=1):
                 line = raw_line.strip()
@@ -158,7 +187,7 @@ def verify_chain() -> dict:
 
                 prev_hash = stored_hash
         finally:
-            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+            _unlock_file(fh)
 
     return {"status": "ok", "first_bad_line": None}
 
