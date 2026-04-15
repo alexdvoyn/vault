@@ -93,7 +93,7 @@ def _parse_structured(raw: str) -> dict:
         heading = lines[0].strip().lower()
         body = "\n".join(lines[1:]).strip()
         bullets = [
-            l.lstrip("- ").strip() for l in body.splitlines() if l.strip()
+            line.lstrip("- ").strip() for line in body.splitlines() if line.strip()
         ]
         if heading in ("summary", "bullet summary"):
             result["summary"] = body
