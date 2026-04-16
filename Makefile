@@ -1,4 +1,4 @@
-.PHONY: setup dev landing test lint clean
+.PHONY: setup dev landing desktop desktop-dist test lint clean
 
 PYTHON := python3
 VENV   := .venv
@@ -33,6 +33,18 @@ dev:
 landing:
 	@echo "→ Serving landing page on http://localhost:3000"
 	$(PYTHON) -m http.server 3000 --directory apps/landing
+
+# ── Desktop app (Electron wrapper) ────────────────────────────────────────────
+desktop:
+	@echo "→ Building backend + frontend for desktop and launching Electron"
+	cd apps/desktop && npm install
+	cd apps/desktop && npm run build
+	cd apps/desktop && npm run start
+
+desktop-dist:
+	@echo "→ Building macOS DMG via Electron Builder"
+	cd apps/desktop && npm install
+	cd apps/desktop && npm run dist
 
 # ── Tests ─────────────────────────────────────────────────────────────────────
 test:

@@ -1,0 +1,47 @@
+{
+  "name": "lemonvault-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LemonVault desktop wrapper and macOS packaging",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build:frontend": "npm --prefix ../web run build",
+    "build:backend": "bash ./scripts/build-backend.sh",
+    "build": "npm run build:frontend && npm run build:backend",
+    "dist": "npm run build && electron-builder --mac dmg"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.lemonvault.app",
+    "productName": "LemonVault",
+    "files": [
+      "main.cjs",
+      "preload.cjs"
+    ],
+    "extraResources": [
+      {
+        "from": "../web/dist",
+        "to": "web-dist"
+      },
+      {
+        "from": "../server/dist/lemonvault-backend",
+        "to": "backend/lemonvault-backend"
+      },
+      {
+        "from": "../../.env.example",
+        "to": "config/.env.example"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.business",
+      "target": [
+        "dmg"
+      ],
+      "artifactName": "LemonVault-${version}.${ext}"
+    }
+  }
+}

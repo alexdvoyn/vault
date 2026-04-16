@@ -3,7 +3,18 @@
  * Handles: indexing, chat/RAG queries, workflows, audit log UI.
  */
 
-const API = '/api';
+function resolveApiBase() {
+  const desktopApiBase = window?.lemonVaultDesktop?.apiBase;
+  if (desktopApiBase) {
+    return desktopApiBase.replace(/\/+$/, '');
+  }
+  if (window.location.protocol === 'file:') {
+    return 'http://127.0.0.1:8000';
+  }
+  return '';
+}
+
+const API = `${resolveApiBase()}/api`;
 const DEV_TOKEN_STORAGE_KEY = 'vault_demo_token';
 let authToken = null;
 let authInitPromise = null;

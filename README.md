@@ -68,6 +68,62 @@ a valid bearer token before using demo actions.
 
 ---
 
+## Stage 1: Open demo like an app on your own Mac
+
+1. Start the project:
+
+   ```bash
+   cd /home/runner/work/vault/vault
+   make setup
+   make dev
+   ```
+
+2. Open `http://localhost:5173` in Chrome or Edge.
+3. Install it as an app:
+   - **Chrome**: *More tools → Create shortcut… → Open as window*
+   - **Edge**: *Apps → Install this site as an app*
+
+This gives you a dock/applications launcher experience for local demo use.
+
+---
+
+## Stage 2: Build a downloadable macOS app (.dmg)
+
+Use this when you want to distribute LemonVault as installable software.
+
+### Build locally
+
+```bash
+cd /home/runner/work/vault/vault
+make setup
+make desktop-dist
+```
+
+What this does:
+- Builds frontend production assets (`apps/web/dist`)
+- Bundles backend into a standalone executable with PyInstaller (`apps/server/dist/lemonvault-backend`)
+- Wraps both inside Electron and creates a macOS DMG (`apps/desktop/dist`)
+
+### Run desktop app locally (without DMG)
+
+```bash
+cd /home/runner/work/vault/vault
+make desktop
+```
+
+### Code signing for macOS distribution
+
+`electron-builder` supports signing/notarization when Apple credentials are available
+in environment variables. For unsigned local testing, `make desktop-dist` is enough.
+
+### Publish as downloadable software
+
+1. Build DMG via `make desktop-dist`
+2. Create a GitHub Release
+3. Upload `apps/desktop/dist/LemonVault-<version>.dmg` as a release asset
+
+---
+
 ## Landing page (local preview)
 
 ```bash
@@ -305,3 +361,21 @@ curl -X POST http://localhost:8000/api/posture/report \
 - No authentication layer in MVP; add an API key / SSO layer before LAN deployment.
 - Vector store is FAISS (in-process, single-node); replace with ChromaDB or pgvector for multi-node.
 - Audit logs are append-only flat JSON lines; route to a SIEM for production use.
+
+---
+
+## Desktop installer prerequisites (important)
+
+The desktop app still depends on local Ollama models.
+
+After users install LemonVault:
+
+1. Install Ollama (`brew install ollama` or official installer)
+2. Pull required models:
+
+   ```bash
+   ollama pull llama3
+   ollama pull nomic-embed-text
+   ```
+
+3. Launch LemonVault app
