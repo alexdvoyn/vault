@@ -1290,12 +1290,14 @@ details p {
   transform: translate3d(0, 0, 0);
 }
 
-/* Staggered reveal for cards */
-.card.fx-reveal:nth-child(2) { transition-delay: 0.08s; }
-.card.fx-reveal:nth-child(3) { transition-delay: 0.16s; }
-.card.fx-reveal:nth-child(4) { transition-delay: 0.24s; }
-.card.fx-reveal:nth-child(5) { transition-delay: 0.32s; }
-.card.fx-reveal:nth-child(6) { transition-delay: 0.4s; }
+/* Staggered reveal for cards — disabled with reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .card.fx-reveal:nth-child(2) { transition-delay: 0.08s; }
+  .card.fx-reveal:nth-child(3) { transition-delay: 0.16s; }
+  .card.fx-reveal:nth-child(4) { transition-delay: 0.24s; }
+  .card.fx-reveal:nth-child(5) { transition-delay: 0.32s; }
+  .card.fx-reveal:nth-child(6) { transition-delay: 0.4s; }
+}
 
 [data-parallax] {
   transform: translate3d(0, var(--parallax-y, 0), 0);

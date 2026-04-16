@@ -7,7 +7,7 @@
   var motionCloud = document.getElementById('motionCloud');
   var heroCycle = document.getElementById('heroCycle');
   var cyclePhrases = ['for DORA', 'for AML/CDD', 'for GDPR', 'for SOC 2'];
-  var MOTION_DOT_COUNT = 30;
+  var MOTION_DOT_COUNT = 24;
   var HERO_PHRASE_ANIMATION_MS = 550;
   var HERO_PHRASE_SWAP_DELAY_MS = HERO_PHRASE_ANIMATION_MS / 2;
 
