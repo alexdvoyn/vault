@@ -73,7 +73,7 @@ a valid bearer token before using demo actions.
 1. Start the project:
 
    ```bash
-   cd /home/runner/work/vault/vault
+   cd <project-root>
    make setup
    make dev
    ```
@@ -94,7 +94,7 @@ Use this when you want to distribute LemonVault as installable software.
 ### Build locally
 
 ```bash
-cd /home/runner/work/vault/vault
+cd <project-root>
 make setup
 make desktop-dist
 ```
@@ -107,7 +107,7 @@ What this does:
 ### Run desktop app locally (without DMG)
 
 ```bash
-cd /home/runner/work/vault/vault
+cd <project-root>
 make desktop
 ```
 
