@@ -1,7 +1,21 @@
-# LemonVault – Private AI for Compliance Evidence Generation
+# LemonVault – Continuous Compliance Posture Intelligence
 
-> On-premises AI knowledge platform for regulated industries.  
-> All processing happens locally — no cloud, no data leakage.
+> On-premises AI compliance platform for regulated industries.  
+> Continuous posture scoring · drift detection · evidence generation · all local.
+
+---
+
+## What is LemonVault?
+
+LemonVault is the first on-premises AI platform that gives regulated businesses a **continuous, evidence-verified compliance posture score** — so they always know where they stand, not just when auditors show up.
+
+### Core Capabilities
+
+- **PostureIQ™** — Continuous AI-driven compliance posture scoring across every control
+- **DriftGuard™** — Real-time control drift detection and alerting
+- **EvidenceChain™** — Tamper-evident, SHA-256 chained evidence trail
+- **Evidence Packs** — Audit-ready evidence generation with source-level citations
+- **Zero cloud exposure** — All processing happens locally with local LLMs
 
 ---
 
@@ -102,6 +116,7 @@ cp .env.example .env
 | `ENABLE_OCR` | `false` | Enable OCR fallback for PDFs when extracted text is empty/near-empty |
 | `OCR_DPI` | `300` | DPI for PDF page rendering used by OCR fallback |
 | `OCR_LANG` | `eng` | Tesseract OCR language(s), e.g. `eng` or `eng+deu` |
+| `POSTURE_STORE_PATH` | `./data/posture` | Directory for posture snapshot persistence |
 
 > **LAN Warning**: Setting `BIND_HOST=0.0.0.0` exposes the API on your  
 > local network. Ensure your firewall rules are appropriate and consider  
@@ -158,6 +173,95 @@ Response:
 
 ---
 
+## Continuous Compliance Posture Engine
+
+The Posture Engine continuously assesses your compliance posture against
+indexed documents, producing per-control scores, findings, gaps, and
+drift alerts.
+
+### Posture assessment
+
+Run a full posture assessment for a matter against a compliance framework:
+
+```bash
+curl -X POST http://localhost:8000/api/posture/assess \
+  -H "Authorization: ******" \
+  -H "Content-Type: application/json" \
+  -d '{"matter_id":"matter-1","framework_id":"dora-2025"}'
+```
+
+Response includes:
+- `overall_score` (0.0 – 1.0) and `overall_status`
+- Per-control `control_scores[]` with `status`, `score`, `finding`, `gaps`, `recommendations`
+- `drift_alerts[]` showing changes from the previous snapshot
+- `snapshot_id` for future reference
+
+### Posture history
+
+Track posture over time:
+
+```bash
+curl "http://localhost:8000/api/posture/history?matter_id=matter-1&framework_id=dora-2025" \
+  -H "Authorization: ******"
+```
+
+### Drift detection
+
+Compare two snapshots to see what changed:
+
+```bash
+curl -X POST http://localhost:8000/api/posture/drift \
+  -H "Authorization: ******" \
+  -H "Content-Type: application/json" \
+  -d '{"matter_id":"matter-1","framework_id":"dora-2025"}'
+```
+
+Drift types: `score_decrease`, `evidence_expired`, `new_gap`, `status_degraded`.
+
+### Posture dashboard
+
+Get a multi-framework posture overview with trend data:
+
+```bash
+curl "http://localhost:8000/api/posture/dashboard?matter_id=matter-1" \
+  -H "Authorization: ******"
+```
+
+### Evidence freshness rules
+
+Configure how long different evidence types remain valid:
+
+```bash
+# Add a rule
+curl -X POST http://localhost:8000/api/posture/freshness-rules \
+  -H "Authorization: ******" \
+  -H "Content-Type: application/json" \
+  -d '{"evidence_type":"penetration_test","max_age_days":365,"framework_id":"*"}'
+
+# List all rules
+curl http://localhost:8000/api/posture/freshness-rules \
+  -H "Authorization: ******"
+```
+
+### Posture report export
+
+Export a posture snapshot as a Markdown report:
+
+```bash
+curl -X POST http://localhost:8000/api/posture/report \
+  -H "Authorization: ******" \
+  -H "Content-Type: application/json" \
+  -d '{"matter_id":"matter-1","snapshot_id":"<snapshot-id>"}'
+```
+
+### Posture configuration
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `POSTURE_STORE_PATH` | `./data/posture` | Directory for posture snapshot storage |
+
+---
+
 ## Repo structure
 
 ```
@@ -165,9 +269,25 @@ Response:
 ├── apps/
 │   ├── landing/          # Static marketing site (GitHub Pages)
 │   ├── server/           # FastAPI backend
+│   │   └── routers/
+│   │       ├── posture.py    # Posture engine API
+│   │       ├── evidence.py   # Evidence pack generation
+│   │       ├── controls.py   # Compliance frameworks
+│   │       ├── query.py      # RAG query
+│   │       ├── index.py      # Document indexing
+│   │       ├── workflows.py  # Summarization & reports
+│   │       └── audit.py      # Audit log
 │   └── web/              # Demo app frontend (Vite + vanilla JS)
 ├── packages/
-│   └── core/             # RAG engine, parsers, vector store, chunker
+│   └── core/             # RAG engine, parsers, vector store, posture models
+│       ├── posture.py        # PostureScore, PostureSnapshot, DriftAlert, PostureStore
+│       ├── posture_engine.py # Assessment engine, drift detection, report rendering
+│       ├── controls.py       # Control framework data structures
+│       ├── frameworks/       # DORA, AML/CDD framework definitions
+│       ├── retriever.py      # RAG retriever with citations
+│       ├── vectorstore.py    # FAISS vector store
+│       ├── chunker.py        # Text chunking
+│       └── parsers.py        # Document parsing (PDF, DOCX, TXT, MD)
 ├── data/                 # Local artifacts (gitignored)
 ├── scripts/              # Helper scripts
 ├── .env.example

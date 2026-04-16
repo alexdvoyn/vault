@@ -22,6 +22,7 @@ from .routers import workflows as wf_router
 from .routers import audit as audit_router
 from .routers import evidence as evidence_router  # noqa: E402
 from .routers import controls as controls_router
+from .routers import posture as posture_router
 
 app = FastAPI(
     title="LemonVault API",
@@ -78,6 +79,12 @@ app.include_router(
     prefix="/api/audit",
     tags=["Audit"],
     dependencies=[Depends(require_role("admin"))],
+)
+app.include_router(
+    posture_router.router,
+    prefix="/api/posture",
+    tags=["Posture"],
+    dependencies=[Depends(require_role("readonly"))],
 )
 
 
