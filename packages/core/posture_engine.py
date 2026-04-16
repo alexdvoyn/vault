@@ -5,11 +5,11 @@ framework against documents indexed for a given matter, producing a
 PostureSnapshot with per-control scores, drift alerts, and freshness
 tracking.
 """
+
 from __future__ import annotations
 
 import json
 import os
-import re
 from typing import List
 from uuid import uuid4
 
@@ -17,8 +17,6 @@ import httpx
 
 from packages.core.controls import ControlFramework
 from packages.core.posture import (
-    DriftAlert,
-    FreshnessRule,
     PostureScore,
     PostureSnapshot,
     PostureStore,
@@ -265,7 +263,7 @@ _STATUS_BADGE = {
 def render_posture_report(snapshot: PostureSnapshot) -> str:
     """Render a PostureSnapshot as a Markdown posture report."""
     lines: list[str] = [
-        f"# Compliance Posture Report",
+        "# Compliance Posture Report",
         "",
         f"- **Framework:** {snapshot.framework_id}",
         f"- **Matter:** {snapshot.matter_id}",
@@ -277,8 +275,8 @@ def render_posture_report(snapshot: PostureSnapshot) -> str:
         "",
         "## Summary",
         "",
-        f"| Metric | Count |",
-        f"| --- | ---: |",
+        "| Metric | Count |",
+        "| --- | ---: |",
         f"| Total Controls | {snapshot.total_controls} |",
         f"| Compliant | {snapshot.compliant_count} |",
         f"| Partial | {snapshot.partial_count} |",
@@ -289,12 +287,14 @@ def render_posture_report(snapshot: PostureSnapshot) -> str:
 
     # Drift alerts
     if snapshot.drift_alerts:
-        lines.extend([
-            "## Drift Alerts",
-            "",
-            "| Control | Type | Previous | Current | Action |",
-            "| --- | --- | --- | --- | --- |",
-        ])
+        lines.extend(
+            [
+                "## Drift Alerts",
+                "",
+                "| Control | Type | Previous | Current | Action |",
+                "| --- | --- | --- | --- | --- |",
+            ]
+        )
         for da in snapshot.drift_alerts:
             lines.append(
                 f"| {da.control_id} | {da.drift_type} | "
@@ -314,15 +314,17 @@ def render_posture_report(snapshot: PostureSnapshot) -> str:
         elif cs.drift_from_previous < 0:
             drift_indicator = f" ↓ {cs.drift_from_previous:.0%}"
 
-        lines.extend([
-            f"### {cs.control_id}",
-            "",
-            f"**Status:** {badge} | **Score:** {cs.score:.0%} | "
-            f"**Confidence:** {cs.confidence:.0%}{drift_indicator}",
-            "",
-            f"**Finding:** {cs.finding}",
-            "",
-        ])
+        lines.extend(
+            [
+                f"### {cs.control_id}",
+                "",
+                f"**Status:** {badge} | **Score:** {cs.score:.0%} | "
+                f"**Confidence:** {cs.confidence:.0%}{drift_indicator}",
+                "",
+                f"**Finding:** {cs.finding}",
+                "",
+            ]
+        )
         if cs.gaps:
             lines.append("**Gaps:**")
             for g in cs.gaps:
@@ -340,8 +342,10 @@ def render_posture_report(snapshot: PostureSnapshot) -> str:
             lines.append("")
 
     # Footer
-    lines.extend([
-        "---",
-        f"Integrity Hash: `{snapshot.audit_hash or 'unavailable'}`",
-    ])
+    lines.extend(
+        [
+            "---",
+            f"Integrity Hash: `{snapshot.audit_hash or 'unavailable'}`",
+        ]
+    )
     return "\n".join(lines)

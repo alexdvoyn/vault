@@ -4,6 +4,7 @@ Provides PostureScore, PostureSnapshot, DriftAlert, and FreshnessRule
 data structures, plus a JSONL-backed PostureStore for local persistence
 with tamper-evident hashing.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -20,9 +21,7 @@ from uuid import uuid4
 # Enums / type aliases
 # ---------------------------------------------------------------------------
 
-PostureStatus = Literal[
-    "compliant", "partial", "gap", "stale", "not_assessed"
-]
+PostureStatus = Literal["compliant", "partial", "gap", "stale", "not_assessed"]
 
 DriftType = Literal[
     "score_decrease",
@@ -41,9 +40,9 @@ DriftType = Literal[
 class FreshnessRule:
     """Configurable TTL for a category of evidence."""
 
-    evidence_type: str          # e.g. "penetration_test", "board_minutes"
-    max_age_days: int           # evidence becomes stale after this many days
-    framework_id: str           # which framework the rule applies to ("*" = all)
+    evidence_type: str  # e.g. "penetration_test", "board_minutes"
+    max_age_days: int  # evidence becomes stale after this many days
+    framework_id: str  # which framework the rule applies to ("*" = all)
     control_ids: List[str] = field(default_factory=list)  # empty = all controls
 
 
@@ -54,12 +53,12 @@ class PostureScore:
     framework_id: str
     control_id: str
     matter_id: str
-    score: float                              # 0.0 – 1.0
+    score: float  # 0.0 – 1.0
     status: PostureStatus
     evidence_refs: List[str] = field(default_factory=list)
-    assessed_at: str = ""                     # RFC-3339 UTC
+    assessed_at: str = ""  # RFC-3339 UTC
     drift_from_previous: float = 0.0
-    freshness_expiry: str | None = None       # RFC-3339 UTC, or None
+    freshness_expiry: str | None = None  # RFC-3339 UTC, or None
     confidence: float = 0.0
     finding: str = ""
     gaps: List[str] = field(default_factory=list)
@@ -89,8 +88,8 @@ class PostureSnapshot:
     snapshot_id: str
     framework_id: str
     matter_id: str
-    captured_at: str                          # RFC-3339 UTC
-    overall_score: float                      # 0.0 – 1.0
+    captured_at: str  # RFC-3339 UTC
+    overall_score: float  # 0.0 – 1.0
     overall_status: PostureStatus
     control_scores: List[PostureScore] = field(default_factory=list)
     drift_alerts: List[DriftAlert] = field(default_factory=list)
@@ -219,7 +218,9 @@ def detect_drift(
                     current_score=cur.score,
                     root_cause=f"Score dropped from {prev.score:.2f} to {cur.score:.2f}; "
                     f"status changed from {prev.status} to {cur.status}.",
-                    recommended_action=_drift_recommendation(drift_type, cur.control_id),
+                    recommended_action=_drift_recommendation(
+                        drift_type, cur.control_id
+                    ),
                     created_at=now,
                 )
             )
@@ -408,12 +409,8 @@ def _snapshot_to_dict(s: PostureSnapshot) -> dict:
 
 
 def _dict_to_snapshot(d: dict) -> PostureSnapshot:
-    control_scores = [
-        PostureScore(**cs) for cs in d.get("control_scores", [])
-    ]
-    drift_alerts = [
-        DriftAlert(**da) for da in d.get("drift_alerts", [])
-    ]
+    control_scores = [PostureScore(**cs) for cs in d.get("control_scores", [])]
+    drift_alerts = [DriftAlert(**da) for da in d.get("drift_alerts", [])]
     return PostureSnapshot(
         snapshot_id=d["snapshot_id"],
         framework_id=d["framework_id"],
@@ -435,5 +432,7 @@ def _dict_to_snapshot(d: dict) -> PostureSnapshot:
 
 def _hash_dict(data: dict) -> str:
     """SHA-256 of the canonical JSON representation."""
-    canonical = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    canonical = json.dumps(
+        data, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()

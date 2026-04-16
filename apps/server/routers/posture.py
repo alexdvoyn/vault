@@ -1,11 +1,12 @@
 """Posture router: continuous compliance posture assessment, history, drift, and reporting."""
+
 from __future__ import annotations
 
 import os
 import sys
 from dataclasses import asdict
 from pathlib import Path
-from typing import List, Literal
+from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response
@@ -14,24 +15,20 @@ from pydantic import BaseModel
 _ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(_ROOT))
 
-from apps.server.audit import log_event, read_log
-from apps.server.auth import require_role
-from apps.server.deps import get_retriever
-from apps.server.matter import ensure_matter_has_indexed_docs
-from packages.core.frameworks import list_frameworks, load_framework
-from packages.core.posture import (
-    DriftAlert,
+from apps.server.audit import log_event  # noqa: E402
+from apps.server.auth import require_role  # noqa: E402
+from apps.server.deps import get_retriever  # noqa: E402
+from apps.server.matter import ensure_matter_has_indexed_docs  # noqa: E402
+from packages.core.frameworks import list_frameworks, load_framework  # noqa: E402
+from packages.core.posture import (  # noqa: E402
     FreshnessRule,
-    PostureScore,
     PostureSnapshot,
     PostureStore,
     detect_drift,
-    utc_rfc3339,
 )
-from packages.core.posture_engine import (
+from packages.core.posture_engine import (  # noqa: E402
     assess_framework,
     render_posture_report,
-    _call_ollama,
 )
 
 router = APIRouter()
@@ -114,28 +111,6 @@ class PostureSnapshotSummary(BaseModel):
     drift_alert_count: int
 
 
-class PostureDashboard(BaseModel):
-    matter_id: str
-    frameworks: List[PostureDashboardFramework]
-
-
-class PostureDashboardFramework(BaseModel):
-    framework_id: str
-    framework_name: str
-    latest_score: float | None
-    latest_status: str | None
-    latest_snapshot_id: str | None
-    latest_captured_at: str | None
-    total_controls: int
-    compliant_count: int
-    partial_count: int
-    gap_count: int
-    stale_count: int
-    drift_alert_count: int
-    trend: List[PostureTrendPoint]
-
-
-# Fix forward reference issue – redefine PostureDashboard after its dependency
 class PostureTrendPoint(BaseModel):
     captured_at: str
     overall_score: float
@@ -215,12 +190,8 @@ def _snapshot_to_out(s: PostureSnapshot) -> PostureSnapshotOut:
         stale_count=s.stale_count,
         model=s.model,
         audit_hash=s.audit_hash,
-        control_scores=[
-            PostureScoreOut(**asdict(cs)) for cs in s.control_scores
-        ],
-        drift_alerts=[
-            DriftAlertOut(**asdict(da)) for da in s.drift_alerts
-        ],
+        control_scores=[PostureScoreOut(**asdict(cs)) for cs in s.control_scores],
+        drift_alerts=[DriftAlertOut(**asdict(da)) for da in s.drift_alerts],
     )
 
 
@@ -322,7 +293,9 @@ async def compute_drift(req: PostureDriftRequest):
         snap_a = store.get_snapshot(req.snapshot_id_a)
         snap_b = store.get_snapshot(req.snapshot_id_b)
         if not snap_a or not snap_b:
-            raise HTTPException(status_code=404, detail="One or both snapshots not found.")
+            raise HTTPException(
+                status_code=404, detail="One or both snapshots not found."
+            )
     else:
         snaps = store.list_snapshots(req.matter_id, req.framework_id, limit=2)
         if len(snaps) < 2:
@@ -350,9 +323,7 @@ async def posture_dashboard(matter_id: str):
     frameworks_data: List[PostureDashboardFramework] = []
 
     for fw_summary in list_frameworks():
-        snaps = store.list_snapshots(
-            matter_id, fw_summary.framework_id, limit=10
-        )
+        snaps = store.list_snapshots(matter_id, fw_summary.framework_id, limit=10)
         if snaps:
             latest = snaps[0]
             trend = [
