@@ -4,9 +4,9 @@
  */
 
 function resolveApiBase() {
-  const desktopApiBase = window?.lemonVaultDesktop?.apiBase;
-  if (desktopApiBase) {
-    return desktopApiBase.replace(/\/+$/, '');
+  const injectedApiBase = window?.lemonVaultDesktop?.apiBase;
+  if (injectedApiBase) {
+    return injectedApiBase.replace(/\/+$/, '');
   }
   if (window.location.protocol === 'file:') {
     return 'http://127.0.0.1:8000';

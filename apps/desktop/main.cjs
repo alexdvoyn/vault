@@ -74,6 +74,7 @@ function startBackend() {
   backendProcess.on('exit', (code) => {
     if (!app.isQuitting && code !== 0) {
       dialog.showErrorBox('LemonVault backend stopped', `Backend exited with code ${code}.`);
+      app.quit();
     }
   });
 }

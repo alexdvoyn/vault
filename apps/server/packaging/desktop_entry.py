@@ -7,7 +7,14 @@ from pathlib import Path
 
 import uvicorn
 
-_ROOT = Path(__file__).resolve().parents[3]
+def _find_repo_root(start: Path) -> Path:
+    for parent in start.parents:
+        if (parent / "apps").is_dir() and (parent / "packages").is_dir():
+            return parent
+    raise RuntimeError("Could not locate repository root for LemonVault desktop backend.")
+
+
+_ROOT = _find_repo_root(Path(__file__).resolve())
 sys.path.insert(0, str(_ROOT))
 os.chdir(_ROOT)
 
