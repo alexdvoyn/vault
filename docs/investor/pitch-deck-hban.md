@@ -1,6 +1,6 @@
 # LemonVault — Pitch Deck
 
-## Prepared for Huntington Bancshares Incorporated (HBAN)
+## Prepared for HBAN (Halo Business Angel Network)
 
 **Confidential — April 2026**
 
@@ -15,9 +15,9 @@ Regulated financial institutions spend **thousands of hours per year** gathering
 | Evidence is scattered across file shares, emails, and ticketing systems | Auditors wait; compliance teams burn out |
 | Posture is measured quarterly (at best) — not continuously | Drift goes undetected between review cycles |
 | Cloud-based AI tools raise data-sovereignty and third-party risk concerns | Regulated entities can't send sensitive documents to SaaS APIs |
-| Manual processes don't scale through M&A integrations | Each acquisition (e.g., Cadence, Veritex) multiplies the compliance surface |
+| No single platform connects evidence to controls automatically | Compliance officers manually map documents to regulatory requirements |
 
-**For a $225 B-asset institution integrating two major acquisitions simultaneously, the cost of compliance friction is measured in tens of millions of dollars and hundreds of FTEs.**
+**Banks, payment firms, and investment companies spend €50–120 M per year on compliance — and still get caught off guard by examiners.**
 
 ---
 
@@ -36,19 +36,20 @@ LemonVault replaces periodic, manual compliance assessments with **always-on, AI
 | **EvidenceChain™** | Tamper-evident, SHA-256 hash-chained evidence trail — immutable and auditor-ready |
 | **RegRadar™** | Regulatory change impact mapping — when frameworks update, see exactly which controls are affected |
 | **ExamReady™** | AI regulatory examination simulator — stress-test your evidence base before the examiner does |
-| **Zero Cloud Exposure** | All AI processing, document indexing, and scoring happens locally on your infrastructure |
+| **Zero Cloud Exposure** | All AI processing, document indexing, and scoring happens locally on the customer's infrastructure |
 
 ---
 
-## 3 · Why Now — Tailwinds for HBAN
+## 3 · Why Now
 
-Huntington is in a unique moment of strategic transformation:
+Four forces are converging to create a massive market opportunity:
 
-- **$225 B in assets** and growing rapidly through the Cadence Bank and Veritex Holdings integrations
-- **10–11% core expense growth** planned for 2026, with significant compliance and integration technology spend
-- **Alloy Partners venture studio** launched to accelerate fintech innovation — LemonVault fits squarely in this thesis
-- **Regulatory complexity multiplied** — each acquisition adds frameworks, jurisdictions, and control surfaces that must be monitored continuously
-- **$200 M/year in targeted cost synergies** from Cadence alone — compliance automation is a direct lever
+1. **Regulatory intensity is accelerating** — DORA came into force in January 2025, CBI expectations are tightening, and MiCA is reshaping digital asset compliance. Firms are overwhelmed.
+2. **AI is ready for on-premises deployment** — Open-source LLMs (Llama 3, Mistral) now run locally on standard hardware, eliminating the cloud dependency that blocked AI adoption in regulated environments.
+3. **Data sovereignty is non-negotiable** — Post-Schrems II, GDPR enforcement, and CBI expectations mean regulated firms cannot send compliance data to third-party cloud AI. LemonVault is the only solution that keeps everything local.
+4. **Legacy GRC is failing** — Incumbent tools (ServiceNow GRC, Archer, MetricStream) are expensive, slow to deploy, and provide no AI-driven analysis. They produce static checklists, not continuous intelligence.
+
+**There is no on-premises AI compliance platform on the market today. LemonVault is first to market.**
 
 ---
 
@@ -56,7 +57,7 @@ Huntington is in a unique moment of strategic transformation:
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│                   YOUR INFRASTRUCTURE                  │
+│                 CUSTOMER INFRASTRUCTURE                │
 │                                                        │
 │  ┌──────────┐    ┌──────────────┐    ┌──────────────┐  │
 │  │ Policies │───▶│  LemonVault  │───▶│ Posture      │  │
@@ -72,8 +73,8 @@ Huntington is in a unique moment of strategic transformation:
 
 ### Three Steps to Continuous Compliance
 
-1. **Index** — Ingest policies, procedures, evidence files. Everything stays local.
-2. **Assess** — AI evaluates every control against your evidence. Per-control scores, findings, gaps, and recommendations.
+1. **Index** — Ingest policies, procedures, and evidence files. Everything stays local.
+2. **Assess** — AI evaluates every control against the evidence. Per-control scores, findings, gaps, and recommendations.
 3. **Monitor** — Track posture changes over time. Get alerts when controls degrade, evidence expires, or new gaps emerge.
 
 ---
@@ -95,11 +96,11 @@ Huntington is in a unique moment of strategic transformation:
 
 ## 6 · Frameworks Supported
 
-- **DORA** — Digital Operational Resilience Act (14 controls)
-- **AML / CDD** — Ireland CJA 2010 & CBI Expectations (10 controls)
-- **GDPR** — General Data Protection Regulation
-- **Custom Controls** — Define any framework your team requires
-- **Roadmap:** SOX, Basel III/IV, FFIEC, state-specific US banking regulations
+- **DORA** — Digital Operational Resilience Act (14 controls) — *live*
+- **AML / CDD** — Ireland CJA 2010 & CBI Expectations (10 controls) — *live*
+- **GDPR** — General Data Protection Regulation — *in development*
+- **Custom Controls** — Define any framework your institution requires
+- **Roadmap:** MiCA, PSD2/PSR, SOX, Basel III/IV, FFIEC, Solvency II
 
 *Each framework includes per-control evidence guidance, criticality scoring, and category grouping.*
 
@@ -115,13 +116,15 @@ Huntington is in a unique moment of strategic transformation:
 | Projected CAGR (2025–2034) | **18–21%** |
 | Projected market (2034) | **$105–144 B** |
 | Financial services share | **~45–48%** |
-| North America share | **~35–41%** |
+| Europe share | **~28–32%** |
 
 ### Serviceable Market — On-Premises Compliance AI
 
-On-premises compliance AI for Tier 1–2 banks, asset managers, payment institutions, and e-money firms is an underserved segment within the broader RegTech market. Over **65% of current RegTech deployments are cloud-based** — leaving a significant gap for institutions that cannot or will not send sensitive data to cloud providers.
+Over **65% of current RegTech deployments are cloud-based** — leaving a significant gap for institutions that cannot or will not send sensitive data to cloud providers.
 
-**LemonVault targets the compliance technology needs of institutions with $10 B+ in assets that require data sovereignty — a $2–4 B addressable segment.**
+The initial beachhead market is **EU- and Ireland-regulated financial services firms** — banks, payment institutions, e-money firms, and investment companies subject to DORA, AML/CDD, and CBI supervision.
+
+**LemonVault targets compliance technology needs of regulated institutions that require data sovereignty — a €2–4 B addressable segment growing at 18%+ annually.**
 
 ---
 
@@ -135,60 +138,97 @@ On-premises compliance AI for Tier 1–2 banks, asset managers, payment institut
 
 ### Revenue Drivers
 
-- **Subscription revenue** — recurring monthly/annual licensing
+- **Subscription revenue** — recurring monthly/annual licensing (80%+ gross margin)
 - **Professional services** — onboarding, framework customization, integration consulting
 - **Expansion revenue** — additional matters, users, frameworks, and departments post-deployment
-- **M&A integration services** — compliance harmonization for acquired entities (directly relevant to HBAN)
+- **Framework licensing** — new regulatory framework packs as upsell within existing accounts
 
----
+### Unit Economics (Target at Scale)
 
-## 9 · Strategic Fit with HBAN
-
-| HBAN Priority | LemonVault Alignment |
+| Metric | Target |
 |---|---|
-| Cadence & Veritex integration — compliance harmonization across combined entity | Multi-matter workspaces allow parallel compliance tracking across acquired entities |
-| Alloy Partners venture studio — build next-gen fintech solutions | LemonVault is a venture-stage compliance AI platform — fits the studio's thesis |
-| $200 M cost synergy target from Cadence | Automates manual compliance processes — direct contributor to operational efficiency |
-| 10–11% expense growth — technology & compliance investment | Deployment cost is a fraction of equivalent manual FTE spend |
-| Data sovereignty & risk management | Fully on-premises — zero cloud exposure, zero third-party data risk |
-| Digital-first banking strategy | AI-native architecture with API-first design — integrates with existing bank systems |
+| Average ACV (Enterprise) | €100–500 K |
+| Gross Margin | 75–85% |
+| Net Revenue Retention | >120% |
+| Payback Period | <12 months |
 
 ---
 
-## 10 · Traction & Validation
+## 9 · Traction & Validation
 
 - **Working product** — fully functional platform with FastAPI backend, FAISS vector store, local LLM integration
-- **Multiple frameworks** — DORA and AML/CDD frameworks fully modeled with per-control evidence guidance
-- **Posture engine** — continuous assessment, drift detection, evidence freshness, and reporting operational
-- **Audit integrity** — SHA-256 hash-chained, tamper-evident audit log with verification endpoint
-- **Desktop distribution** — macOS DMG packaging via Electron for easy deployment
-- **Open architecture** — supports Ollama-compatible models (Llama 3, Mistral, Phi-3)
+- **Multiple frameworks live** — DORA (14 controls) and AML/CDD (10 controls) fully modeled with per-control evidence guidance
+- **Posture engine operational** — continuous assessment, drift detection, evidence freshness tracking, and reporting all working
+- **Audit integrity** — SHA-256 hash-chained, tamper-evident audit log with cryptographic verification
+- **Desktop distribution** — macOS DMG packaging via Electron for easy customer deployment
+- **Open architecture** — supports any Ollama-compatible model (Llama 3, Mistral, Phi-3)
+- **74+ automated tests** passing across core engine and API
+- **API-first** — full REST API with auto-generated OpenAPI documentation
+
+---
+
+## 10 · Competitive Landscape
+
+```
+                    Cloud-Based                     On-Premises
+                ┌──────────────────┬──────────────────────┐
+                │                  │                      │
+   Continuous   │  (Emerging       │    ★ LemonVault      │
+   AI-Driven    │   cloud AI GRC)  │                      │
+                │                  │    Only player with   │
+                │                  │    continuous posture  │
+                │                  │    + on-prem AI        │
+                ├──────────────────┼──────────────────────┤
+                │                  │                      │
+   Periodic /   │  ServiceNow GRC  │    Archer, MetricStream│
+   Manual       │  Workiva         │    BWise              │
+                │  OneTrust        │                      │
+                │                  │                      │
+                └──────────────────┴──────────────────────┘
+```
+
+**No direct competitor** offers continuous AI-driven compliance posture scoring deployed on-premises. Incumbents are cloud-based, manual, or both.
 
 ---
 
 ## 11 · The Ask
 
-### Investment / Partnership Opportunity
+### Investment Sought: €250,000
 
-We are seeking a **strategic partnership and investment** from Huntington Bancshares to:
-
-1. **Deploy LemonVault** within Huntington's compliance and risk infrastructure as a pilot customer
-2. **Co-develop** US banking regulation frameworks (FFIEC, SOX, OCC guidelines) tailored to HBAN's regulatory landscape
-3. **Strategic investment** through Huntington Corporate Ventures or the Alloy Partners venture studio to fund product expansion
-4. **Scale** across Huntington's combined entity — including Cadence and Veritex operations — as a compliance integration accelerator
+We are applying to HBAN for angel investment to fund LemonVault's go-to-market execution and first enterprise customer deployments.
 
 ### Use of Funds
 
-| Category | Allocation |
-|---|---|
-| Engineering & Product | 50% |
-| Go-to-Market & Sales | 25% |
-| Compliance & Security Certifications (SOC 2, ISO 27001) | 15% |
-| Operations & Admin | 10% |
+| Category | Allocation | Purpose |
+|---|---|---|
+| **Engineering & Product** | 45% | Expand engineering capacity; build additional regulatory frameworks (MiCA, PSD2, GDPR); harden platform for enterprise deployment |
+| **Go-to-Market & Sales** | 30% | Enterprise sales hire; compliance conference presence; pilot programme outreach to Irish and EU-regulated firms |
+| **Compliance & Certifications** | 15% | SOC 2 Type II and ISO 27001 certifications to support enterprise adoption |
+| **Operations** | 10% | Legal, finance, and operational infrastructure |
+
+### Milestones This Funding Enables
+
+1. **3 paying pilot customers** within 6 months of funding
+2. **2 additional regulatory frameworks** (MiCA, GDPR) fully modeled
+3. **SOC 2 Type II certification** initiated
+4. **€180 K+ ARR** by end of Year 1
+5. **Enterprise sales pipeline** of 10+ qualified opportunities
 
 ---
 
-## 12 · Team & Contact
+## 12 · Financial Projections
+
+| Year | Customers | Avg. ACV | ARR | Key Activity |
+|---|---|---|---|---|
+| Year 1 | 3–5 | €50 K | €150–250 K | Pilot customers in Ireland/EU |
+| Year 2 | 10–15 | €120 K | €1.2–1.8 M | Expansion + new logos |
+| Year 3 | 25–35 | €200 K | €5–7 M | Multi-geography, enterprise scale |
+
+**Operating breakeven** targeted at Year 3 (~€5 M ARR).
+
+---
+
+## 13 · Team & Contact
 
 **LemonVault**
 Continuous Compliance Posture Intelligence for Regulated Industries
@@ -198,4 +238,4 @@ Continuous Compliance Posture Intelligence for Regulated Industries
 
 ---
 
-*This document is confidential and intended solely for Huntington Bancshares Incorporated and its authorized representatives. It does not constitute an offer to sell or a solicitation of an offer to buy any securities.*
+*This document is confidential and has been prepared for HBAN (Halo Business Angel Network) and its members as part of the HBAN investment application process. It does not constitute an offer to sell or a solicitation of an offer to buy any securities. Financial projections are illustrative and based on assumptions that may not be realized.*
