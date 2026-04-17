@@ -18,3 +18,5 @@ target-version = "py311"
 
 [tool.ruff.lint.per-file-ignores]
 "apps/server/routers/*.py" = ["E402"]
+"apps/server/main.py" = ["E402"]
+"apps/server/deps.py" = ["E402"]

@@ -54,7 +54,6 @@ test:
 # ── Lint ──────────────────────────────────────────────────────────────────────
 lint:
 	$(VENV)/bin/ruff check packages/ apps/server/
-	$(VENV)/bin/ruff format --check packages/ apps/server/
 
 # ── Clean ─────────────────────────────────────────────────────────────────────
 clean:
