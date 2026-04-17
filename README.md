@@ -147,6 +147,15 @@ make landing
 
 ---
 
+## CI pipeline
+
+This repository now has an application CI workflow at `.github/workflows/ci.yml` that runs on push and pull requests:
+- Backend lint (`make lint`)
+- Backend tests (`make test`)
+- Frontend build (`npm run build` in `apps/web`)
+
+---
+
 ## Configuration
 
 Copy `.env.example` to `.env` and adjust as needed:
@@ -166,9 +175,14 @@ cp .env.example .env
 | `CHUNK_OVERLAP` | `64` | Token overlap between chunks |
 | `BIND_HOST` | `127.0.0.1` | Bind address (use `0.0.0.0` for LAN – see warning below) |
 | `BIND_PORT` | `8000` | Backend port |
-| `JWT_SECRET` | `change-me-in-prod` | HMAC secret used to sign/verify JWT bearer tokens |
+| `JWT_SECRET` | `replace-with-a-long-random-secret` | HMAC secret used to sign/verify JWT bearer tokens (required in production) |
 | `TOKEN_EXPIRE_HOURS` | `24` | Token lifetime in hours |
 | `DEV_MODE` | `true` | Enables `/api/auth/dev-token` for local development only |
+| `DEV_TOKEN_RATE_LIMIT` | `60` | Max `/api/auth/dev-token` requests per client per window |
+| `DEV_TOKEN_RATE_WINDOW_SECONDS` | `60` | Rate-limit window in seconds for dev token endpoint |
+| `CORS_ALLOW_ORIGINS` | `http://localhost:5173,...` | Comma-separated allowed origins |
+| `CORS_ALLOW_METHODS` | `GET,POST,PUT,PATCH,DELETE,OPTIONS` | Comma-separated allowed methods |
+| `CORS_ALLOW_HEADERS` | `Authorization,Content-Type` | Comma-separated allowed headers |
 | `ENABLE_OCR` | `false` | Enable OCR fallback for PDFs when extracted text is empty/near-empty |
 | `OCR_DPI` | `300` | DPI for PDF page rendering used by OCR fallback |
 | `OCR_LANG` | `eng` | Tesseract OCR language(s), e.g. `eng` or `eng+deu` |
@@ -184,7 +198,7 @@ cp .env.example .env
 
 All `/api/*` endpoints require a bearer token.
 
-For local development (`DEV_MODE=true`), generate a token:
+For local development (`DEV_MODE=true`), generate a token from the dev endpoint (rate-limited and intended for local-only use):
 
 ```bash
 curl -X POST http://localhost:8000/api/auth/dev-token \
@@ -204,6 +218,11 @@ Role policy:
 - `admin`: indexing + audit + workflows + query
 - `user`: workflows + query
 - `readonly`: query only
+
+Current auth scope:
+- JWT bearer authentication + RBAC is implemented.
+- `/api/auth/dev-token` is for local development only and is disabled when `DEV_MODE=false`.
+- Production deployments should replace the dev-token flow with enterprise IdP integration (OIDC/SAML/SSO), credential storage, and token lifecycle controls.
 
 ---
 
@@ -358,9 +377,33 @@ curl -X POST http://localhost:8000/api/posture/report \
   Alternatively set `EMBED_MODEL` to another locally-pulled model.
 - PDF page-number extraction works for text-based PDFs; optional OCR fallback is available for scanned PDFs (requires extra system dependencies).
 - DOCX table parsing extracts cell text but does not preserve formatting.
-- No authentication layer in MVP; add an API key / SSO layer before LAN deployment.
+- Current auth is JWT + RBAC with a development token endpoint; production hardening still needed (IdP integration, refresh/revocation, and centralized identity management).
 - Vector store is FAISS (in-process, single-node); replace with ChromaDB or pgvector for multi-node.
 - Audit logs are append-only flat JSON lines; route to a SIEM for production use.
+
+---
+
+## Versioning & release notes
+
+- Application version is tracked in the root `VERSION` file.
+- `CHANGELOG.md` tracks release notes.
+- The project follows semantic versioning for release increments.
+
+---
+
+## Containerized deployment (baseline)
+
+Run API + web preview with Docker Compose:
+
+```bash
+export JWT_SECRET="<long-random-secret>"
+docker compose up --build
+```
+
+- API: http://localhost:8000
+- Web: http://localhost:5173
+
+For production, set `DEV_MODE=false`, configure strict `CORS_ALLOW_ORIGINS`, and provide persistent storage/backup for `./data`.
 
 ---
 

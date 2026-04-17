@@ -1,6 +1,7 @@
 """LemonVault – FastAPI application entry point."""
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -15,18 +16,44 @@ load_dotenv()
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .auth import require_role, router as auth_router, verify_token
-from .routers import index as index_router
-from .routers import query as query_router
-from .routers import workflows as wf_router
-from .routers import audit as audit_router
+from .auth import require_role, router as auth_router, verify_token  # noqa: E402
+from .routers import index as index_router  # noqa: E402
+from .routers import query as query_router  # noqa: E402
+from .routers import workflows as wf_router  # noqa: E402
+from .routers import audit as audit_router  # noqa: E402
 from .routers import evidence as evidence_router  # noqa: E402
-from .routers import controls as controls_router
-from .routers import posture as posture_router
+from .routers import controls as controls_router  # noqa: E402
+from .routers import posture as posture_router  # noqa: E402
+from packages.core.version import get_app_version  # noqa: E402
+
+
+def _csv_env(name: str, default: list[str]) -> list[str]:
+    raw = os.getenv(name)
+    if not raw:
+        return default
+    values = [value.strip() for value in raw.split(",")]
+    return [value for value in values if value]
+
+
+_DEV_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:4173",
+    "http://127.0.0.1:4173",
+    "http://localhost:3000",
+]
+_PROD_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
+_PROD_HEADERS = ["Authorization", "Content-Type"]
+_IS_DEV_MODE = os.getenv("DEV_MODE", "false").lower() == "true"
+_DEFAULT_ORIGINS = _DEV_ORIGINS if _IS_DEV_MODE else []
+_CORS_ORIGINS = _csv_env("CORS_ALLOW_ORIGINS", _DEFAULT_ORIGINS)
+_CORS_METHODS = _csv_env("CORS_ALLOW_METHODS", _PROD_METHODS)
+_CORS_HEADERS = _csv_env("CORS_ALLOW_HEADERS", _PROD_HEADERS)
+_APP_VERSION = get_app_version()
 
 app = FastAPI(
     title="LemonVault API",
-    version="0.1.0",
+    version=_APP_VERSION,
     description="Local RAG + workflow engine for regulated industries.",
 )
 
@@ -34,15 +61,11 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:4173",
-        "http://127.0.0.1:4173",
-        "http://localhost:3000",
+        *_CORS_ORIGINS,
     ],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=[*_CORS_METHODS],
+    allow_headers=[*_CORS_HEADERS],
 )
 
 app.include_router(auth_router, prefix="/api/auth", tags=["Auth"])
@@ -92,4 +115,4 @@ app.include_router(
 
 @app.get("/api/health")
 async def health(token_payload: dict[str, str] = Depends(verify_token)) -> dict:
-    return {"status": "ok", "version": "0.1.0"}
+    return {"status": "ok", "version": _APP_VERSION}

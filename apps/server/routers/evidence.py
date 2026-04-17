@@ -22,6 +22,7 @@ from apps.server.audit import log_event, read_log  # noqa: E402
 from apps.server.deps import get_retriever  # noqa: E402
 from apps.server.matter import ensure_matter_has_indexed_docs  # noqa: E402
 from apps.server.auth import require_role  # noqa: E402
+from packages.core.version import get_app_version  # noqa: E402
 
 router = APIRouter()
 
@@ -365,7 +366,7 @@ async def generate_pack(req: EvidencePackRequest, token_payload: dict = Depends(
         overall_status=_worst_status(controls),
         controls=controls,
         metadata=EvidencePackMetadata(
-            generator_version=os.getenv("APP_VERSION", "0.1.0"),
+            generator_version=get_app_version(),
             model_used=_MODEL,
             total_sources_cited=sum(len(control.evidence_excerpts) for control in controls),
             audit_hash=audit_hash,

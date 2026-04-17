@@ -1,5 +1,4 @@
 """Tests for the text chunker."""
-import pytest
 from packages.core.chunker import Chunk, chunk_text
 
 

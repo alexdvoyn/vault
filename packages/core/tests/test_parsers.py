@@ -1,5 +1,4 @@
 """Tests for document parsers (plain text and Markdown)."""
-import textwrap
 from pathlib import Path
 
 import pytest

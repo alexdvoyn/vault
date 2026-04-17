@@ -1,5 +1,4 @@
 """Tests for citation formatting in the retriever."""
-import pytest
 
 from packages.core.retriever import Citation
 

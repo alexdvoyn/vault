@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from packages.core.posture import (
-    DriftAlert,
     FreshnessRule,
     PostureScore,
     PostureSnapshot,
