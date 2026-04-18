@@ -7,6 +7,8 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
+from packages.core.version import get_app_version
+
 try:
     import fcntl  # Unix
 except ImportError:
@@ -45,7 +47,7 @@ _REQUIRED_CHAIN_FIELDS = {"timestamp", "user", "action", "files", "extra", "app_
 
 
 def _app_version() -> str:
-    return os.getenv("APP_VERSION", "0.1.0")
+    return get_app_version()
 
 
 def _utc_rfc3339() -> str:

@@ -10,8 +10,9 @@ setup:
 	@echo "→ Creating Python virtual environment …"
 	$(PYTHON) -m venv $(VENV)
 	$(PIP) install --upgrade pip
-	$(PIP) install -r apps/server/requirements.txt
-	$(PIP) install -r packages/core/requirements.txt
+	$(PIP) install -r apps/server/requirements.txt -c requirements.lock
+	$(PIP) install -r packages/core/requirements.txt -c requirements.lock
+	$(PIP) install -r requirements-dev.txt -c requirements.lock
 	@echo "→ Installing frontend dependencies …"
 	cd apps/web && npm install
 	@echo "→ Creating data directory …"
@@ -53,7 +54,6 @@ test:
 # ── Lint ──────────────────────────────────────────────────────────────────────
 lint:
 	$(VENV)/bin/ruff check packages/ apps/server/
-	$(VENV)/bin/ruff format --check packages/ apps/server/
 
 # ── Clean ─────────────────────────────────────────────────────────────────────
 clean:

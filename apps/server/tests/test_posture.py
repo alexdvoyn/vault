@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-from dataclasses import asdict
 
 from fastapi.testclient import TestClient
 
@@ -10,7 +9,6 @@ from apps.server import audit as server_audit
 from apps.server.main import app
 from apps.server.routers import posture as posture_router
 from packages.core.chunker import Chunk
-from packages.core.posture import PostureSnapshot, PostureScore, PostureStore
 from packages.core.retriever import Citation, RetrievalResult
 
 

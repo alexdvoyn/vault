@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 
+from apps.server import auth
 from apps.server.main import app
 
 
@@ -54,3 +55,17 @@ def test_readonly_cannot_access_admin_endpoint(monkeypatch):
     assert audit_resp.status_code == 403
     verify_resp = client.get("/api/audit/verify", headers=_headers(token))
     assert verify_resp.status_code == 403
+
+
+def test_dev_token_rate_limited(monkeypatch):
+    monkeypatch.setenv("DEV_MODE", "true")
+    monkeypatch.setenv("JWT_SECRET", "test-secret-012345678901234567890123")
+    monkeypatch.setenv("DEV_TOKEN_RATE_LIMIT", "1")
+    monkeypatch.setenv("DEV_TOKEN_RATE_WINDOW_SECONDS", "60")
+    auth._DEV_TOKEN_ATTEMPTS.clear()
+    client = TestClient(app)
+
+    first = client.post("/api/auth/dev-token", json={"username": "alice", "role": "admin"})
+    second = client.post("/api/auth/dev-token", json={"username": "alice", "role": "admin"})
+    assert first.status_code == 200
+    assert second.status_code == 429

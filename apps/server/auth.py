@@ -2,25 +2,33 @@
 from __future__ import annotations
 
 import os
+import secrets
+import time
+from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
 from typing import Literal
 
 import jwt
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel
 
 _JWT_ALGORITHM = "HS256"
 _ROLE_LEVELS = {"readonly": 0, "user": 1, "admin": 2}
 _bearer = HTTPBearer(auto_error=True)
+_DEV_JWT_SECRET: str | None = None
+_DEV_TOKEN_ATTEMPTS: dict[str, deque[float]] = defaultdict(deque)
 
 
 def _jwt_secret() -> str:
+    global _DEV_JWT_SECRET
     secret = os.getenv("JWT_SECRET")
     if secret:
         return secret
     if _is_dev_mode():
-        return "dev-insecure-secret"
+        if _DEV_JWT_SECRET is None:
+            _DEV_JWT_SECRET = secrets.token_urlsafe(48)
+        return _DEV_JWT_SECRET
     raise RuntimeError("JWT_SECRET must be set when DEV_MODE is false.")
 
 
@@ -33,6 +41,33 @@ def _token_expire_hours() -> int:
 
 def _is_dev_mode() -> bool:
     return os.getenv("DEV_MODE", "false").lower() == "true"
+
+
+def _dev_token_rate_limit() -> tuple[int, int]:
+    try:
+        limit = int(os.getenv("DEV_TOKEN_RATE_LIMIT", "60"))
+    except ValueError:
+        limit = 60
+    try:
+        window_seconds = int(os.getenv("DEV_TOKEN_RATE_WINDOW_SECONDS", "60"))
+    except ValueError:
+        window_seconds = 60
+    return max(limit, 1), max(window_seconds, 1)
+
+
+def _check_dev_token_rate_limit(client_key: str) -> None:
+    limit, window_seconds = _dev_token_rate_limit()
+    now = time.monotonic()
+    attempts = _DEV_TOKEN_ATTEMPTS[client_key]
+    threshold = now - window_seconds
+    while attempts and attempts[0] < threshold:
+        attempts.popleft()
+    if len(attempts) >= limit:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many dev token requests. Please retry later.",
+        )
+    attempts.append(now)
 
 
 def create_token(username: str, role: str) -> str:
@@ -117,9 +152,11 @@ router = APIRouter()
 
 
 @router.post("/dev-token", response_model=DevTokenResponse)
-async def dev_token(req: DevTokenRequest) -> DevTokenResponse:
+async def dev_token(req: DevTokenRequest, request: Request) -> DevTokenResponse:
     if not _is_dev_mode():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found.")
+    client_host = request.client.host if request.client else "unknown"
+    _check_dev_token_rate_limit(client_host)
     return DevTokenResponse(
         access_token=create_token(req.username, req.role),
         expires_in_hours=_token_expire_hours(),
