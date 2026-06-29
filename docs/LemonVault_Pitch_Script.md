@@ -3,8 +3,7 @@
 ## Presenter Guide for Enterprise Ireland Pre-Seed Fund Application
 
 **Total Duration:** 4 minutes
-
-*Note: You have 16 slides but only need to hit the key ones in 4 minutes. Move quickly through visual slides — let the audience read while you talk. Skip or skim slides 5, 7, 8, 15 during delivery; they serve as backup for Q&A.*
+**Total Slides:** 11
 
 ---
 
@@ -34,43 +33,43 @@
 
 ---
 
-## Slide 6 — How It Works (20 seconds)
+## Slide 5 — How It Works (20 seconds)
 
 > "Three steps: Index your documents locally. The AI assesses every control against your evidence. Then monitor continuously — alerts fire when controls degrade or evidence expires."
 
 ---
 
-## Slide 9 — Business Model (20 seconds)
+## Slide 6 — Business Model (20 seconds)
 
 > "Enterprise SaaS deployed on-prem. Pilot tier at €1,500 a month, Team at €2,500, Enterprise custom. Targeting €100K–500K ACVs at scale with 85% gross margins and over 120% net revenue retention."
 
 ---
 
-## Slide 10 — Traction (30 seconds)
+## Slide 7 — Traction (30 seconds)
 
 > "This is not a slide deck — it's a working product. Fully functional platform with FastAPI, FAISS vector search, local LLM integration. Two frameworks live today — DORA with 14 controls and AML/CDD with 10 controls. 74+ automated tests passing. Desktop distribution ready. We're shipping code every week."
 
 ---
 
-## Slide 11 — Team (20 seconds)
+## Slide 8 — Team (20 seconds)
 
 > "I'm a second-year Computer Science student at TU Dublin with enterprise sales experience. I built this end-to-end. My co-founder Katherine Runova brings psychology, UX design, and high-value B2B sales from Joe Duffy Volkswagen. We're hiring a senior engineer and compliance expert with the funds."
 
 ---
 
-## Slide 12 — Use of Funds (20 seconds)
+## Slide 9 — Use of Funds (20 seconds)
 
 > "We're asking for up to €100K matched. 40% goes to product — multi-framework support, enterprise hardening. 25% market discovery. 20% first hire. 15% infrastructure. In 12 months: 3 paid pilots, €50K ARR, enterprise pricing validated."
 
 ---
 
-## Slide 13 — Financials (15 seconds)
+## Slide 10 — Financials (15 seconds)
 
 > "Year 1: €200K ARR, 4 jobs. Year 3: €1 million ARR, 10 jobs in Ireland. 85% gross margins. Satisfies all Enterprise Ireland eligibility requirements."
 
 ---
 
-## Slide 16 — The Ask / Close (30 seconds)
+## Slide 11 — The Ask / Close (30 seconds)
 
 > "Our ask is €100,000 from the Pre-Seed Fund, matched. With this we achieve product-market fit, land first pilots, and validate the path to €1 million ARR in three years."
 >
@@ -83,12 +82,10 @@
 ## Delivery Tips
 
 - **4 minutes is tight** — don't pause between slides. Keep momentum.
-- **Skip slides 5, 7, 8, 14, 15** during the talk. They're there for the deck to stand alone and for Q&A.
 - **Key phrase to repeat:** *"First to market. Working product. Zero cloud exposure."*
 - **Don't read from slides** — they're visual anchors for the audience.
-- **Likely questions (use backup slides to answer):**
-  - "Who are your target customers?" → Slide 8 (Market)
-  - "How do you compete with ServiceNow?" → Slide 7 (Competitive)
-  - "What's the deployment effort?" → Slide 6 (How It Works)
-  - "Walk me through the funding timeline" → Slide 14 (Future Funding)
-
+- **Likely questions:**
+  - "Who are your target customers?" → Explain market focus on regulated EU financial services
+  - "How do you compete with ServiceNow?" → On-prem AI, faster deploy, 10x cheaper
+  - "What's the deployment effort?" → Slide 5 (How It Works)
+  - "Walk me through the funding timeline" → Explain pre-seed now, Seed in 12–18 months
