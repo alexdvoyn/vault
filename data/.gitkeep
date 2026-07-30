@@ -1,2 +1,0 @@
-# This directory holds local runtime artifacts (vector store, audit log).
-# All contents are gitignored. This file just ensures the directory exists.

@@ -1,424 +1,186 @@
-# LemonVault – Continuous Compliance Posture Intelligence
+# 🍋 LemonVault Vendor
 
-> On-premises AI compliance platform for regulated industries.  
-> Continuous posture scoring · drift detection · evidence generation · all local.
+**Third-Party Risk & Vendor Due Diligence for EU SMEs**
 
----
-
-## What is LemonVault?
-
-LemonVault is the first on-premises AI platform that gives regulated businesses a **continuous, evidence-verified compliance posture score** — so they always know where they stand, not just when auditors show up.
-
-### Core Capabilities
-
-- **PostureIQ™** — Continuous AI-driven compliance posture scoring across every control
-- **DriftGuard™** — Real-time control drift detection and alerting
-- **EvidenceChain™** — Tamper-evident, SHA-256 chained evidence trail
-- **Evidence Packs** — Audit-ready evidence generation with source-level citations
-- **Zero cloud exposure** — All processing happens locally with local LLMs
+> The affordable vendor risk and compliance evidence vault for EU SMEs. Be NIS2 & DORA audit-ready in days, not months.
 
 ---
 
-## Prerequisites
+## What is LemonVault Vendor?
 
-| Tool | Version | Install |
-|------|---------|---------|
-| Python | ≥ 3.11 | [python.org](https://www.python.org/) |
-| Node.js | ≥ 18 | [nodejs.org](https://nodejs.org/) |
-| Ollama | latest | `brew install ollama` or [ollama.ai](https://ollama.ai) |
+LemonVault Vendor helps EU small and medium businesses manage third-party vendor risk — replacing spreadsheets with a structured, audit-ready compliance vault.
 
-### Optional OCR dependencies (for scanned PDFs)
+### Core Features
 
-If you want OCR fallback for scanned PDFs, install system tools first:
+- **📋 Vendor Register** — Centralized register with risk tiering (Critical/High/Medium/Low)
+- **📝 Pre-built Questionnaires** — NIS2 and DORA-aligned assessment templates
+- **⚡ Auto Risk Scoring** — Automatic vendor scoring based on assessment responses
+- **🔒 Evidence Vault** — Secure storage for certificates, contracts, and policies
+- **📊 Compliance Dashboard** — See vendor risk posture at a glance
+- **📄 Audit-Ready Reports** — One-click PDF export for auditors
+- **🔔 Review Reminders** — Automated email reminders for vendor reassessments
+- **👥 Team Collaboration** — Role-based access with activity logging
+- **🇪🇺 EU Data Residency** — All data stored in the EU, GDPR compliant
+
+### How It Works
+
+1. **Add your vendors** — Register third-party suppliers, categorize, and tier by criticality
+2. **Send assessments** — Pre-built NIS2/DORA questionnaires sent via magic link (no login needed for vendors)
+3. **Export audit reports** — Auto-scored results with one-click PDF reports ready for your auditor
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | Next.js 14+ (App Router) + TypeScript |
+| Styling | Tailwind CSS + shadcn/ui components |
+| Backend | Next.js API Routes |
+| Database | PostgreSQL (Supabase) |
+| Auth | Supabase Auth |
+| File Storage | Supabase Storage |
+| Email | Resend |
+| Payments | Stripe |
+| PDF Export | @react-pdf/renderer |
+| Hosting | Vercel |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm
+- A [Supabase](https://supabase.com) account (free tier works)
+- A [Stripe](https://stripe.com) account (for payments)
+- A [Resend](https://resend.com) account (for transactional email)
+
+### Setup
+
+1. **Clone the repository**
 
 ```bash
-brew install tesseract poppler
+git clone https://github.com/alexdvoyn/vault.git
+cd vault
 ```
 
-### Pull a local model (required before first run)
+2. **Install dependencies**
 
 ```bash
-ollama pull llama3          # default; ~4 GB
-# or any compatible model, e.g.:
-ollama pull mistral
-ollama pull phi3
-# Pull embedding model:
-ollama pull nomic-embed-text
+npm install
 ```
+
+3. **Set up environment variables**
+
+```bash
+cp .env.example .env.local
+```
+
+Fill in your Supabase, Stripe, and Resend credentials in `.env.local`.
+
+4. **Set up the database**
+
+Go to your Supabase project → SQL Editor → Run the contents of `supabase/schema.sql`.
+
+5. **Start the development server**
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## One-command run
+## Project Structure
 
-```bash
-# First-time setup (creates virtualenv, installs deps)
-make setup
-
-# Start everything (backend + frontend dev server)
-make dev
 ```
-
-Then open:
-- **Demo UI** → http://localhost:5173
-- **API docs** → http://localhost:8000/docs
-
-The demo UI now auto-requests a local dev token when `DEV_MODE=true` (default).
-If you disable `DEV_MODE`, use your normal production authentication flow and provide
-a valid bearer token before using demo actions.
-
----
-
-## Stage 1: Open demo like an app on your own Mac
-
-1. Start the project:
-
-   ```bash
-   cd <project-root>
-   make setup
-   make dev
-   ```
-
-2. Open `http://localhost:5173` in Chrome or Edge.
-3. Install it as an app:
-   - **Chrome**: *More tools → Create shortcut… → Open as window*
-   - **Edge**: *Apps → Install this site as an app*
-
-This gives you a dock/applications launcher experience for local demo use.
-
----
-
-## Stage 2: Build a downloadable macOS app (.dmg)
-
-Use this when you want to distribute LemonVault as installable software.
-
-### Build locally
-
-```bash
-cd <project-root>
-make setup
-make desktop-dist
-```
-
-What this does:
-- Builds frontend production assets (`apps/web/dist`)
-- Bundles backend into a standalone executable with PyInstaller (`apps/server/dist/lemonvault-backend`)
-- Wraps both inside Electron and creates a macOS DMG (`apps/desktop/dist`)
-
-### Run desktop app locally (without DMG)
-
-```bash
-cd <project-root>
-make desktop
-```
-
-### Code signing for macOS distribution
-
-`electron-builder` supports signing/notarization when Apple credentials are available
-in environment variables. For unsigned local testing, `make desktop-dist` is enough.
-
-### Publish as downloadable software
-
-1. Build DMG via `make desktop-dist`
-2. Create a GitHub Release
-3. Upload `apps/desktop/dist/LemonVault-<version>.dmg` as a release asset
-
----
-
-## Landing page (local preview)
-
-```bash
-# Static preview — just open the file:
-open apps/landing/index.html
-
-# Or serve with a simple Python server:
-make landing
-# then open http://localhost:3000
+src/
+├── app/
+│   ├── (auth)/          # Login & register pages
+│   ├── (dashboard)/     # Authenticated app pages
+│   │   ├── dashboard/   # Main dashboard
+│   │   ├── vendors/     # Vendor register
+│   │   ├── questionnaires/ # Assessment templates
+│   │   ├── evidence/    # Evidence vault
+│   │   ├── reports/     # PDF report generation
+│   │   ├── team/        # Team management
+│   │   ├── billing/     # Subscription management
+│   │   └── settings/    # Workspace settings
+│   ├── (public)/        # Public pages (vendor assessment form)
+│   │   └── assess/[token]/ # Magic link assessment
+│   └── api/             # API routes
+│       ├── auth/        # Auth callbacks
+│       ├── vendors/     # Vendor CRUD
+│       ├── questionnaires/ # Assessment management
+│       ├── assess/      # Vendor self-service submission
+│       ├── evidence/    # File upload
+│       └── webhooks/    # Stripe webhooks
+├── components/
+│   └── ui/              # Reusable UI components
+├── lib/
+│   ├── supabase/        # Supabase client configuration
+│   ├── stripe/          # Stripe configuration & plans
+│   ├── email/           # Email templates (Resend)
+│   └── scoring/         # Risk scoring engine & questionnaires
+├── types/               # TypeScript type definitions
+└── middleware.ts        # Auth middleware
 ```
 
 ---
 
-## Deploy landing page to GitHub Pages
+## Compliance Frameworks
 
-1. Push to the `main` branch — the GitHub Actions workflow  
-   (`.github/workflows/pages.yml`) automatically builds and deploys.
-2. In your repo's **Settings → Pages**, set *Source* to  
-   **GitHub Actions**.
-3. The live URL will be `https://<user>.github.io/<repo>/`.
+### NIS2 (Network and Information Security Directive 2)
+- 18 questions covering Article 21 supply chain security requirements
+- Categories: Information Security, Incident Management, Business Continuity, Supply Chain, Access Control, Data Protection, Vulnerability Management, Training
 
----
-
-## CI pipeline
-
-This repository now has an application CI workflow at `.github/workflows/ci.yml` that runs on push and pull requests:
-- Backend lint (`make lint`)
-- Backend tests (`make test`)
-- Frontend build (`npm run build` in `apps/web`)
+### DORA (Digital Operational Resilience Act)
+- 10 questions aligned with Articles 28-30 for ICT third-party service providers
+- Categories: ICT Service Classification, Operational Resilience, Incident Reporting, Contractual Arrangements, Exit Strategy, Concentration Risk, Subcontracting
 
 ---
 
-## Configuration
+## Pricing
 
-Copy `.env.example` to `.env` and adjust as needed:
-
-```bash
-cp .env.example .env
-```
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama API endpoint |
-| `OLLAMA_MODEL` | `llama3` | Model name for LLM calls |
-| `EMBED_MODEL` | `nomic-embed-text` | Embedding model (must be pulled) |
-| `VECTOR_STORE_PATH` | `./data/vectorstore` | Path for persistent vector index |
-| `AUDIT_LOG_PATH` | `./data/audit.log` | Append-only audit log path |
-| `CHUNK_SIZE` | `512` | Tokens per chunk |
-| `CHUNK_OVERLAP` | `64` | Token overlap between chunks |
-| `BIND_HOST` | `127.0.0.1` | Bind address (use `0.0.0.0` for LAN – see warning below) |
-| `BIND_PORT` | `8000` | Backend port |
-| `JWT_SECRET` | `replace-with-a-long-random-secret` | HMAC secret used to sign/verify JWT bearer tokens (required in production) |
-| `TOKEN_EXPIRE_HOURS` | `24` | Token lifetime in hours |
-| `DEV_MODE` | `true` | Enables `/api/auth/dev-token` for local development only |
-| `DEV_TOKEN_RATE_LIMIT` | `60` | Max `/api/auth/dev-token` requests per client per window |
-| `DEV_TOKEN_RATE_WINDOW_SECONDS` | `60` | Rate-limit window in seconds for dev token endpoint |
-| `CORS_ALLOW_ORIGINS` | `http://localhost:5173,...` | Comma-separated allowed origins |
-| `CORS_ALLOW_METHODS` | `GET,POST,PUT,PATCH,DELETE,OPTIONS` | Comma-separated allowed methods |
-| `CORS_ALLOW_HEADERS` | `Authorization,Content-Type` | Comma-separated allowed headers |
-| `ENABLE_OCR` | `false` | Enable OCR fallback for PDFs when extracted text is empty/near-empty |
-| `OCR_DPI` | `300` | DPI for PDF page rendering used by OCR fallback |
-| `OCR_LANG` | `eng` | Tesseract OCR language(s), e.g. `eng` or `eng+deu` |
-| `POSTURE_STORE_PATH` | `./data/posture` | Directory for posture snapshot persistence |
-
-> **LAN Warning**: Setting `BIND_HOST=0.0.0.0` exposes the API on your  
-> local network. Ensure your firewall rules are appropriate and consider  
-> enabling authentication before doing so in sensitive environments.
+| Plan | Price | Vendors | Features |
+|------|-------|---------|----------|
+| Free | €0 | Up to 5 | Basic vendor register |
+| Starter | €99/mo | Up to 20 | + NIS2 template, PDF reports, reminders |
+| Professional | €199/mo | Up to 100 | + DORA, custom questionnaires, evidence vault, team |
+| Enterprise | €499/mo | Unlimited | + All frameworks, API, custom branding, priority support |
 
 ---
 
-## API auth (JWT + RBAC)
+## Deployment
 
-All `/api/*` endpoints require a bearer token.
+### Deploy to Vercel
 
-For local development (`DEV_MODE=true`), generate a token from the dev endpoint (rate-limited and intended for local-only use):
+1. Push to GitHub
+2. Import project in [Vercel](https://vercel.com)
+3. Add environment variables
+4. Deploy
 
-```bash
-curl -X POST http://localhost:8000/api/auth/dev-token \
-  -H "Content-Type: application/json" \
-  -d '{"username":"alice","role":"admin"}'
-```
+### Database (Supabase)
 
-Use the returned `access_token`:
-
-```bash
-TOKEN="<paste token>"
-curl http://localhost:8000/api/health \
-  -H "Authorization: Bearer $TOKEN"
-```
-
-Role policy:
-- `admin`: indexing + audit + workflows + query
-- `user`: workflows + query
-- `readonly`: query only
-
-Current auth scope:
-- JWT bearer authentication + RBAC is implemented.
-- `/api/auth/dev-token` is for local development only and is disabled when `DEV_MODE=false`.
-- Production deployments should replace the dev-token flow with enterprise IdP integration (OIDC/SAML/SSO), credential storage, and token lifecycle controls.
+1. Create a new Supabase project
+2. Run `supabase/schema.sql` in the SQL Editor
+3. Copy your project URL and anon key to `.env.local`
 
 ---
 
-## Audit integrity
+## Contributing
 
-Audit events are written to `AUDIT_LOG_PATH` as append-only JSONL with:
-- RFC3339 UTC timestamp (`timestamp`)
-- `user`, `action`, optional `model`, `files`, `extra`, and `app_version`
-- tamper-evident chain fields: `prev_hash` and `hash` (SHA-256 over the canonical entry payload)
-
-Writes are protected with a single-host file lock to avoid concurrent write corruption.
-
-Admins can verify chain integrity:
-
-```bash
-curl http://localhost:8000/api/audit/verify \
-  -H "Authorization: Bearer $TOKEN"
-```
-
-Response:
-- `{"status":"ok","first_bad_line":null}` when valid
-- `{"status":"failed","first_bad_line":<line_number>}` when corruption/tampering is detected
+This is a private product. Contact the LemonVault team for collaboration inquiries.
 
 ---
 
-## Continuous Compliance Posture Engine
+## License
 
-The Posture Engine continuously assesses your compliance posture against
-indexed documents, producing per-control scores, findings, gaps, and
-drift alerts.
-
-### Posture assessment
-
-Run a full posture assessment for a matter against a compliance framework:
-
-```bash
-curl -X POST http://localhost:8000/api/posture/assess \
-  -H "Authorization: ******" \
-  -H "Content-Type: application/json" \
-  -d '{"matter_id":"matter-1","framework_id":"dora-2025"}'
-```
-
-Response includes:
-- `overall_score` (0.0 – 1.0) and `overall_status`
-- Per-control `control_scores[]` with `status`, `score`, `finding`, `gaps`, `recommendations`
-- `drift_alerts[]` showing changes from the previous snapshot
-- `snapshot_id` for future reference
-
-### Posture history
-
-Track posture over time:
-
-```bash
-curl "http://localhost:8000/api/posture/history?matter_id=matter-1&framework_id=dora-2025" \
-  -H "Authorization: ******"
-```
-
-### Drift detection
-
-Compare two snapshots to see what changed:
-
-```bash
-curl -X POST http://localhost:8000/api/posture/drift \
-  -H "Authorization: ******" \
-  -H "Content-Type: application/json" \
-  -d '{"matter_id":"matter-1","framework_id":"dora-2025"}'
-```
-
-Drift types: `score_decrease`, `evidence_expired`, `new_gap`, `status_degraded`.
-
-### Posture dashboard
-
-Get a multi-framework posture overview with trend data:
-
-```bash
-curl "http://localhost:8000/api/posture/dashboard?matter_id=matter-1" \
-  -H "Authorization: ******"
-```
-
-### Evidence freshness rules
-
-Configure how long different evidence types remain valid:
-
-```bash
-# Add a rule
-curl -X POST http://localhost:8000/api/posture/freshness-rules \
-  -H "Authorization: ******" \
-  -H "Content-Type: application/json" \
-  -d '{"evidence_type":"penetration_test","max_age_days":365,"framework_id":"*"}'
-
-# List all rules
-curl http://localhost:8000/api/posture/freshness-rules \
-  -H "Authorization: ******"
-```
-
-### Posture report export
-
-Export a posture snapshot as a Markdown report:
-
-```bash
-curl -X POST http://localhost:8000/api/posture/report \
-  -H "Authorization: ******" \
-  -H "Content-Type: application/json" \
-  -d '{"matter_id":"matter-1","snapshot_id":"<snapshot-id>"}'
-```
-
-### Posture configuration
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `POSTURE_STORE_PATH` | `./data/posture` | Directory for posture snapshot storage |
+Proprietary. All rights reserved.
 
 ---
 
-## Repo structure
-
-```
-.
-├── apps/
-│   ├── landing/          # Static marketing site (GitHub Pages)
-│   ├── server/           # FastAPI backend
-│   │   └── routers/
-│   │       ├── posture.py    # Posture engine API
-│   │       ├── evidence.py   # Evidence pack generation
-│   │       ├── controls.py   # Compliance frameworks
-│   │       ├── query.py      # RAG query
-│   │       ├── index.py      # Document indexing
-│   │       ├── workflows.py  # Summarization & reports
-│   │       └── audit.py      # Audit log
-│   └── web/              # Demo app frontend (Vite + vanilla JS)
-├── packages/
-│   └── core/             # RAG engine, parsers, vector store, posture models
-│       ├── posture.py        # PostureScore, PostureSnapshot, DriftAlert, PostureStore
-│       ├── posture_engine.py # Assessment engine, drift detection, report rendering
-│       ├── controls.py       # Control framework data structures
-│       ├── frameworks/       # DORA, AML/CDD framework definitions
-│       ├── retriever.py      # RAG retriever with citations
-│       ├── vectorstore.py    # FAISS vector store
-│       ├── chunker.py        # Text chunking
-│       └── parsers.py        # Document parsing (PDF, DOCX, TXT, MD)
-├── data/                 # Local artifacts (gitignored)
-├── scripts/              # Helper scripts
-├── .env.example
-└── Makefile
-```
-
----
-
-## Limitations & next steps
-
-- Embeddings require `nomic-embed-text` via Ollama (`ollama pull nomic-embed-text`).  
-  Alternatively set `EMBED_MODEL` to another locally-pulled model.
-- PDF page-number extraction works for text-based PDFs; optional OCR fallback is available for scanned PDFs (requires extra system dependencies).
-- DOCX table parsing extracts cell text but does not preserve formatting.
-- Current auth is JWT + RBAC with a development token endpoint; production hardening still needed (IdP integration, refresh/revocation, and centralized identity management).
-- Vector store is FAISS (in-process, single-node); replace with ChromaDB or pgvector for multi-node.
-- Audit logs are append-only flat JSON lines; route to a SIEM for production use.
-
----
-
-## Versioning & release notes
-
-- Application version is tracked in the root `VERSION` file.
-- `CHANGELOG.md` tracks release notes.
-- The project follows semantic versioning for release increments.
-
----
-
-## Containerized deployment (baseline)
-
-Run API + web preview with Docker Compose:
-
-```bash
-export JWT_SECRET="<long-random-secret>"
-docker compose up --build
-```
-
-- API: http://localhost:8000
-- Web: http://localhost:5173
-
-For production, set `DEV_MODE=false`, configure strict `CORS_ALLOW_ORIGINS`, and provide persistent storage/backup for `./data`.
-
----
-
-## Desktop installer prerequisites (important)
-
-The desktop app still depends on local Ollama models.
-
-After users install LemonVault:
-
-1. Install Ollama (`brew install ollama` or official installer)
-2. Pull required models:
-
-   ```bash
-   ollama pull llama3
-   ollama pull nomic-embed-text
-   ```
-
-3. Launch LemonVault app
+Built in Dublin 🇮🇪 by the LemonVault team.

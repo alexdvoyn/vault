@@ -1,0 +1,61 @@
+import Stripe from "stripe";
+
+export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
+  apiVersion: "2026-07-29.dahlia",
+});
+
+export const PLANS = {
+  starter: {
+    name: "Starter",
+    price: 99,
+    priceId: process.env.STRIPE_STARTER_PRICE_ID!,
+    features: [
+      "Up to 20 vendors",
+      "NIS2 questionnaire template",
+      "Audit-ready PDF reports",
+      "Email reminders",
+      "1 team member",
+    ],
+    vendorLimit: 20,
+    teamLimit: 1,
+  },
+  professional: {
+    name: "Professional",
+    price: 199,
+    priceId: process.env.STRIPE_PROFESSIONAL_PRICE_ID!,
+    features: [
+      "Up to 100 vendors",
+      "NIS2 + DORA questionnaires",
+      "Custom questionnaires",
+      "Audit-ready PDF reports",
+      "Evidence vault (10 GB)",
+      "Review scheduling",
+      "Up to 5 team members",
+      "Activity log",
+    ],
+    vendorLimit: 100,
+    teamLimit: 5,
+  },
+  enterprise: {
+    name: "Enterprise",
+    price: 499,
+    priceId: process.env.STRIPE_ENTERPRISE_PRICE_ID!,
+    features: [
+      "Unlimited vendors",
+      "All questionnaire frameworks",
+      "Custom questionnaires",
+      "Audit-ready PDF reports",
+      "Evidence vault (100 GB)",
+      "Review scheduling",
+      "Unlimited team members",
+      "Activity log",
+      "Priority support",
+      "Custom branding",
+      "API access",
+    ],
+    vendorLimit: Infinity,
+    teamLimit: Infinity,
+  },
+} as const;
+
+export type PlanKey = keyof typeof PLANS;
