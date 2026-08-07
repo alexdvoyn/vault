@@ -11,10 +11,14 @@ export function getStripe(): Stripe {
   return _stripe;
 }
 
-/** @deprecated Use getStripe() instead */
-export const stripe = new Proxy({} as Stripe, {
-  get(_, prop) {
-    return (getStripe() as unknown as Record<string | symbol, unknown>)[prop];
+export const stripe: Stripe = new Proxy({} as Stripe, {
+  get(_, prop, receiver) {
+    const instance = getStripe();
+    const value = Reflect.get(instance, prop, receiver);
+    if (typeof value === "function") {
+      return value.bind(instance);
+    }
+    return value;
   },
 });
 
