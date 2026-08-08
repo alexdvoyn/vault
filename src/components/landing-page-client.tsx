@@ -96,6 +96,7 @@ export function LandingPageClient() {
       }
       router.push("/dashboard");
       router.refresh();
+      setLoading(false);
     } else {
       const { error } = await supabase.auth.signUp({
         email,
@@ -324,7 +325,7 @@ export function LandingPageClient() {
             {features.map((feature, i) => (
               <div
                 key={feature.title}
-                className={`group p-6 rounded-2xl border border-gray-100 bg-white hover:border-yellow-200 hover:shadow-lg transition-all duration-300 cursor-default animate-fade-in-up animation-delay-${(i % 3) * 100 + 100}`}
+                className={`group p-6 rounded-2xl border border-gray-100 bg-white hover:border-yellow-200 hover:shadow-lg transition-all duration-300 cursor-default animate-fade-in-up ${["animation-delay-100", "animation-delay-200", "animation-delay-300"][i % 3]}`}
               >
                 <div className="text-3xl mb-4 group-hover:scale-110 transition-transform duration-300 inline-block">
                   {feature.icon}
