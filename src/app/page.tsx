@@ -210,6 +210,41 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Login Section */}
+      <section id="login" className="py-20 px-4 bg-white border-t">
+        <div className="max-w-md mx-auto">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-2">Access Your Account</h2>
+            <p className="text-gray-600">Sign in to manage your vendor risk dashboard</p>
+          </div>
+          <div className="bg-gray-50 rounded-lg border p-8">
+            <div className="space-y-4">
+              <Link href="/login">
+                <Button className="w-full text-base" size="lg">
+                  Sign In to Your Account
+                </Button>
+              </Link>
+              <div className="relative">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-gray-300" />
+                </div>
+                <div className="relative flex justify-center text-sm">
+                  <span className="bg-gray-50 px-2 text-gray-500">New to LemonVault?</span>
+                </div>
+              </div>
+              <Link href="/register">
+                <Button variant="outline" className="w-full text-base" size="lg">
+                  Create Free Account
+                </Button>
+              </Link>
+            </div>
+            <p className="text-xs text-gray-500 text-center mt-4">
+              Free for up to 5 vendors. No credit card required.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="py-20 px-4 bg-gray-900 text-white">
         <div className="max-w-3xl mx-auto text-center">

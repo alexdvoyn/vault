@@ -1,6 +1,16 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+let _resend: Resend | null = null;
+
+function getResendClient() {
+  if (!_resend) {
+    if (!process.env.RESEND_API_KEY) {
+      throw new Error("RESEND_API_KEY environment variable is not set");
+    }
+    _resend = new Resend(process.env.RESEND_API_KEY);
+  }
+  return _resend;
+}
 
 interface SendAssessmentEmailParams {
   to: string;
@@ -17,7 +27,7 @@ export async function sendAssessmentEmail({
   assessmentUrl,
   expiresAt,
 }: SendAssessmentEmailParams) {
-  const { data, error } = await resend.emails.send({
+  const { data, error } = await getResendClient().emails.send({
     from: "LemonVault <noreply@lemonvault.io>",
     to: [to],
     subject: `${companyName} — Vendor Security Assessment Request`,
@@ -74,7 +84,7 @@ export async function sendReviewReminderEmail({
   reviewDate,
   vendorUrl,
 }: SendReminderEmailParams) {
-  const { data, error } = await resend.emails.send({
+  const { data, error } = await getResendClient().emails.send({
     from: "LemonVault <noreply@lemonvault.io>",
     to: [to],
     subject: `Vendor review due: ${vendorName}`,
