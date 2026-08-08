@@ -36,6 +36,7 @@ export default function LoginPage() {
       return;
     }
 
+    setLoading(false);
     window.location.assign("/dashboard");
   }
 
