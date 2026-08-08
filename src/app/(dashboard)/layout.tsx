@@ -31,8 +31,8 @@ export default async function DashboardLayout({
       <aside className="w-64 bg-gray-900 text-white flex flex-col">
         <div className="p-4 border-b border-gray-800">
           <Link href="/dashboard" className="flex items-center space-x-2">
-            <span className="text-2xl">🍋</span>
-            <span className="font-bold text-lg">LemonVault</span>
+            <span className="text-2xl">🔒</span>
+            <span className="font-bold text-lg">Vault</span>
           </Link>
         </div>
 

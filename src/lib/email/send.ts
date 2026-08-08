@@ -28,13 +28,13 @@ export async function sendAssessmentEmail({
   expiresAt,
 }: SendAssessmentEmailParams) {
   const { data, error } = await getResendClient().emails.send({
-    from: "LemonVault <noreply@lemonvault.io>",
+    from: "Vault <noreply@vault.io>",
     to: [to],
     subject: `${companyName} — Vendor Security Assessment Request`,
     html: `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
         <div style="background: #fef3c7; padding: 24px; border-radius: 8px; margin-bottom: 24px;">
-          <h1 style="color: #92400e; margin: 0 0 8px 0; font-size: 24px;">🍋 LemonVault</h1>
+          <h1 style="color: #92400e; margin: 0 0 8px 0; font-size: 24px;">🔒 Vault</h1>
           <p style="color: #78350f; margin: 0;">Vendor Risk Assessment</p>
         </div>
         
@@ -58,7 +58,7 @@ export async function sendAssessmentEmail({
         <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 24px 0;" />
         
         <p style="color: #9ca3af; font-size: 12px;">
-          Powered by LemonVault — Vendor Risk Management for EU SMEs
+          Powered by Vault — Vendor Risk Management for EU SMEs
         </p>
       </div>
     `,
@@ -85,13 +85,13 @@ export async function sendReviewReminderEmail({
   vendorUrl,
 }: SendReminderEmailParams) {
   const { data, error } = await getResendClient().emails.send({
-    from: "LemonVault <noreply@lemonvault.io>",
+    from: "Vault <noreply@vault.io>",
     to: [to],
     subject: `Vendor review due: ${vendorName}`,
     html: `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
         <div style="background: #fef3c7; padding: 24px; border-radius: 8px; margin-bottom: 24px;">
-          <h1 style="color: #92400e; margin: 0 0 8px 0; font-size: 24px;">🍋 LemonVault</h1>
+          <h1 style="color: #92400e; margin: 0 0 8px 0; font-size: 24px;">🔒 Vault</h1>
           <p style="color: #78350f; margin: 0;">Review Reminder</p>
         </div>
         
@@ -110,7 +110,7 @@ export async function sendReviewReminderEmail({
         
         <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 24px 0;" />
         <p style="color: #9ca3af; font-size: 12px;">
-          Powered by LemonVault — Vendor Risk Management for EU SMEs
+          Powered by Vault — Vendor Risk Management for EU SMEs
         </p>
       </div>
     `,

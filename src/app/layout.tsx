@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LemonVault Vendor — Third-Party Risk & Vendor Due Diligence",
+  title: "Vault Vendor — Third-Party Risk & Vendor Due Diligence",
   description:
     "The affordable vendor risk and compliance evidence vault for EU SMEs. Be NIS2 & DORA audit-ready in days, not months.",
   keywords: [

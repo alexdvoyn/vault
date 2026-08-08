@@ -9,8 +9,8 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-2">
-              <span className="text-2xl">🍋</span>
-              <span className="font-bold text-xl">LemonVault</span>
+              <span className="text-2xl">🔒</span>
+              <span className="font-bold text-xl">Vault</span>
             </div>
             <div className="hidden md:flex items-center space-x-8">
               <a href="#features" className="text-sm text-gray-600 hover:text-gray-900">Features</a>
@@ -229,7 +229,7 @@ export default function LandingPage() {
                   <div className="w-full border-t border-gray-300" />
                 </div>
                 <div className="relative flex justify-center text-sm">
-                  <span className="bg-gray-50 px-2 text-gray-500">New to LemonVault?</span>
+                  <span className="bg-gray-50 px-2 text-gray-500">New to Vault?</span>
                 </div>
               </div>
               <Link href="/register">
@@ -252,7 +252,7 @@ export default function LandingPage() {
             Stop managing vendor risk in spreadsheets
           </h2>
           <p className="text-lg text-gray-300 mb-8">
-            Join EU SMEs who are already audit-ready with LemonVault.
+            Join EU SMEs who are already audit-ready with Vault.
             Start free, upgrade when you need to.
           </p>
           <Link href="/register">
@@ -269,8 +269,8 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-4 gap-8">
             <div>
               <div className="flex items-center space-x-2 mb-4">
-                <span className="text-2xl">🍋</span>
-                <span className="font-bold">LemonVault</span>
+                <span className="text-2xl">🔒</span>
+                <span className="font-bold">Vault</span>
               </div>
               <p className="text-sm text-gray-500">
                 Vendor risk management for EU SMEs.
@@ -303,7 +303,7 @@ export default function LandingPage() {
             </div>
           </div>
           <div className="border-t mt-8 pt-8 text-center text-sm text-gray-500">
-            © {new Date().getFullYear()} LemonVault. All rights reserved. Built in Dublin 🇮🇪
+            © {new Date().getFullYear()} Vault. All rights reserved. Built in Dublin 🇮🇪
           </div>
         </div>
       </footer>
