@@ -1,4 +1,4 @@
-// Database types for LemonVault Vendor
+// Database types for Vault Vendor
 
 export type VendorTier = "critical" | "high" | "medium" | "low";
 export type VendorStatus =

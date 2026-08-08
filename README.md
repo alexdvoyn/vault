@@ -1,4 +1,4 @@
-# 🍋 LemonVault Vendor
+# 🔒 Vault Vendor
 
 **Third-Party Risk & Vendor Due Diligence for EU SMEs**
 
@@ -6,9 +6,9 @@
 
 ---
 
-## What is LemonVault Vendor?
+## What is Vault Vendor?
 
-LemonVault Vendor helps EU small and medium businesses manage third-party vendor risk — replacing spreadsheets with a structured, audit-ready compliance vault.
+Vault Vendor helps EU small and medium businesses manage third-party vendor risk — replacing spreadsheets with a structured, audit-ready compliance vault.
 
 ### Core Features
 
@@ -173,7 +173,7 @@ src/
 
 ## Contributing
 
-This is a private product. Contact the LemonVault team for collaboration inquiries.
+This is a private product. Contact the Vault team for collaboration inquiries.
 
 ---
 
@@ -183,4 +183,4 @@ Proprietary. All rights reserved.
 
 ---
 
-Built in Dublin 🇮🇪 by the LemonVault team.
+Built in Dublin 🇮🇪 by the Vault team.

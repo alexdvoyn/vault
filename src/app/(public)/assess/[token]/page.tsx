@@ -63,8 +63,8 @@ export default function AssessmentPage() {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center space-x-2 mb-2">
-            <span className="text-2xl">🍋</span>
-            <span className="font-bold text-xl">LemonVault</span>
+            <span className="text-2xl">🔒</span>
+            <span className="font-bold text-xl">Vault</span>
           </div>
           <h1 className="text-lg font-semibold text-gray-900">Vendor Security Assessment</h1>
           <p className="text-sm text-gray-500 mt-1">NIS2 Supply Chain Security Questionnaire</p>
