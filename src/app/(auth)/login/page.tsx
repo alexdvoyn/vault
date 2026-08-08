@@ -21,7 +21,7 @@ export default function LoginPage() {
     setLoading(true);
     setError(null);
 
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
@@ -32,8 +32,13 @@ export default function LoginPage() {
       return;
     }
 
-    router.push("/dashboard");
-    router.refresh();
+    if (!data.session) {
+      setError("Sign-in succeeded but no session was created. Please try again.");
+      setLoading(false);
+      return;
+    }
+
+    window.location.assign("/dashboard");
   }
 
   return (
