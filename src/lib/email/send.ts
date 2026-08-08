@@ -28,7 +28,7 @@ export async function sendAssessmentEmail({
   expiresAt,
 }: SendAssessmentEmailParams) {
   const { data, error } = await getResendClient().emails.send({
-    from: "Vault <noreply@vault.io>",
+    from: "Vault <noreply@getvault.app>",
     to: [to],
     subject: `${companyName} — Vendor Security Assessment Request`,
     html: `
@@ -85,7 +85,7 @@ export async function sendReviewReminderEmail({
   vendorUrl,
 }: SendReminderEmailParams) {
   const { data, error } = await getResendClient().emails.send({
-    from: "Vault <noreply@vault.io>",
+    from: "Vault <noreply@getvault.app>",
     to: [to],
     subject: `Vendor review due: ${vendorName}`,
     html: `
