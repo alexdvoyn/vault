@@ -126,7 +126,7 @@ src/
 │   ├── email/           # Email templates (Resend)
 │   └── scoring/         # Risk scoring engine & questionnaires
 ├── types/               # TypeScript type definitions
-└── middleware.ts        # Auth middleware
+└── proxy.ts            # Auth proxy (request routing & session refresh)
 ```
 
 ---
