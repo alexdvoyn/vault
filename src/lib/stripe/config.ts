@@ -26,11 +26,20 @@ export const stripe: Stripe = new Proxy({} as Stripe, {
   },
 });
 
+function getPriceId(envVar: string): string {
+  const value = process.env[envVar];
+  if (!value) {
+    console.warn(`${envVar} is not set — billing checkout will fail for this plan`);
+    return "";
+  }
+  return value;
+}
+
 export const PLANS = {
   starter: {
     name: "Starter",
     price: 99,
-    priceId: process.env.STRIPE_STARTER_PRICE_ID ?? "",
+    priceId: getPriceId("STRIPE_STARTER_PRICE_ID"),
     features: [
       "Up to 20 vendors",
       "NIS2 questionnaire template",
@@ -44,7 +53,7 @@ export const PLANS = {
   professional: {
     name: "Professional",
     price: 199,
-    priceId: process.env.STRIPE_PROFESSIONAL_PRICE_ID ?? "",
+    priceId: getPriceId("STRIPE_PROFESSIONAL_PRICE_ID"),
     features: [
       "Up to 100 vendors",
       "NIS2 + DORA questionnaires",
@@ -61,7 +70,7 @@ export const PLANS = {
   enterprise: {
     name: "Enterprise",
     price: 499,
-    priceId: process.env.STRIPE_ENTERPRISE_PRICE_ID ?? "",
+    priceId: getPriceId("STRIPE_ENTERPRISE_PRICE_ID"),
     features: [
       "Unlimited vendors",
       "All questionnaire frameworks",

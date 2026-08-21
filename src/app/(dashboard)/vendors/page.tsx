@@ -34,6 +34,7 @@ export default function VendorsPage() {
   const [showForm, setShowForm] = useState(false);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     description: "",
@@ -90,7 +91,7 @@ export default function VendorsPage() {
         });
       }
     } catch {
-      // Network error
+      setError("Failed to add vendor. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -98,6 +99,11 @@ export default function VendorsPage() {
 
   return (
     <div>
+      {error && (
+        <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+          {error}
+        </div>
+      )}
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Vendors</h1>
