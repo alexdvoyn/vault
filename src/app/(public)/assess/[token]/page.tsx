@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, use } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -8,10 +8,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { nis2Questions } from "@/lib/scoring/questionnaires";
 import type { QuestionnaireQuestion } from "@/types";
 
-export default function AssessmentPage() {
+export default function AssessmentPage({ params }: { params: Promise<{ token: string }> }) {
+  const { token } = use(params);
   const [currentStep, setCurrentStep] = useState(0);
   const [responses, setResponses] = useState<Record<string, string | boolean>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const questions = nis2Questions;
   const totalSteps = questions.length;
 
@@ -31,8 +34,32 @@ export default function AssessmentPage() {
     }
   }
 
-  function handleSubmit() {
-    setSubmitted(true);
+  async function handleSubmit() {
+    setSubmitting(true);
+    setError(null);
+    try {
+      const formattedResponses = questions.map((q) => ({
+        questionId: q.id,
+        answer: responses[q.id] ?? null,
+      }));
+
+      const res = await fetch("/api/assess", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token, responses: formattedResponses }),
+      });
+
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        const data = await res.json();
+        setError(data.error || "Failed to submit assessment");
+      }
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   if (submitted) {
@@ -125,8 +152,8 @@ export default function AssessmentPage() {
             ← Previous
           </Button>
           {currentStep === totalSteps - 1 ? (
-            <Button onClick={handleSubmit}>
-              Submit Assessment ✓
+            <Button onClick={handleSubmit} disabled={submitting}>
+              {submitting ? "Submitting..." : "Submit Assessment ✓"}
             </Button>
           ) : (
             <Button onClick={handleNext}>
@@ -134,6 +161,12 @@ export default function AssessmentPage() {
             </Button>
           )}
         </div>
+
+        {error && (
+          <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+            {error}
+          </div>
+        )}
       </div>
     </div>
   );

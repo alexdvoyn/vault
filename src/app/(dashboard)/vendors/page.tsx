@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -32,6 +32,9 @@ const categoryOptions = [
 export default function VendorsPage() {
   const [vendors, setVendors] = useState<Vendor[]>([]);
   const [showForm, setShowForm] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     description: "",
@@ -44,44 +47,63 @@ export default function VendorsPage() {
     notes: "",
   });
 
-  function handleSubmit(e: React.FormEvent) {
+  const fetchVendors = useCallback(async () => {
+    try {
+      const res = await fetch("/api/vendors");
+      if (res.ok) {
+        const data = await res.json();
+        setVendors(data);
+      }
+    } catch {
+      // Network error — leave vendors empty
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchVendors();
+  }, [fetchVendors]);
+
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const newVendor: Vendor = {
-      id: crypto.randomUUID(),
-      workspace_id: "",
-      name: formData.name,
-      description: formData.description || null,
-      category: formData.category,
-      tier: formData.tier,
-      status: "pending_assessment",
-      contact_name: formData.contact_name || null,
-      contact_email: formData.contact_email || null,
-      website: formData.website || null,
-      country: formData.country || null,
-      risk_score: null,
-      last_assessed_at: null,
-      next_review_at: null,
-      notes: formData.notes || null,
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    };
-    setVendors([...vendors, newVendor]);
-    setShowForm(false);
-    setFormData({
-      name: "",
-      description: "",
-      category: "saas_application",
-      tier: "medium",
-      contact_name: "",
-      contact_email: "",
-      website: "",
-      country: "",
-      notes: "",
-    });
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/vendors", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (res.ok) {
+        const newVendor = await res.json();
+        setVendors([newVendor, ...vendors]);
+        setShowForm(false);
+        setFormData({
+          name: "",
+          description: "",
+          category: "saas_application",
+          tier: "medium",
+          contact_name: "",
+          contact_email: "",
+          website: "",
+          country: "",
+          notes: "",
+        });
+      }
+    } catch {
+      setError("Failed to add vendor. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
     <div>
+      {error && (
+        <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+          {error}
+        </div>
+      )}
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Vendors</h1>
@@ -202,7 +224,9 @@ export default function VendorsPage() {
                 <Button variant="outline" type="button" onClick={() => setShowForm(false)}>
                   Cancel
                 </Button>
-                <Button type="submit">Add Vendor</Button>
+                <Button type="submit" disabled={submitting}>
+                  {submitting ? "Adding..." : "Add Vendor"}
+                </Button>
               </div>
             </form>
           </CardContent>
