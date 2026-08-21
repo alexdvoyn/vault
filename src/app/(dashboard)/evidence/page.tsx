@@ -1,11 +1,57 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function EvidencePage() {
   const [dragActive, setDragActive] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [uploadMessage, setUploadMessage] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  async function uploadFile(file: File) {
+    setUploading(true);
+    setUploadMessage(null);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("vendor_id", "");
+      formData.append("category", "other");
+
+      const res = await fetch("/api/evidence", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (res.ok) {
+        setUploadMessage(`Uploaded "${file.name}" successfully.`);
+      } else {
+        const data = await res.json();
+        setUploadMessage(data.error || "Upload failed");
+      }
+    } catch {
+      setUploadMessage("Network error. Please try again.");
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  function handleDrop(e: React.DragEvent) {
+    e.preventDefault();
+    setDragActive(false);
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+      uploadFile(files[0]);
+    }
+  }
+
+  function handleFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
+    const files = e.target.files;
+    if (files && files.length > 0) {
+      uploadFile(files[0]);
+    }
+  }
 
   return (
     <div>
@@ -16,7 +62,16 @@ export default function EvidencePage() {
             Store vendor certificates, contracts, and compliance evidence
           </p>
         </div>
-        <Button>+ Upload Evidence</Button>
+        <Button onClick={() => fileInputRef.current?.click()} disabled={uploading}>
+          {uploading ? "Uploading..." : "+ Upload Evidence"}
+        </Button>
+        <input
+          ref={fileInputRef}
+          type="file"
+          className="hidden"
+          onChange={handleFileSelect}
+          accept=".pdf,.docx,.png,.jpg,.jpeg"
+        />
       </div>
 
       {/* Upload Area */}
@@ -29,7 +84,7 @@ export default function EvidencePage() {
             onDragEnter={() => setDragActive(true)}
             onDragLeave={() => setDragActive(false)}
             onDragOver={(e) => e.preventDefault()}
-            onDrop={() => setDragActive(false)}
+            onDrop={handleDrop}
           >
             <div className="text-4xl mb-4">📁</div>
             <h3 className="font-semibold mb-2">
@@ -38,12 +93,15 @@ export default function EvidencePage() {
             <p className="text-sm text-gray-500 mb-4">
               Upload certificates, contracts, security policies, SOC 2 reports, ISO certifications, and more.
             </p>
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()} disabled={uploading}>
               Browse Files
             </Button>
             <p className="text-xs text-gray-400 mt-4">
               Supported: PDF, DOCX, PNG, JPG · Max 25 MB per file
             </p>
+            {uploadMessage && (
+              <p className="text-sm mt-3 text-gray-700">{uploadMessage}</p>
+            )}
           </div>
         </CardContent>
       </Card>

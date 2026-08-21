@@ -64,7 +64,12 @@ export async function POST(request: Request) {
   }
 
   // Send email to vendor
-  const assessmentUrl = `${process.env.NEXT_PUBLIC_APP_URL}/assess/${token}`;
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+  if (!appUrl) {
+    console.error("NEXT_PUBLIC_APP_URL is not set — cannot generate assessment link");
+    return NextResponse.json({ error: "Server misconfiguration" }, { status: 500 });
+  }
+  const assessmentUrl = `${appUrl}/assess/${token}`;
 
   try {
     await sendAssessmentEmail({
